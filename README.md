@@ -161,6 +161,8 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
+**Windows, the short way:** double-click `start_windows.bat`. It installs VAIDH, builds the library, creates `.env` and opens the web page. Without a model server it uses the offline rules. The file itself has not been tested on Windows. The steps below do the same by hand.
+
 **Windows (PowerShell)**
 
 ```powershell
@@ -247,7 +249,7 @@ Then open:
 - **Interactive API docs:** `http://127.0.0.1:8000/docs`
 - **Health check:** `http://127.0.0.1:8000/health`
 
-Choose an actor at the top right of the dashboard to switch between views and permissions:
+Choose a person under *Working as* in the dashboard to switch between views and permissions:
 
 | Tab | What to try |
 |---|---|
@@ -402,3 +404,4 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 - **Inference runtime:** [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT).
 - **Libraries:** FastAPI, Uvicorn, Pydantic, HTTPX, NumPy, PyMuPDF, PyYAML, pytest.
 - **Dataset & precomputed vectors:** supplied with the assignment (vectors generated with `BAAI/bge-m3`).
+- **Web page:** designed with Claude Code and the [Taste Skill](https://github.com/Leonxlnx/taste-skill). The typeface is Public Sans (SIL Open Font License, in `src/vaidh/api/static/fonts/`).

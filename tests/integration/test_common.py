@@ -67,8 +67,8 @@ def test_baseline_shares_the_sandbox_and_its_limits(tmp_path):
 
 def test_adapter_prints_exactly_one_json_object(tmp_path):
     p = tmp_path / "c.json"
-    p.write_text(json.dumps(case()))
-    out = subprocess.run([sys.executable, str(ROOT / "agent.py"), str(p)], capture_output=True, text=True, env={**__import__("os").environ, "VAIDH_RUN_DIR": str(tmp_path)})
+    p.write_text(json.dumps(case()), encoding="utf-8")
+    out = subprocess.run([sys.executable, str(ROOT / "agent.py"), str(p)], capture_output=True, text=True, env={**__import__("os").environ, "VAIDH_RUN_DIR": str(tmp_path)}, encoding="utf-8")
     r = json.loads(out.stdout)
     assert {"outcome", "facts", "state", "evidence_ids", "rejected_evidence_ids", "policy_violations", "trace", "usage"} <= set(r)
 
@@ -130,7 +130,7 @@ def test_a_killed_adapter_leaves_no_worker_behind(tmp_path):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_port}/v1"
     f = tmp_path / "case.json"
-    f.write_text(json.dumps(case()))
+    f.write_text(json.dumps(case()), encoding="utf-8")
     env = {**os.environ, "VAIDH_LLM_PROVIDER": "auto", "VAIDH_FAST_BASE_URL": url, "VAIDH_REASONING_BASE_URL": url, "VAIDH_RUN_DIR": str(tmp_path), "PYTHONPATH": str(ROOT / "src")}
     p = subprocess.Popen([sys.executable, str(ROOT / "baseline.py"), str(f)], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     assert asked.wait(60)  # a cold start on Windows takes over 10 seconds

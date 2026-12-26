@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="VAIDH_", env_file=ROOT / ".env", extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="VAIDH_", env_file=ROOT / ".env", env_file_encoding="utf-8", extra="ignore")
 
     data_dir: Path = Path("data/VAIDH_Agentic_AI_Data_230")
     state_dir: Path = Path("var")

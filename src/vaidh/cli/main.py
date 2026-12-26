@@ -116,6 +116,13 @@ def cmd_serve(a) -> int:
     return 0
 
 
+def utf8_output() -> None:
+    """A Windows console may not know every character in a judgment. Show a mark in its place, and do not stop."""
+    for s in (sys.stdout, sys.stderr):
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="vaidh", description="Agentic application for a legal team")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -149,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--host", default="127.0.0.1")
     q.add_argument("--port", type=int, default=8000)
     a = p.parse_args(argv)
-    sys.stdout.reconfigure(encoding="utf-8")  # the Windows default cannot print a rupee sign
+    utf8_output()
     try:
         return a.fn(a)
     except (LLMError, ModelOutage) as e:

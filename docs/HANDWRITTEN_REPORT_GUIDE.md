@@ -61,7 +61,7 @@ About 20 pages and 8 to 9 hours. If time is short, shorten the tables. Do not sk
 | Storage | SQLite, with full-text search |
 | Interfaces | Web page, API and command line, all using one engine |
 | API cost | 0, because the models run locally. Electricity was not measured. |
-| Tests | 137 automated tests passed. They use offline rules, so they check the software and not the models. |
+| Tests | 142 automated tests passed. They use offline rules, so they check the software and not the models. |
 
 These measurements were made on a cloud computer. If you run the project on your own computer, your times will differ.
 

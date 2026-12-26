@@ -20,7 +20,7 @@ def as_(who):
 async def test_health_and_page(api):
     h = (await api.get("/health")).json()
     assert h["database"] == "ok" and h["judgments"] == 230
-    assert "<title>" in (await api.get("/")).text and (await api.get("/static/app.js")).status_code == 200
+    assert "<title>" in (await api.get("/")).text and all([(await api.get(f"/static/{f}")).status_code == 200 for f in ("app.js", "dom.js", "app.css", "fonts/public-sans.woff2")])
 
 
 async def test_query_trace_and_ownership(api):

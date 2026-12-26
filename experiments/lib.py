@@ -71,7 +71,7 @@ class Group:
         d = OUT / self.name
         d.mkdir(parents=True, exist_ok=True)
         path = d / f"{case}__{approach}__t{trial}.json"
-        path.write_text(json.dumps(raw, indent=1, ensure_ascii=False, default=str))
+        path.write_text(json.dumps(raw, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
         for m in metrics:
             m = m if isinstance(m, dict) else m.model_dump()
             self.rows.append({"experiment": self.name, "question": self.question, "approach": approach, "changed_component": changed, "case_id": case, "trial": trial, "model": model or "+".join(usage.get("models", [])), "budget": budget,
@@ -81,15 +81,15 @@ class Group:
         self.write()
 
     def write(self) -> None:
-        with open(OUT / f"{self.name}.csv", "w", newline="") as f:
+        with open(OUT / f"{self.name}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, COLS)
             w.writeheader()
             w.writerows(self.rows)
 
 
 def collect() -> None:
-    rows = [r for p in sorted(OUT.glob("*.csv")) for r in csv.DictReader(open(p))]
-    with open(ROOT / "results/results.csv", "w", newline="") as f:
+    rows = [r for p in sorted(OUT.glob("*.csv")) for r in csv.DictReader(open(p, encoding="utf-8"))]
+    with open(ROOT / "results/results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, COLS)
         w.writeheader()
         w.writerows(rows)

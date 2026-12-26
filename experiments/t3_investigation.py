@@ -27,9 +27,9 @@ from vaidh.workflows.approvals import ActionService
 from vaidh.workflows.tools import Tracer
 from vaidh.workspace import DocumentStore
 
-LAB = json.loads((CASES / "research_labels.json").read_text())
+LAB = json.loads((CASES / "research_labels.json").read_text(encoding="utf-8"))
 Q = {}
-for line in (S.data / "research/questions.jsonl").read_text().splitlines():
+for line in (S.data / "research/questions.jsonl").read_text(encoding="utf-8").splitlines():
     if line.strip():
         q = json.loads(line)
         Q[q.get("question_id") or q.get("id")] = q

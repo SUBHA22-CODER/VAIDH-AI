@@ -348,7 +348,7 @@ I kept the gate because it withheld real overclaims in comparison 3, and because
 
 ## Automated tests
 
-137 tests pass in about 30 to 80 seconds, depending on the computer: `pytest`. They cover single parts, failures, access between matters, the web API, the command line, and the whole story with a real process kill. The same suite passes in a fresh install from the submission ZIP.
+142 tests pass in about 30 to 80 seconds, depending on the computer: `pytest`. They cover single parts, failures, access between matters, the web API, the command line, and the whole story with a real process kill. The same suite passes in a fresh install from the submission ZIP.
 
 These tests use offline rules in place of the models. They check the software, not the quality of the answers.
 

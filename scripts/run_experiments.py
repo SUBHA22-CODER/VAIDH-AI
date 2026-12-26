@@ -22,7 +22,7 @@ def main() -> int:
     p.add_argument("--config", default=str(ROOT / "configs/experiment_default.yaml"))
     p.add_argument("--collect", action="store_true")
     a = p.parse_args()
-    cfg = yaml.safe_load(Path(a.config).read_text())
+    cfg = yaml.safe_load(Path(a.config).read_text(encoding="utf-8"))
     env = {**os.environ, **{f"VAIDH_{k}": str(v) for k, v in cfg["settings"].items()}}
     names = [s["name"] for s in cfg["steps"]]
     if bad := set(a.steps) - set(names):

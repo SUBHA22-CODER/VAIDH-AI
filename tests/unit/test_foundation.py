@@ -61,6 +61,7 @@ def test_truncated_json_is_salvaged_and_garbage_is_not():
 
 
 def _settings(tmp_path, **kw):
+    kw = {"llm_provider": "auto", **kw}  # these tests need the real client, whatever the computer's own setting is
     return Settings(state_dir=tmp_path, llm_cache=False, llm_retries=0, fast_base_url="http://127.0.0.1:9/v1", reasoning_base_url="http://127.0.0.1:9/v1", **kw)
 
 
@@ -91,7 +92,7 @@ async def test_model_budget_is_hard(tmp_path):
 
 def test_evaluation_only_files_are_never_referenced():
     names = ["expec" + "ted.json", "reference_" + "evidence"]
-    hits = [str(p) for d in ("src", "tests", "scripts", "experiments", "configs") for p in (ROOT / d).rglob("*") if p.suffix in (".py", ".json", ".yaml", ".js", ".sql", ".html") and any(n in p.read_text(errors="ignore") for n in names)]
+    hits = [str(p) for d in ("src", "tests", "scripts", "experiments", "configs") for p in (ROOT / d).rglob("*") if p.suffix in (".py", ".json", ".yaml", ".js", ".sql", ".html") and any(n in p.read_text(errors="ignore", encoding="utf-8") for n in names)]
     assert hits == []
 
 

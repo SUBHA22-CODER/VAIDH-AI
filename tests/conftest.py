@@ -76,4 +76,4 @@ def doc(i="n1", v="v1", text="The hearing is on 4 May 2031.", matter="M1", vis="
     return {"document_id": i, "version": v, "org": "X", "matter": matter, "visibility": vis, "text": text, **kw}
 
 
-CUSTOM = json.loads((ROOT / "experiments/cases_custom.json").read_text())
+CUSTOM = json.loads((ROOT / "experiments/cases_custom.json").read_text(encoding="utf-8"))

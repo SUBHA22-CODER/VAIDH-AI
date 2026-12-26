@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 
+from tests.conftest import needs_data
 from vaidh.config import ROOT, get_settings
 from vaidh.orchestrator.engine import DISCLAIMER
 from vaidh.policy import Gate
@@ -52,7 +53,7 @@ async def test_a_lesson_survives_a_real_process_restart(app, people, fx, tmp_pat
             "print(json.dumps([[x['capability'] for x in r.plan],r.answer]))")
     corpus = get_settings().corpus_db
     env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
-    p = subprocess.run([sys.executable, "-c", code, str(app.db.path), str(corpus.parent), str(app.s.data), json.dumps(ev)], capture_output=True, text=True, env=env)
+    p = subprocess.run([sys.executable, "-c", code, str(app.db.path), str(corpus.parent), str(app.s.data), json.dumps(ev)], capture_output=True, text=True, env=env, encoding="utf-8")
     assert p.returncode == 0, p.stderr[-800:]
     plan, answer = json.loads(p.stdout.splitlines()[-1])
     assert "check_passage" in plan and "does not support" in answer
@@ -172,11 +173,12 @@ async def test_a_question_about_the_file_is_not_answered_from_the_action_ledger(
     assert [s["capability"] for s in r.plan] == ["check_status"]
 
 
+@needs_data
 def test_command_line_failures_are_one_readable_line(tmp_path):
     shutil.copyfile(get_settings().corpus_db, tmp_path / get_settings().corpus_db.name)  # Windows allows links only with extra rights
     env = {**os.environ, "VAIDH_STATE_DIR": str(tmp_path), "VAIDH_LLM_PROVIDER": "openai", "VAIDH_FAST_BASE_URL": "http://127.0.0.1:9/v1", "VAIDH_REASONING_BASE_URL": "http://127.0.0.1:9/v1", "PYTHONPATH": str(ROOT / "src")}
     for cmd in (["-m", "vaidh.cli.main", "query", "What reference did Horizon give for its payment?", "--actor", "arjun"], [str(ROOT / "agent.py"), str(tmp_path / "none.json")]):
-        p = subprocess.run([sys.executable, *cmd], env=env, cwd=ROOT, capture_output=True, text=True, timeout=60)
+        p = subprocess.run([sys.executable, *cmd], env=env, cwd=ROOT, capture_output=True, text=True, timeout=60, encoding="utf-8")
         assert ("model server" in p.stderr or "case file" in p.stderr) and p.returncode not in (0, 3) and "Traceback" not in p.stderr and len(p.stderr.strip().splitlines()) == 1, p.stderr
 
 

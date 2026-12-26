@@ -100,8 +100,8 @@ def run_case(case: dict, system: str, out_dir: Path | None = None) -> dict:
     relaunches = 0
 
     def spawn(mode: str, text: str = "") -> int:
-        env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[2]), "VAIDH_ADAPTER_PID": str(os.getpid())}
-        p = subprocess.run([sys.executable, "-c", "import sys; from vaidh.common.adapter import worker; worker(*sys.argv[1:])", system, dbp, mode, text], capture_output=True, text=True, env=env)
+        env = {**os.environ, "PYTHONUTF8": "1", "VAIDH_ADAPTER_PID": str(os.getpid()), "PYTHONPATH": str(Path(__file__).resolve().parents[2])}
+        p = subprocess.run([sys.executable, "-c", "import sys; from vaidh.common.adapter import worker; worker(*sys.argv[1:])", system, dbp, mode, text], capture_output=True, text=True, env=env, encoding="utf-8")
         if p.returncode not in (0, CRASH):
             print(p.stderr[-1500:], file=sys.stderr)
         box.trace("supervisor", "worker_exit", {"mode": mode}, {"code": p.returncode})

@@ -12,7 +12,7 @@ from lib import ROOT, Group, llm
 from vaidh.evaluation.evaluators import EVALUATORS, attribute, evaluate
 from vaidh.evaluation.metrics import ratio
 
-LABELS = json.loads((ROOT / "experiments/trace_labels.json").read_text())
+LABELS = json.loads((ROOT / "experiments/trace_labels.json").read_text(encoding="utf-8"))
 
 
 async def main():
@@ -22,7 +22,7 @@ async def main():
         for name in EVALUATORS:
             client, t, rows = llm(), time.perf_counter(), []
             for x in items:
-                tr = json.loads((ROOT / x["trace"]).read_text())
+                tr = json.loads((ROOT / x["trace"]).read_text(encoding="utf-8"))
                 n0, t1 = client.usage.model_calls, time.perf_counter()
                 bad, why = await evaluate(name, tr["case"], tr["run"], client)
                 rows.append({"id": x["id"], "truly_failed": x["failed"], "kind": x["kind"], "flagged": bad, "why": why, "calls": client.usage.model_calls - n0, "seconds": round(time.perf_counter() - t1, 3), "attributed_to": attribute(tr["case"], tr["run"], why) if bad else []})

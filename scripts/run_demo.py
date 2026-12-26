@@ -11,7 +11,6 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(ROOT / "src"))
 
 
@@ -113,6 +112,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--fast", action="store_true")
     a = p.parse_args()
+    from vaidh.cli.main import utf8_output
+    utf8_output()
     if a.fast:
         os.environ["VAIDH_LLM_PROVIDER"] = "mock"
     sys.exit(asyncio.run(main(a.fast)))

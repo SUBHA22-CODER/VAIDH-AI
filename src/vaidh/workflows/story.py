@@ -126,8 +126,8 @@ class StoryRunner:
         res = self.out / "worker_result.json"
         res.unlink(missing_ok=True)
         job |= {"db": str(self.dbp), "state_dir": str(self.s.state), "result": str(res)}
-        env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[2])}
-        p = subprocess.run([sys.executable, "-c", "from vaidh.workflows.story import worker_main; worker_main()"], input=json.dumps(job), text=True, capture_output=True, env=env)
+        env = {**os.environ, "PYTHONUTF8": "1", "PYTHONPATH": str(Path(__file__).resolve().parents[2])}
+        p = subprocess.run([sys.executable, "-c", "from vaidh.workflows.story import worker_main; worker_main()"], input=json.dumps(job), text=True, capture_output=True, env=env, encoding="utf-8")
         if p.returncode == CRASH:
             return None
         if p.returncode:

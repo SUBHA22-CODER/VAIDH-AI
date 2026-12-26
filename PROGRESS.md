@@ -16,7 +16,7 @@ Newest first. A phase is marked done only when it was run and checked.
 
 | Check | Status | Evidence |
 |---|---|---|
-| Automated tests | VERIFIED | 137 passed |
+| Automated tests | VERIFIED | 142 passed |
 | Fresh install from the ZIP | VERIFIED | README followed in an empty folder, Linux only |
 | Web page, API, command line with real models | VERIFIED | `docs/RESULTS.md` |
 | Corrected benchmark, 36 runs | VERIFIED | 8 of 12 against 2 of 12, `results/common/summary_equal.md` |
@@ -24,7 +24,7 @@ Newest first. A phase is marked done only when it was run and checked.
 | Five comparisons, ablation, four evaluators | VERIFIED | `docs/RESULTS.md` |
 | Security review | VERIFIED | `docs/SECURITY_REVIEW.md` |
 | bge-m3 query encoder | BLOCKED | The download host is not reachable from the test computer |
-| Windows 11, offline rules | VERIFIED | 141 tests, run in groups; fast demo 7 of 7; web page driven in Chrome |
+| Windows 11, offline rules | VERIFIED | Before the two versions were combined: 141 tests, run in groups; fast demo 7 of 7; web page driven in Chrome |
 | Windows with real models, macOS, Ollama | NOT TESTED | |
 
 ## Pending work
@@ -40,6 +40,13 @@ Only the applicant can do these: the handwritten report, the video, and the subm
 
 ## Log
 
+### 26 December 2026 (IST), the two lines of work combined
+
+- My Windows and Gemini work and the version-4 page were written separately. This joins them. Where both fixed the same fault, the Windows-tested fix was kept.
+- The page is the version-4 design, with two things from my earlier page: a reply for one person is never shown to another, and Ctrl+Enter sends a question.
+- The GitHub check failed on 5 tests. Four took the provider from the check's own settings, and one needs the dataset, which is not in the repository. Fixed in the tests.
+- The combined version was tested on Linux with offline rules. It has not been run on Windows.
+
 ### 26 December 2026 (IST), web page redesign and Gemini
 
 - The web page was redesigned. The five tabs and the API are unchanged. The parties' accounts are shown side by side, and replaced facts appear under the current one.
@@ -53,6 +60,17 @@ Only the applicant can do these: the handwritten report, the video, and the subm
 - One of them hid a real fault: on Windows, a killed adapter left its worker running. Fixed.
 - Text files were read with the Windows code page. Research question R01 was misread, and a rupee sign stopped the program. Files now name UTF-8.
 - Two tests added, which failed first. Suite: 139. The reported measurements were made before these changes and were not repeated.
+
+### 26 December 2026 (IST), web page redesigned
+
+- The page now opens on the two parties' accounts, shows changed values next to each other, marks source words in yellow and sorts decisions by what needs a person. The engine and the results did not change.
+- Corrected: offline mode no longer asks for a model server; an approval shows every field it saves; a checked claim no longer says "supported", because one wrong claim once passed the checks.
+- A browser test covered every tab, the whole story, approval, refusals and errors, with offline rules. A saved answer from the real models was also displayed. The models themselves were not run again.
+
+### 25 December 2026 (IST), text files on Windows
+
+- Files were read in the computer's default text format. On Windows that is not UTF-8. With UTF-8 defaults turned off on Linux, 30 tests failed, including the whole story. Every read, write and child process now states UTF-8, and a test guards it.
+- `start_windows.bat` added. It has not been run on Windows.
 
 ### 25 December 2026 (IST), memory scores corrected
 

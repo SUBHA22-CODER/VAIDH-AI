@@ -29,7 +29,7 @@ def show(rs: list[dict]) -> str:
 
 
 def main() -> None:
-    rows = list(csv.DictReader(open(ROOT / "results/results.csv")))
+    rows = list(csv.DictReader(open(ROOT / "results/results.csv", encoding="utf-8")))
     by = defaultdict(list)
     for r in rows:
         if r["experiment"].startswith("common_"):
@@ -54,7 +54,7 @@ def main() -> None:
                 cells.append(f"{sum(v) / len(v):.3g}" if v else "")
             if any(cells):
                 out.append(f"| {label} | " + " | ".join(cells) + " |")
-    (ROOT / "results/tables.md").write_text("\n".join(out) + "\n")
+    (ROOT / "results/tables.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"results/tables.md: {len(by)} experiments, {len(rows)} rows")
 
 

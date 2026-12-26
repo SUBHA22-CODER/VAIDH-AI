@@ -19,7 +19,7 @@ vaidh = "vaidh.cli.main:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.setuptools.package-data]
-vaidh = ["db/*.sql", "api/static/*"]
+vaidh = ["db/*.sql", "api/static/*", "api/static/fonts/*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

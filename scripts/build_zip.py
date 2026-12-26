@@ -15,9 +15,9 @@ SINGLE = ["README.md", "DATA_FORMAT.md", "dataset_manifest.json", "file_manifest
 
 
 def main(out: Path) -> None:
-    if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip():
+    if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout.strip():
         sys.exit("Commit your changes first: the ZIP holds committed files only.")
-    names = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+    names = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True, encoding="utf-8").stdout.splitlines()
     names += [str(p.relative_to(ROOT)) for f in FOLDERS for p in sorted((ROOT / DATA / f).rglob("*")) if p.is_file()]
     names += [f"{DATA}/{x}" for x in SINGLE]
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:

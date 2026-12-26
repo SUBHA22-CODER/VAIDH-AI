@@ -52,7 +52,7 @@ def load(tag: str) -> list[dict]:
     for system in ("baseline", "proposed"):
         for kind, plan in PLANNED.items():
             f = ROOT / f"results/common/{system}_{kind}_{tag}.json"
-            got = {(r["case_id"], r["trial"]): r for r in json.loads(f.read_text())} if f.exists() else {}
+            got = {(r["case_id"], r["trial"]): r for r in json.loads(f.read_text(encoding="utf-8"))} if f.exists() else {}
             for case, trial in plan:
                 r = got.get((case, trial))
                 d = (r or {}).get("result") or {}
@@ -77,7 +77,7 @@ def table(head: list[str], body: list[list]) -> str:
 def main(tag: str) -> None:
     rows = load(tag)
     out = ROOT / f"results/common/runs_{tag}.csv"
-    with open(out, "w", newline="") as f:
+    with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -94,7 +94,7 @@ def main(tag: str) -> None:
               [[s, *(mid([r for r in rows if r["system"] == s], k) for k in keys), *(sum(r[k] or 0 for r in rows if r["system"] == s) for k in ("retries", "failed_model_calls"))] for s in ("baseline", "proposed")]),
               "Runs without a result report no calls or tokens, so those columns leave them out."]
     text = f"# Common cases, tag `{tag}`\n\n" + "\n\n".join(parts) + "\n"
-    (ROOT / f"results/common/summary_{tag}.md").write_text(text)
+    (ROOT / f"results/common/summary_{tag}.md").write_text(text, encoding="utf-8")
     print(text)
 
 

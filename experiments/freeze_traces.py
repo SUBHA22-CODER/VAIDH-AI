@@ -8,17 +8,17 @@ from vaidh.common.adapter import run_case
 
 OUT = ROOT / "experiments/traces"
 OUT.mkdir(exist_ok=True)
-cases = {c["id"]: c for c in json.loads((S.data / "common/cases.json").read_text())} | {c["id"]: c for c in json.loads((ROOT / "experiments/cases_custom.json").read_text())}
+cases = {c["id"]: c for c in json.loads((S.data / "common/cases.json").read_text(encoding="utf-8"))} | {c["id"]: c for c in json.loads((ROOT / "experiments/cases_custom.json").read_text(encoding="utf-8"))}
 
 
 def put(name, case, run):
-    (OUT / f"{name}.json").write_text(json.dumps({"case": case, "run": run}, indent=1, ensure_ascii=False))
+    (OUT / f"{name}.json").write_text(json.dumps({"case": case, "run": run}, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 tag = sys.argv[1]
 runs = {}
 for system in ("proposed", "baseline"):
-    for r in json.loads((ROOT / f"results/common/{system}_all_{tag}.json").read_text()):
+    for r in json.loads((ROOT / f"results/common/{system}_all_{tag}.json").read_text(encoding="utf-8")):
         if "result" in r:
             runs[(r["case_id"], system)] = r["result"]
             put(f"{r['case_id']}-{system}", cases[r["case_id"]], r["result"])
