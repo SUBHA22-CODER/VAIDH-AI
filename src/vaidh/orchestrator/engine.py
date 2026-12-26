@@ -251,6 +251,10 @@ class Vaidh:
         return {"commitments": [{"what": m.content, "owner": m.metadata.get("owner"), "due": m.metadata.get("due"), "status": m.metadata.get("status")} for m in items], "open_actions": run.coord.open_actions(run.gate, run.matter)}
 
     async def _do_prepare_reminder(self, run: Run) -> dict:
+        if "team_internal" not in run.actor.allowed_visibility:  # one matter has one reminder, and it belongs to the lawyers
+            run.status = "refused"
+            run.notes.append("Only the legal team can set or change this matter's reminder. Please ask them.")
+            return {"refused": "not on the legal team"}
         pol = run.extras.get("reminder_timing_policy") or self._policy_from_text(run.text)
         if pol:
             self.db.set_state(f"reminder_policy:{run.matter}", {k: pol[k] for k in ("local_time", "calendar_days_before_confirmed_hearing")} | {"owner": pol.get("owner", "nisha")})

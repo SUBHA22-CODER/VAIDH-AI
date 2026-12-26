@@ -112,6 +112,7 @@ vaidh/
 ├── scripts/
 │   ├── build_zip.py            # Submission archive builder
 │   ├── ingest_data.py          # Corpus ingestion helper
+│   ├── load_test.py            # Latency, throughput and memory of a running server
 │   ├── run_demo.py             # End-to-end 5-task demonstration runner
 │   └── run_experiments.py      # Reproduces reported comparisons
 ├── src/vaidh/
@@ -370,6 +371,8 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 | Model server exits unexpectedly | Out of memory. Keep `--cache-ram 0` on `llama-server`. |
 | `"Failed to initialize samplers"` in `llama.cpp` | Remove `--reasoning-format none` from the `llama-server` command. |
 | Very slow answers | Keep `VAIDH_LLM_LOCAL_PARALLEL=1` so local models do not contend on CPU. |
+| `The model server did not answer` (503) | Start the model server, or set `VAIDH_LLM_PROVIDER=mock` for the offline rules. |
+| `This version is already on file with different text` (409) | Send the changed text as a new version. |
 | Command times out during another run | Run one job at a time. |
 | `"research library is not built yet"` | Place the dataset under `data/` and run `vaidh ingest`. |
 | `"Invalid host header"` | Open the app via `127.0.0.1` or `localhost`. |
@@ -384,6 +387,13 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 | [docs/ASSIGNMENT_MAPPING.md](docs/ASSIGNMENT_MAPPING.md) | Where each assignment requirement is implemented |
 | [docs/RESULTS.md](docs/RESULTS.md) | Measured experiments, including failed hypotheses and invalid runs |
 | [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) | Trust boundaries, resolved vulnerabilities, and remaining risks |
+| [docs/ENGINEERING_AUDIT.md](docs/ENGINEERING_AUDIT.md) | Audit of 26 December 2026: what was tested and found |
+| [docs/BUG_REPORT.md](docs/BUG_REPORT.md) | The 33 bugs found, their causes and fixes |
+| [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md) | Security findings of the audit |
+| [docs/PERFORMANCE_REPORT.md](docs/PERFORMANCE_REPORT.md) | Load measurements before and after the fixes |
+| [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) | What the tests cover, and what they cannot show |
+| [docs/REGRESSION_TESTS.md](docs/REGRESSION_TESTS.md) | Tests added for each bug |
+| [docs/RELEASE_READINESS.md](docs/RELEASE_READINESS.md) | Release checklist |
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Honest application, model, and evaluation limits |
 | [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md) | Engineering choices, trade-offs, and assumptions |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | Guide for recording the demo video |

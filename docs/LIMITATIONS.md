@@ -2,6 +2,9 @@
 
 ## Evaluation
 
+- **The measurements are older than the audit.** The experiments in RESULTS.md were run before the 33 fixes of 26 December. They were not repeated, except for one real-model check in [TEST_COVERAGE.md](TEST_COVERAGE.md).
+- **A prompt can be promoted for one better example.** In the real run of 26 December, the score went from 11 to 12 of 12 on the development examples and stayed at 8 of 10 on the others. More examples are needed to tell a real gain from chance.
+- **Prompt tests use the small model.** The optimiser scores prompts on the 1.7B model, but the verifier in the application uses the 4B model. A gain on one may not carry over.
 - **Small samples.** The common set has 12 cases, and most comparisons use two to four requests. A difference of one or two is not proof.
 - **Labels are ours.** The research claims, prompt examples and trace labels were written during this project, not by a lawyer. The trace labels were written after the official pass or fail results had been seen. They are not independent ground truth.
 - **One set of models on one computer.** Nothing here shows how a larger model would behave.
@@ -27,13 +30,15 @@
 - `Learner.feedback()` can lower a lesson's confidence and retire it. It is unit-tested, but the application does not call it yet.
 - The system learns two kinds of lesson, both written by fixed code. The model is not retrained.
 - Source authority levels are set by hand.
+- A deleted memory is no longer used, but its words remain in the records of requests that used it before.
 - Fact patterns are built for the kinds of document in the supplied matter. Other kinds depend more on the model.
 
 ## Reliability and workflow
 
 - The calendar, tasks and outbox are local tables. No real message is sent. "Exactly once" depends on the effect and its receipt sharing one database, so an outside service would need its own idempotency key.
 - The adaptive policy can leave a weak signal unread until someone asks about the file.
-- One request runs at a time, because there is one database writer.
+- One request runs at a time, because there is one database writer. Reading pages is not held up in the same way.
+- After several documents near the 200,000-character limit, a short question takes about 0.4 seconds of checking instead of 0.007. Measured in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
 
 ## Security
 

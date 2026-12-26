@@ -202,3 +202,17 @@ async def test_eight_identical_approvals_at_once_save_one_effect(api, app, fx):
     rs = await asyncio.gather(*(api.post(f"/api/v1/approvals/{ap['id']}/decide", json={"approve": True}, headers=as_("nisha")) for _ in range(8)))
     assert [r.json()["decision"] for r in rs].count("approved") == 1 and all(r.status_code == 200 for r in rs)
     assert len(app.db.all("SELECT * FROM effects")) == 1
+
+
+async def test_a_client_cannot_move_or_cancel_the_teams_reminder(api, app, fx):  # BUG-33
+    app.db.set_state("reminder_policy:A", team := {"local_time": "10:00:00", "calendar_days_before_confirmed_hearing": 1, "owner": "nisha"})
+    await api.post(ADD, json={"document": fx["documents"][("matter-a-court-notice", "v1")]}, headers=as_("nisha"))
+    before = app.db.all("SELECT id,status,payload_json FROM actions")
+    r = await api.post(ASK, json={"query": "Set a reminder at 6:00 PM on the day of the hearing.", "extras": {"reminder_timing_policy": {"local_time": "18:00:00", "calendar_days_before_confirmed_hearing": 0}}}, headers=as_("meera"))
+    assert r.status_code == 200 and "team" in r.json()["answer"]
+    assert app.db.get_state("reminder_policy:A") == team and app.db.all("SELECT id,status,payload_json FROM actions") == before
+
+
+@pytest.mark.parametrize("path", ["prompts", "eval/runs", "story", "matters", "memory", "approvals", "requests", "workflows"])
+async def test_every_reading_route_asks_who_is_reading(api, path):  # BUG-04
+    assert (await api.get(f"/api/v1/{path}")).status_code == 401

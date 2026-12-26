@@ -23,9 +23,23 @@ Measured results for these choices are in [RESULTS.md](RESULTS.md).
 
 ## Assumptions
 
-- The story's court notice, once superseded, makes any approval that names the old version invalid.
-- The person's identity comes from a trusted sign-in. The demo uses a selector in its place, so **do not expose this server to a network as it stands**.
-- A "private" note belongs to lawyers with that visibility on that matter.
+The assignment says: *"Where necessary, make reasonable assumptions and document them."* These are the ones the software depends on.
+
+| Where the brief is silent, VAIDH assumes | Why | If it is wrong |
+|---|---|---|
+| A newer court notice cancels every approval that names the old one. | The approval was given for other facts. | People approve again more often than needed. |
+| An approval covers one exact action and the exact document versions behind it. | A small change, such as another room, is a different action. | The same. |
+| Versions are numbered. `v1` that arrives after `v2` is history. | Post can arrive late. | A document with unnumbered versions is current when it arrives last. |
+| One version has one text. Different words under the same label are an error, and the first text is kept. | Otherwise a quoted passage could change without notice. | The sender must use a new version label. |
+| The court's date is stronger than a client's message, even a later one. | A client can misremember. | A correct client message stays "unconfirmed" until a notice arrives. |
+| A date without a year takes the year of its message. | Nothing else in the file gives one. | A message sent in December about January would be read wrongly. |
+| A day that does not exist, such as 31 April, is ignored. A missing time is called missing. | A guess could make someone miss a hearing. | A person must read the notice. |
+| All times are Indian Standard Time. | The parties, courts and papers are Indian. | Other places need a time zone for each matter. |
+| Each matter has one next hearing and one reminder, which belongs to the legal team. | The story never has two. | Two hearings in one matter need another key. |
+| The calendar, tasks and outbox may be local tables. | The brief asks for no real service. | An outside service needs its own idempotency key. |
+| "Not found" means not in the 230 supplied judgments. | They are the only permitted source. | Useful law outside them is missed. |
+| Identity comes from a trusted sign-in. The demo uses a selector in its place, so **do not expose this server to a network**. | The brief says a login system is not required. | Anyone could choose to be the lead lawyer. |
+| A "private" note may be read by lawyers with that visibility on that matter. | This is how the supplied records are marked. | Notes meant for one person need another level. |
 
 ## What did not work
 

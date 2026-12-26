@@ -1,5 +1,7 @@
 # Security review
 
+**A second audit on 26 December 2026 found and fixed 11 more problems: [SECURITY_AUDIT.md](SECURITY_AUDIT.md).**
+
 Reviewed 24 December 2026, by reading the code and by attacking a running copy with its own API. This is a student prototype for one computer. **It is not ready for real client files or for a network.**
 
 ## What we protect, and from whom

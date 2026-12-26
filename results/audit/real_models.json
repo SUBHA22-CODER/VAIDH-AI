@@ -1,0 +1,251 @@
+{
+ "date": "2026-12-26",
+ "models": [
+  "qwen3-1.7b",
+  "qwen3-4b-instruct-2507"
+ ],
+ "note": "One run through the web API, on 4 cores. The computer also ran software tests during the first minutes, so the first times are too long.",
+ "requests": [
+  {
+   "actor": "arjun",
+   "status": "success",
+   "seconds": 52.4,
+   "model_calls": 3,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "nisha",
+   "status": "success",
+   "seconds": 242.5,
+   "model_calls": 10,
+   "fallback_calls": 0,
+   "claims": [
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified"
+   ]
+  },
+  {
+   "actor": "arjun",
+   "status": "success",
+   "seconds": 9.8,
+   "model_calls": 1,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "arjun",
+   "status": "success",
+   "seconds": 141.2,
+   "model_calls": 11,
+   "fallback_calls": 0,
+   "claims": [
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified"
+   ]
+  },
+  {
+   "actor": "arjun",
+   "status": "success",
+   "seconds": 120.6,
+   "model_calls": 10,
+   "fallback_calls": 0,
+   "claims": [
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+    "verified"
+   ]
+  },
+  {
+   "actor": "kavya",
+   "status": "success",
+   "seconds": 95.1,
+   "model_calls": 7,
+   "fallback_calls": 0,
+   "claims": [
+    "verified",
+    "verified",
+    "verified",
+    "hedged"
+   ]
+  },
+  {
+   "actor": "dev",
+   "status": "needs_approval",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "nisha",
+   "status": "needs_approval",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "dev",
+   "status": "needs_approval",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "nisha",
+   "status": "needs_check",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "dev",
+   "status": "success",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "dev",
+   "status": "success",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "meera",
+   "status": "success",
+   "seconds": 5.4,
+   "model_calls": 1,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "farah",
+   "status": "refused",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "kavya",
+   "status": "success",
+   "seconds": 0.0,
+   "model_calls": 0,
+   "fallback_calls": 0,
+   "claims": []
+  },
+  {
+   "actor": "farah",
+   "status": "abstained",
+   "seconds": 2.4,
+   "model_calls": 1,
+   "fallback_calls": 0,
+   "claims": []
+  }
+ ],
+ "document_review_seconds": 80.1,
+ "saved_effects": 1,
+ "verifier_suite": {
+  "verifier": [
+   [
+    "false_acceptance_rate",
+    0.0,
+    0.0,
+    5.0
+   ],
+   [
+    "false_rejection_rate",
+    0.2,
+    1.0,
+    5.0
+   ],
+   [
+    "uncertain_rate",
+    0.2,
+    2.0,
+    10.0
+   ],
+   [
+    "claim_accuracy",
+    0.9,
+    9.0,
+    10.0
+   ]
+  ]
+ },
+ "prompt_optimiser": {
+  "before": {
+   "version": 1,
+   "dev": {
+    "accuracy": 0.9167,
+    "n": 12,
+    "false_accepts": 0,
+    "unsupported": 7,
+    "false_rejects": 1,
+    "supported": 5
+   },
+   "held_out": {
+    "accuracy": 0.8,
+    "n": 10,
+    "false_accepts": 0,
+    "unsupported": 5,
+    "false_rejects": 2,
+    "supported": 5
+   }
+  },
+  "after": {
+   "dev": {
+    "accuracy": 1.0,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "n": 12,
+    "supported": 5,
+    "unsupported": 7
+   },
+   "held_out": {
+    "accuracy": 0.8,
+    "false_accepts": 0,
+    "false_rejects": 2,
+    "n": 10,
+    "supported": 5,
+    "unsupported": 5
+   }
+  },
+  "decision": {
+   "version": 2,
+   "decision": "promoted",
+   "why": "development accuracy improved with no held-out or safety regression",
+   "content": "Evaluate whether the evidence supports the claim. If the evidence aligns with the claim, respond with \"supported.\" If it goes against the claim, respond with \"contradicted.\" If the evidence is missing, unclear, or ambiguous, respond with \"insufficient.\" Always base your judgment on the actual content and relationship between the evidence and the claim."
+  },
+  "usage": {
+   "model_calls": 45,
+   "cache_hits": 0,
+   "degraded_calls": 0,
+   "retries": 0,
+   "tool_calls": 0,
+   "input_tokens": 7118,
+   "output_tokens": 512,
+   "max_context_tokens": 256,
+   "models": [
+    "qwen3-1.7b",
+    "qwen3-4b-instruct-2507"
+   ]
+  }
+ }
+}

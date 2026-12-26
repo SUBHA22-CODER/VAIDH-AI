@@ -61,7 +61,7 @@ About 20 pages and 8 to 9 hours. If time is short, shorten the tables. Do not sk
 | Storage | SQLite, with full-text search |
 | Interfaces | Web page, API and command line, all using one engine |
 | API cost | 0, because the models run locally. Electricity was not measured. |
-| Tests | 142 automated tests passed. They use offline rules, so they check the software and not the models. |
+| Tests | 234 automated tests passed. They use offline rules, so they check the software and not the models. |
 
 These measurements were made on a cloud computer. If you run the project on your own computer, your times will differ.
 
@@ -595,6 +595,18 @@ Tell each as *what happened, why, what changed*.
 - The checks are cautious and reject true claims.
 - A real quotation can still be misread by the model.
 - One computer and two small models.
+
+### Assumptions
+
+The assignment's clarification policy says: *"Where necessary, make reasonable assumptions and document them."* The full list is in [TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md#assumptions). Three that are worth a place in the report:
+
+1. A changed court notice cancels an approval given for the old one.
+2. An old version that arrives late is history, not news.
+3. The court's date is stronger than a client's later message.
+
+**Add your own.** For each one, write whether you agree, and what a real law office might want instead. If you would choose differently, say so. That is your judgment, and only you can give it.
+
+The same policy says: *"We encourage you to experiment, explore different approaches and demonstrate your understanding rather than simply complete the assignment."* The strongest answer to that is an experiment you ran yourself: write your prediction first, then the result, then why they differ.
 
 ## 9. Conclusions
 

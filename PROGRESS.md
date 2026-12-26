@@ -16,7 +16,9 @@ Newest first. A phase is marked done only when it was run and checked.
 
 | Check | Status | Evidence |
 |---|---|---|
-| Automated tests | VERIFIED | 142 passed |
+| Automated tests | VERIFIED | 234 passed |
+| Full engineering audit | VERIFIED | 33 bugs fixed, `docs/BUG_REPORT.md` |
+| Experiments repeated after the audit | NOT DONE | One real-model run only, `docs/TEST_COVERAGE.md` |
 | Fresh install from the ZIP | VERIFIED | README followed in an empty folder, Linux only |
 | Web page, API, command line with real models | VERIFIED | `docs/RESULTS.md` |
 | Corrected benchmark, 36 runs | VERIFIED | 8 of 12 against 2 of 12, `results/common/summary_equal.md` |
@@ -39,6 +41,16 @@ Only the applicant can do these: the handwritten report, the video, and the subm
 - There is no real sign-in.
 
 ## Log
+
+### 26 December 2026, engineering audit
+
+- Every suspicion was first written as a test. 33 faults were real, and all are fixed. The most serious: with 8 people reading at once, up to half of the page reads failed, because threads shared one database connection without a lock.
+- Two faults could hide behind a good result: an old court notice that arrived late became the current one, and a model that died during a prompt test led to an untested prompt being promoted.
+- A first fix blocked a normal answer to the client. The older story tests caught it.
+- Complete story with both real models: 44 calls, no fallback, one saved reminder.
+- The optimiser promoted a new prompt for a gain of one example in twelve. That is allowed by the rules, but it is weak evidence.
+- The assumptions behind the design are now listed with reasons in `docs/TECHNICAL_DECISIONS.md`.
+- Not tested on Windows. The experiments in `docs/RESULTS.md` were not repeated.
 
 ### 26 December 2026 (IST), the two lines of work combined
 
