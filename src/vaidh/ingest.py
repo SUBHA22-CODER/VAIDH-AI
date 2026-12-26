@@ -1,6 +1,7 @@
 """Build the read-only research library from the permitted dataset files."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -17,10 +18,35 @@ def _rows(p: Path):
                 yield json.loads(line)
 
 
-def ingest_corpus(data: Path, db_path: Path) -> dict:
+def _remove(p: Path) -> None:
     for suffix in ("", "-wal", "-shm"):
+        Path(str(p) + suffix).unlink(missing_ok=True)
+
+
+def ingest_corpus(data: Path, db_path: Path) -> dict:
+    """Build beside the old library and swap at the end, so a failed or interrupted build leaves the old one in place."""
+    new = Path(str(db_path) + ".building")
+    _remove(new)
+    try:
+        rep = _build(data, new)
+    except BaseException:
+        _remove(new)
+        raise
+    for suffix in ("-wal", "-shm"):
         Path(str(db_path) + suffix).unlink(missing_ok=True)
-    db = Database(db_path, "corpus.sql")
+    os.replace(new, db_path)
+    return rep
+
+
+def _build(data: Path, path: Path) -> dict:
+    db = Database(path, "corpus.sql")
+    try:
+        return _fill(db, data)
+    finally:
+        db.close()
+
+
+def _fill(db: Database, data: Path) -> dict:
     rep: dict = {"problems": []}
     with db.tx():
         text = {}
@@ -64,5 +90,4 @@ def ingest_corpus(data: Path, db_path: Path) -> dict:
                 rep["problems"].append(f"embedding shape {profile} {shape}")
             rep[f"chunks_{profile}"] = k
         db.insert("ingest_report", {"report": dumps(rep)})
-    db.close()
     return rep

@@ -1,6 +1,8 @@
 """Durable workflows: every step is checkpointed, keyed, resumable and audited."""
 import inspect
 import json
+import logging
+import sqlite3
 from collections.abc import Callable
 
 from ..db.database import Database, dumps, new_id, now
@@ -71,6 +73,11 @@ class WorkflowRunner:
                         return self._fail(wid, i, state, str(e))
                 except ToolError as e:
                     return self._fail(wid, i, state, str(e))
+                except sqlite3.OperationalError:  # locked or full: nothing was decided, so the step can run again later
+                    raise
+                except Exception as e:  # a fault that will repeat: stop this workflow, or it would block every later recovery
+                    logging.getLogger(__name__).exception("workflow %s, step %s", wid, name)
+                    return self._fail(wid, i, state, f"internal error ({type(e).__name__})")
             state |= out
             with self.db.tx():
                 self._step(wid, i, "COMPLETED", out)

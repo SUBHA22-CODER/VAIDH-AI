@@ -113,7 +113,9 @@ class ActionService:
             return a, "no current approval for this exact payload and source versions"
         for s in json.loads(a["sources_json"]):
             cur = self.db.one("SELECT version FROM documents WHERE doc_id=? AND status='current'", (s["document_id"],))
-            if cur and cur["version"] != s["version"]:
+            if cur is None:
+                return a, f"source {s['document_id']} is not on file"
+            if cur["version"] != s["version"]:
                 return a, f"source {s['document_id']} changed from {s['version']} to {cur['version']}"
         return a, None
 
@@ -124,24 +126,29 @@ class ActionService:
             return None
         return {"action_id": action_id, "effect_id": r["id"], "committed_at": r["committed_at"], "payload": json.loads(r["payload_json"])} if r else None
 
+    def _already(self, actor: Actor, action_id: str) -> dict | None:
+        r = self.receipt(action_id, actor.allowed_matters)
+        if r is None:
+            return None
+        self.db.run("UPDATE actions SET status='executed',updated_at=? WHERE id=?", (now(), action_id))
+        return {"status": "already_done", **r}
+
     def execute(self, actor: Actor, action_id: str) -> dict:
         """Look in the ledger first, then validate at the last moment, then commit effect + receipt together."""
-        if r := self.receipt(action_id):
-            a = self.db.one("SELECT matter_id FROM actions WHERE id=?", (action_id,))
-            if a and a["matter_id"] in actor.allowed_matters:
-                self.db.run("UPDATE actions SET status='executed',updated_at=? WHERE id=?", (now(), action_id))
-                return {"status": "already_done", **r}
+        if done := self._already(actor, action_id):
+            return done
         if self.before_write:
             self.before_write({"action_id": action_id})
-        a, why = self.validate(actor, action_id)
-        if why:
-            if a and "changed" in why:
-                with self.db.tx():
+        with self.db.tx():  # the last check and the write are one step: no other program can act in between
+            if done := self._already(actor, action_id):
+                return done
+            a, why = self.validate(actor, action_id)
+            if why:
+                if a and "changed" in why:
                     self._set(action_id, "stale", a["reason"] if a["status"] == "stale" else why)
-            self.db.audit(actor.actor_id, "write_blocked", {"action_id": action_id, "why": why})
-            return {"status": "blocked", "why": why, "action_id": action_id}
-        p = json.loads(a["payload_json"])
-        with self.db.tx():
+                self.db.audit(actor.actor_id, "write_blocked", {"action_id": action_id, "why": why})
+                return {"status": "blocked", "why": why, "action_id": action_id}
+            p = json.loads(a["payload_json"])
             self.db.insert("effects", {"action_id": action_id, "tool": p.get("operation", a["intent"]), "matter_id": a["matter_id"], "payload_json": dumps(p), "actor_id": actor.actor_id, "committed_at": now()})
             self._apply(a, p)
             self._set(action_id, "executed", "committed")

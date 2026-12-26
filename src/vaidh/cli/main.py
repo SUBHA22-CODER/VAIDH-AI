@@ -13,10 +13,16 @@ def show(x) -> None:
     print(json.dumps(x, indent=2, ensure_ascii=False, default=str))
 
 
+def need_dataset(data: Path, part: str = "story/scenario.json") -> None:
+    if not (data / part).exists():
+        sys.exit(f"The assignment dataset was not found in {data}. Put it there, or set VAIDH_DATA_DIR to its folder.")
+
+
 def load_app():
     from ..orchestrator.engine import Vaidh
     from ..workflows import story
     s = get_settings()
+    need_dataset(s.data)
     if not s.corpus_db.exists():
         sys.exit("The research library is not built yet. Run: vaidh ingest")
     a = Vaidh(s)
@@ -29,7 +35,12 @@ def load_app():
 def cmd_ingest(a) -> int:
     from ..ingest import ingest_corpus
     s = get_settings()
-    show(ingest_corpus(Path(a.data_dir) if a.data_dir else s.data, s.corpus_db))
+    data = Path(a.data_dir) if a.data_dir else s.data
+    need_dataset(data, "documents/judgments.jsonl")
+    try:
+        show(ingest_corpus(data, s.corpus_db))
+    except PermissionError:
+        sys.exit("The library file is in use. Close the VAIDH server, then run this again. The old library was kept.")
     return 0
 
 
@@ -53,7 +64,11 @@ def cmd_query(a) -> int:
 
 
 def cmd_watch(a) -> int:
-    from ..workflows.story import StoryRunner
+    from ..workflows.story import StoryRunner, load_fixture
+    s = get_settings()
+    need_dataset(s.data)
+    if a.until and a.until not in (ids := [e["event_id"] for e in load_fixture(s.data / "story")["events"]]):
+        sys.exit(f"Unknown event. Choose one from {ids[0]} to {ids[-1]}.")
     r = StoryRunner(Path(a.out or ROOT / "var/watch"), a.policy).run(until=a.until)
     print(f"\n{len(r['windows'])} observation windows, {r['restarts']} worker restart(s), {len(r['final_state']['effects'])} committed effect(s). Usage: {r['usage']}")
     return 0
@@ -77,6 +92,7 @@ def cmd_optimize(a) -> int:
 
 def cmd_benchmark(a) -> int:
     s, out = get_settings(), Path(a.output)
+    need_dataset(s.data)
     if a.task == "common":
         from ..common.adapter import run_case
         cases = [c for c in json.loads((s.data / "common/cases.json").read_text(encoding="utf-8")) if not a.only or c["id"] in a.only]
@@ -112,6 +128,7 @@ def cmd_serve(a) -> int:
     import uvicorn
 
     from ..api.app import create_app
+    need_dataset(get_settings().data)
     uvicorn.run(create_app(), host=a.host, port=a.port)
     return 0
 
@@ -143,8 +160,8 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--out")
     add("eval", cmd_eval, "run an evaluation suite").add_argument("--suite", default="smoke")
     q = add("optimize-prompts", cmd_optimize, "propose, test and promote or reject a prompt change")
-    q.add_argument("--prompt", default="claim_verifier")
-    q.add_argument("--rounds", type=int, default=2)
+    q.add_argument("--prompt", default="claim_verifier", choices=["claim_verifier"], help="the only instruction with labelled examples to test it on")
+    q.add_argument("--rounds", type=int, default=2, choices=range(1, 11), metavar="1-10")
     q.add_argument("--json", action="store_true")
     q = add("benchmark", cmd_benchmark, "run the benchmark inputs")
     q.add_argument("--task", required=True, choices=["common", "research", "story"])

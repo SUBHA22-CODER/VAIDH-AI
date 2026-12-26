@@ -11,6 +11,7 @@ import re
 import sqlite3
 import time
 import weakref
+from functools import lru_cache
 from typing import Any
 
 import httpx
@@ -27,6 +28,14 @@ _TURNS: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()  # event loop ->
 def _turn(limit: int) -> asyncio.Semaphore:
     """Model servers on one computer share its cores. Two at once can be far slower than one after the other, so calls take turns."""
     return _TURNS.setdefault(asyncio.get_running_loop(), {}).setdefault(limit, asyncio.Semaphore(limit))
+
+
+@lru_cache(maxsize=4)
+def _cache_at(path: str) -> sqlite3.Connection:
+    """One open cache file for the whole program, not one for every request."""
+    c = sqlite3.connect(path, isolation_level=None, check_same_thread=False, timeout=15)
+    c.execute("CREATE TABLE IF NOT EXISTS c(k TEXT PRIMARY KEY, v TEXT)")
+    return c
 
 
 class ModelOutage(RuntimeError):
@@ -69,8 +78,7 @@ class LLMClient:
         self.log: list[dict] = []
         self._cache = None
         if self.s.llm_cache if use_cache is None else use_cache:
-            self._cache = sqlite3.connect(self.s.state / "llm_cache.sqlite", isolation_level=None, check_same_thread=False, timeout=15)
-            self._cache.execute("CREATE TABLE IF NOT EXISTS c(k TEXT PRIMARY KEY, v TEXT)")
+            self._cache = _cache_at(str(self.s.state / "llm_cache.sqlite"))
 
     # -- public ---------------------------------------------------------------
     async def chat(self, system: str, user: str, *, tier: Tier = Tier.FAST, max_tokens: int = 300, schema: dict | None = None,
@@ -159,10 +167,19 @@ class LLMClient:
             took = (time.perf_counter() - t0) * 1000
         if r.status_code >= 400:
             raise LLMError(f"HTTP {r.status_code}: {r.text[:200]}")
-        j = r.json()
-        text = re.sub(r"<think>.*?</think>", "", j["choices"][0]["message"]["content"] or "", flags=re.S).strip()
-        u = j.get("usage") or {}
-        return LLMResult(text=text, data=parse_json(text) if want_json else None, model=spec.name,
+        try:
+            j = r.json()
+            text = re.sub(r"<think>.*?</think>", "", j["choices"][0]["message"]["content"] or "", flags=re.S).strip()
+            u = j.get("usage") or {}
+        except (LookupError, TypeError, AttributeError) as e:
+            raise MalformedOutput("the reply is not a chat completion") from e
+        data = None
+        if want_json:
+            try:
+                data = fit(parse_json(text), body.get("response_format", {}).get("json_schema", {}).get("schema") or {"type": "object"})
+            except ValueError as e:
+                raise MalformedOutput(f"the reply does not follow the schema: {e}") from e
+        return LLMResult(text=text, data=data, model=spec.name,
                          input_tokens=u.get("prompt_tokens", 0), output_tokens=u.get("completion_tokens", 0),
                          latency_ms=took)
 
@@ -181,6 +198,33 @@ class LLMClient:
         self.log.append({"purpose": purpose, "model": r.model, "cached": r.cached, "degraded": r.degraded, "input_tokens": r.input_tokens,
                          "output_tokens": r.output_tokens, "latency_ms": round(r.latency_ms, 1), "input": body["messages"], "output": r.text})
         return r
+
+
+_TYPES = {"object": dict, "array": list, "string": str, "integer": int, "number": (int, float), "boolean": bool, "null": type(None)}
+
+
+def fit(v: Any, schema: dict) -> Any:
+    """Not every server enforces the schema it is given. Keep the list items that follow it, drop the others, refuse the rest."""
+    kinds = schema.get("type") or []
+    kinds = [kinds] if isinstance(kinds, str) else kinds
+    if kinds and not any(isinstance(v, _TYPES[k]) and not (isinstance(v, bool) and k in ("integer", "number")) for k in kinds):
+        raise ValueError(f"expected {' or '.join(kinds)}")
+    if "enum" in schema and v not in schema["enum"]:
+        raise ValueError("value not allowed")
+    if isinstance(v, dict):
+        if missing := [k for k in schema.get("required", []) if k not in v]:
+            raise ValueError(f"missing {', '.join(missing)}")
+        props = schema.get("properties", {})
+        return {k: fit(x, props[k]) if k in props else x for k, x in v.items()}
+    if isinstance(v, list) and "items" in schema:
+        good = []
+        for x in v:
+            with contextlib.suppress(ValueError):
+                good.append(fit(x, schema["items"]))
+        if v and not good:
+            raise ValueError("no usable item")
+        return good[:schema.get("maxItems")]
+    return v
 
 
 def parse_json(text: str) -> Any:

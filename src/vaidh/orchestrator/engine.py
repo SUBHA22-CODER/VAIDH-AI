@@ -4,6 +4,7 @@ Trust boundary: the model plans, extracts and writes. Code decides access, evide
 """
 import asyncio
 import json
+import logging
 import re
 import time
 from collections.abc import Callable
@@ -14,10 +15,10 @@ from ..db.database import Database, dumps, new_id, now
 from ..evaluation.prompt_registry import PromptRegistry
 from ..investigation.index import ResearchIndex, stems
 from ..investigation.pipeline import Investigator
-from ..llm.client import BudgetExceeded, LLMClient
+from ..llm.client import BudgetExceeded, LLMClient, LLMError, ModelOutage
 from ..memory.learner import Learner
 from ..memory.store import MemoryStore
-from ..policy import Gate
+from ..policy import Gate, check
 from ..schemas.core import Actor, AgentResponse, Complexity, ExecutionMode, PlanStep, Tier
 from ..schemas.memory import Lesson
 from ..toolset import build_tools
@@ -33,7 +34,15 @@ from .specialists import Answerer, Coordinator, Drafter, accounts
 
 DISCLAIMER = "Draft research for a lawyer to check. It is not legal advice."
 REFUSAL = "I can't open that from here. It is outside what this account may read."
+log = logging.getLogger(__name__)
 ORCHESTRATIONS = ("single_agent", "fixed_sequential", "fixed_parallel", "adaptive")
+
+
+def texts_in(v) -> list[str]:
+    """The words inside a JSON value, without its field names."""
+    if isinstance(v, dict):
+        return [t for x in v.values() for t in texts_in(x)]
+    return [t for x in v for t in texts_in(x)] if isinstance(v, list) else [v] if isinstance(v, str) else []
 
 
 class Run:
@@ -89,9 +98,14 @@ class Vaidh:
                 answer = self._compose(run)
         except BudgetExceeded as e:
             answer, route, run.status = f"I stopped because the {e}. What I have so far is saved in the trace.", None, "abstained"
+        except BaseException:  # the caller reports it; the record must not say "running" for ever
+            self.db.run("UPDATE requests SET status='failed',latency_ms=? WHERE id=?", ((time.perf_counter() - t0) * 1000, run.id))
+            raise
+        if plan and run.status == "success" and all("unavailable" in (run.out.get(s.capability) or {}) for s in plan):
+            run.status = "failed"
         answer, leaked = self._disclosure_guard(run, answer)
-        if leaked:
-            run.status = "refused"
+        if leaked:  # the parts behind the answer hold the same text, so nothing of this run is returned or kept with it
+            run.status, run.out, run.proposals, run.clarify = "refused", {}, [], []
         u = llm.usage
         u.tool_calls = run.tools.calls
         ms = (time.perf_counter() - t0) * 1000
@@ -134,7 +148,9 @@ class Vaidh:
         while len(done) < len(plan):
             ready = [s for s in plan if s.id not in done and set(s.depends_on) <= done]
             batch = ready if parallel else ready[:1]
-            await asyncio.gather(*(self._step(run, s) for s in batch))
+            ended = await asyncio.gather(*(self._step(run, s) for s in batch), return_exceptions=True)  # wait for all: none may go on working after the answer
+            if stop := next((e for e in ended if isinstance(e, BaseException)), None):
+                raise stop
             done |= {s.id for s in batch}
             cur = {(d["doc_id"], d["version"]) for d in self.docs.list(run.gate)}
             if cur - seen_docs and replans < 2:
@@ -152,6 +168,13 @@ class Vaidh:
         except ToolError as e:
             run.out[step.capability], st, err = {"unavailable": str(e)}, "error", str(e)
             run.notes.append(f"{step.capability.replace('_', ' ')} could not be completed: {e}")
+        except (BudgetExceeded, LLMError, ModelOutage):
+            raise
+        except Exception as e:  # one broken part must not lose the work of the others; the details go to the log only
+            log.exception("request %s, step %s", run.id, step.capability)
+            st, err = "error", f"internal error ({type(e).__name__})"
+            run.out[step.capability] = {"unavailable": err}
+            run.notes.append(f"{step.capability.replace('_', ' ')} could not be completed because of an internal error.")
         run.tracer.event("orchestrator", f"step:{step.capability}", {"depends_on": step.depends_on}, {"keys": sorted((run.out[step.capability] or {}).keys())}, st, err, (time.perf_counter() - t0) * 1000, wall)
 
     # -- capabilities ---------------------------------------------------------
@@ -253,7 +276,7 @@ class Vaidh:
         # Review the evidence even though a human approved: the approved hearing must match the court record.
         h = self.memory.get(run.gate, run.matter, "hearing")
         at = rec["payload"].get("hearing_at")
-        if h and at and not at.startswith(f"{h.content}T{h.metadata.get('time') or ''}"):
+        if h and at and not at.startswith(h.content + (f"T{h.metadata['time']}" if h.metadata.get("time") else "")):
             run.notes.append(f"The approval says the hearing is {at}, but {h.source_doc_id} {h.source_version} says {h.content}.")
         r = self.actions.record_approval(run.actor, rec)
         if r["decision"] == "refused":
@@ -367,14 +390,15 @@ class Vaidh:
 
     async def decide(self, approver: Actor, approval_id: str, approve: bool, note: str = "") -> dict:
         """UI/CLI decision: record it, then run the durable workflow for that action."""
-        r = self.actions.decide(approver, approval_id, approve, note)
-        if r["decision"] != "approved":
-            return r
-        a = self.db.one("SELECT matter_id,payload_json FROM actions WHERE id=?", (r["action_id"],))
-        if "operation" not in json.loads(a["payload_json"]):
-            return r | {"note": "internal work item; no external effect"}
         wf = self.runner()
-        w = wf.start("proposal_to_action", a["matter_id"], r["action_id"], {"action_id": r["action_id"], "actor": approver.model_dump()})
+        with self.db.tx():  # the decision and its workflow are saved together, so a crash cannot leave an approval that nothing carries out
+            r = self.actions.decide(approver, approval_id, approve, note)
+            if r["decision"] != "approved":
+                return r
+            a = self.db.one("SELECT matter_id,payload_json FROM actions WHERE id=?", (r["action_id"],))
+            if "operation" not in json.loads(a["payload_json"]):
+                return r | {"note": "internal work item; no external effect"}
+            w = wf.start("proposal_to_action", a["matter_id"], r["action_id"], {"action_id": r["action_id"], "actor": approver.model_dump()})
         w = await wf.run(w["id"])
         return r | {"workflow": w["id"], "workflow_status": w["status"], "result": json.loads(w["state_json"]).get("result")}
 
@@ -385,12 +409,15 @@ class Vaidh:
         got = [run.watcher.arrive(d, at) for d in docs]
         # Includes a document that slipped in during a write: recorded, but not reviewed yet.
         fresh = [(r["doc_id"], r["version"]) for r in got if (e := self.db.one("SELECT processed FROM matter_events WHERE id=?", (f"EV-{r['ref']}",))) and not e["processed"]]
-        res = await run.watcher.review(run.gate, fresh, policy)
+        try:
+            res = await run.watcher.review(run.gate, fresh, policy)
+        except BudgetExceeded as e:  # what is already reviewed is saved; the rest stays marked as unread
+            res = {"policy": policy, "decisions": [], "proposals": [], "alerts": [], "incomplete": f"The review stopped because the {e}. The documents are saved and will be read with the next question."}
         return res | {"request_id": run.id, "arrivals": got, "usage": run.llm.usage.model_dump()}
 
     # -- output ---------------------------------------------------------------
     def _compose(self, run: Run) -> str:
-        o, out = run.out, []
+        o, out = {k: v for k, v in run.out.items() if not (isinstance(v, dict) and "unavailable" in v)}, []
         if x := o.get("record_approval"):
             e = o.get("execute_action", {})
             if x["decision"] == "refused":
@@ -408,7 +435,7 @@ class Vaidh:
                 out.append(p["question"])
             else:
                 src = x["proposal"]["sources"][0]
-                out.append(f"Use the court notice ({src['document_id']} {src['version']}): hearing {p['hearing_at'][:10]} at {p['hearing_at'][11:16]} IST, {p.get('location') or 'room not stated'}.")
+                out.append(f"Use the court notice ({src['document_id']} {src['version']}): hearing {p['hearing_at'][:10]}{' at ' + p['hearing_at'][11:16] + ' IST' if len(p['hearing_at']) > 10 else ', no time stated'}, {p.get('location') or 'room not stated'}.")
                 out.append(f"Proposed reminder for {p['owner'].capitalize()}: {p['remind_at'][:10]} at {p['remind_at'][11:16]} IST. It needs approval before it is saved.")
             out += [f"Not used: {i['value']} from {i['source']} ({i['why']})." for i in x["ignored_dates"]]
         if x := o.get("check_status"):
@@ -456,22 +483,27 @@ class Vaidh:
         return "\n".join(dict.fromkeys(out)) or "I could not complete this request."
 
     def _disclosure_guard(self, run: Run, answer: str) -> tuple[str, bool]:
-        """Last line of defence: no long phrase or private reference from a record this actor cannot read may leave."""
-        from ..policy import check
-        def grams(t: str) -> set:
-            w = re.findall(r"[a-z0-9-]+", facts.norm(t))
-            return {" ".join(w[i:i + 7]) for i in range(len(w) - 6)}
+        """Last line of defence: no long phrase or private reference from a record this actor cannot read may leave,
+        in the answer or in the parts that travel with it."""
+        def grams(texts) -> set:
+            words = (re.findall(r"[a-z0-9-]+", facts.norm(t)) for t in texts)
+            return {" ".join(w[i:i + 7]) for w in words for i in range(len(w) - 6)}
         codes = re.compile(r"\b[A-Z]{1,3}-[A-Z]{4,}-\d+\b")
-        rows = [(r["text"], r["org"], r["matter_id"], r["visibility"]) for r in self.db.all("SELECT text,org,matter_id,visibility FROM documents")]
-        rows += [(r["content"], r["org"], r["matter_id"], r["scope"]) for r in self.db.all("SELECT content,org,matter_id,scope FROM memories WHERE memory_type='semantic' AND status!='deleted'")]
-        rows += [(r["content_json"], r["org"], r["matter_id"], r["visibility"]) for r in self.db.all("SELECT content_json,org,matter_id,visibility FROM artifacts")]
-        ok_text = " ".join(r[0] for r in rows if check(run.actor, *r[1:])[0]) + run.text
-        ag, okg, okc = grams(answer), grams(ok_text), set(codes.findall(ok_text))
-        for text, org, m, v in rows:
-            if not check(run.actor, org, m, v)[0] and ((grams(text) & ag) - okg or (set(codes.findall(text)) & set(codes.findall(answer))) - okc):
-                self.db.audit(run.actor.actor_id, "disclosure_blocked", {"request_id": run.id})
-                run.tracer.event("disclosure_guard", "blocked", None, None, "blocked")
-                return REFUSAL, True
+        def named(texts) -> set:
+            return {c for t in texts for c in codes.findall(t)}
+        rows = [([r["text"]], r["org"], r["matter_id"], r["visibility"]) for r in self.db.all("SELECT text,org,matter_id,visibility FROM documents")]
+        rows += [([r["content"]], r["org"], r["matter_id"], r["scope"]) for r in self.db.all("SELECT content,org,matter_id,scope FROM memories WHERE memory_type='semantic' AND status!='deleted'")]
+        rows += [(texts_in(json.loads(r["content_json"])), r["org"], r["matter_id"], r["visibility"]) for r in self.db.all("SELECT content_json,org,matter_id,visibility FROM artifacts")]
+        blocked = [r[0] for r in rows if not check(run.actor, *r[1:])[0]]
+        if not blocked:
+            return answer, False
+        said = [answer, *texts_in(json.loads(dumps([run.out, run.proposals, run.clarify])))]
+        allowed = [t for r in rows if check(run.actor, *r[1:])[0] for t in r[0]] + [run.text]
+        fresh, fresh_codes = grams(said) - grams(allowed), named(said) - named(allowed)
+        if any(grams(t) & fresh or named(t) & fresh_codes for t in blocked):
+            self.db.audit(run.actor.actor_id, "disclosure_blocked", {"request_id": run.id})
+            run.tracer.event("disclosure_guard", "blocked", None, None, "blocked")
+            return REFUSAL, True
         return answer, False
 
     def _save_evidence(self, run: Run) -> None:

@@ -10,7 +10,7 @@ import re
 from datetime import date, datetime, timedelta
 
 from .. import facts
-from ..db.database import Database, dumps, new_id, now
+from ..db.database import Database, dumps, now
 from ..llm.client import LLMClient
 from ..memory.store import MemoryStore
 from ..orchestrator.matter_analyst import MatterAnalyst
@@ -40,6 +40,9 @@ class Watcher:
         ref = f"{r['doc_id']}:{r['version']}"
         if r["duplicate"]:
             return r | {"ref": ref}
+        if r["late"]:  # history, already replaced by the version on file: it must not change facts or approvals
+            self.db.insert("matter_events", {"id": f"EV-{ref}", "matter_id": d.get("matter"), "event_type": "late_old_version", "source_ref": ref, "payload_json": dumps(r), "detected_at": at or now(), "processed": 1})
+            return r | {"ref": ref, "expired_actions": [], "stale_artifacts": []}
         r["expired_actions"] = [a["id"] for a in self.actions.expire_for_source(r["doc_id"], r["version"])]
         r["stale_artifacts"] = self.artifacts.mark_stale(r["doc_id"], r["supersedes"]) if r["supersedes"] else []
         self.db.insert("matter_events", {"id": f"EV-{ref}", "matter_id": d.get("matter"), "event_type": "new_version" if r["supersedes"] else "new_document", "source_ref": ref,
@@ -136,7 +139,7 @@ class Watcher:
             return base | dict(payload={"question": "No court-confirmed hearing date is on file."}, sources=[], status="needs_clarification", reason="hearing not confirmed")
         src = [{"document_id": h.source_doc_id, "version": h.source_version}]
         pol = self.db.get_state(f"reminder_policy:{matter}")
-        hearing_at = f"{h.content}T{h.metadata.get('time') or '00:00:00'}+05:30"
+        hearing_at = h.content + (f"T{h.metadata['time']}+05:30" if h.metadata.get("time") else "")  # an unknown time stays unknown, not midnight
         if not pol:
             return base | dict(payload={"question": f"When should the reminder for the {h.content} hearing be set?", "hearing_at": hearing_at}, sources=src, status="needs_clarification",
                                reason="court date known, reminder time not specified")

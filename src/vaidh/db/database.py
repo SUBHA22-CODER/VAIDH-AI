@@ -1,6 +1,7 @@
 """SQLite access. WAL for the workspace; `tx()` gives all-or-nothing writes."""
 import json
 import sqlite3
+import threading
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -27,7 +28,8 @@ class Database:
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        # The API serves sync routes from a thread pool; sqlite serialises access internally.
+        # The API serves sync routes from a thread pool. All threads share this connection, so a transaction in one must keep the others out.
+        self.lock = threading.RLock()
         self.conn = sqlite3.connect(self.path, isolation_level=None, check_same_thread=False, timeout=15)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA journal_mode=WAL")
@@ -35,33 +37,39 @@ class Database:
         self.conn.executescript((HERE / schema).read_text(encoding="utf-8"))
 
     def all(self, sql: str, args: Iterable = ()) -> list[dict]:
-        return [dict(r) for r in self.conn.execute(sql, tuple(args)).fetchall()]
+        with self.lock:
+            return [dict(r) for r in self.conn.execute(sql, tuple(args)).fetchall()]
 
     def one(self, sql: str, args: Iterable = ()) -> dict | None:
-        r = self.conn.execute(sql, tuple(args)).fetchone()
+        with self.lock:
+            r = self.conn.execute(sql, tuple(args)).fetchone()
         return dict(r) if r else None
 
     def run(self, sql: str, args: Iterable = ()) -> int:
-        return self.conn.execute(sql, tuple(args)).rowcount
+        with self.lock:
+            return self.conn.execute(sql, tuple(args)).rowcount
 
     def insert(self, table: str, row: dict, replace: bool = False) -> None:
         cols = ",".join(f'"{c}"' for c in row)
         verb = "INSERT OR REPLACE" if replace else "INSERT"
         vals = [dumps(v) if isinstance(v, (dict, list)) else v for v in row.values()]
-        self.conn.execute(f"{verb} INTO {table}({cols}) VALUES({','.join('?' * len(row))})", vals)
+        with self.lock:
+            self.conn.execute(f"{verb} INTO {table}({cols}) VALUES({','.join('?' * len(row))})", vals)
 
     @contextmanager
     def tx(self):
-        if self.conn.in_transaction:  # nested: join the outer transaction
-            yield self
-            return
-        self.conn.execute("BEGIN IMMEDIATE")
-        try:
-            yield self
-            self.conn.execute("COMMIT")
-        except BaseException:
-            self.conn.execute("ROLLBACK")
-            raise
+        with self.lock:
+            if self.conn.in_transaction:  # nested: join the outer transaction
+                yield self
+                return
+            self.conn.execute("BEGIN IMMEDIATE")
+            try:
+                yield self
+                self.conn.execute("COMMIT")
+            except BaseException:
+                if self.conn.in_transaction:  # a full disk can make SQLite undo the transaction by itself
+                    self.conn.execute("ROLLBACK")
+                raise
 
     def get_state(self, key: str, default: Any = None) -> Any:
         r = self.one("SELECT value FROM runtime_state WHERE key=?", (key,))
@@ -74,4 +82,5 @@ class Database:
         self.insert("audit_log", {"actor_id": actor_id, "event": event, "detail_json": dumps(detail), "created_at": now()})
 
     def close(self) -> None:
-        self.conn.close()
+        with self.lock:
+            self.conn.close()

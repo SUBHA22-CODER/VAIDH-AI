@@ -61,6 +61,12 @@ def seed_workspace(db: Database, fx: dict) -> None:
     db.set_state("team", [c["actor_id"] for c in fx["characters"] if "A" in c["allowed_matters"]])
 
 
+def remove_database(path: Path) -> None:
+    """The database and SQLite's own side files. A copy someone made beside them, such as workspace.sqlite.backup, is not ours to delete."""
+    for suffix in ("", "-wal", "-shm", "-journal"):
+        Path(str(path) + suffix).unlink(missing_ok=True)
+
+
 def snapshot(db: Database) -> dict:
     q = db.all
     return {"documents": q("SELECT doc_id,version,status FROM documents ORDER BY seq"), "tasks": q("SELECT id,title,owner,due,status FROM tasks ORDER BY id"), "calendar": q("SELECT id,title,owner,at,status FROM calendar ORDER BY id"),
@@ -112,8 +118,9 @@ class StoryRunner:
         self.story, self.out, self.policy, self.options, self.log = story or self.s.data / "story", out, policy, options or {}, log
         self.out.mkdir(parents=True, exist_ok=True)
         self.dbp = self.out / "workspace.sqlite"
-        for x in self.out.glob("workspace.sqlite*"):
-            x.unlink()
+        if self.dbp.resolve() == self.s.workspace_db.resolve():
+            raise SystemExit(f"{self.out} holds the application's own workspace, and a replay starts from an empty one. Choose another folder.")
+        remove_database(self.dbp)
         self.fx = load_fixture(self.story)
         self.people = {c["actor_id"]: make_actor(c) for c in self.fx["characters"]}
         db = Database(self.dbp)

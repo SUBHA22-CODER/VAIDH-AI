@@ -1,11 +1,13 @@
 """Deterministic reading of dates, amounts, status cues and source authority. Used to check model output, never to trust it."""
 import re
 import unicodedata
+from datetime import date
 
 MONTHS = {m: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
 MONTHS |= {k[:3]: v for k, v in list(MONTHS.items())} | {"sept": 9}
 _M = "|".join(sorted(MONTHS, key=len, reverse=True))
 DATE_RE = re.compile(rf"\b(\d{{4}})-(\d{{2}})-(\d{{2}})\b|\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_M})\.?,?\s*(\d{{4}})?\b|\b({_M})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s*(\d{{4}})?\b", re.I)
+CLOCK_24 = re.compile(r"(?<![\d:.])([01]?\d|2[0-3]):([0-5]\d)(?!\d)(?!\s*[AP]M\b)", re.I)
 TIME_RE = re.compile(r"\b(\d{1,2})[:.](\d{2})\s*(AM|PM)\b|\b(\d{1,2})\s*(AM|PM)\b", re.I)
 AMOUNT_RE = re.compile(r"(?:INR|Rs\.?|₹)\s*([\d,]+)", re.I)
 TENTATIVE = re.compile(r"\btentative|suggest|proposed|informal|had heard|heard|old diary|not (?:yet )?confirmed|unconfirmed|no court confirmation|is the .*\?|maybe|perhaps|may be\b|possibly", re.I)
@@ -36,18 +38,20 @@ def dates(text: str, default_year: int | None = None) -> list[str]:
             y, mo, d = int(m.group(6) or default_year or 0), MONTHS[m.group(5).lower()], int(m.group(4))
         else:
             y, mo, d = int(m.group(9) or default_year or 0), MONTHS[m.group(7).lower()], int(m.group(8))
-        if y and 1 <= mo <= 12 and 1 <= d <= 31:
-            out.append(f"{y:04d}-{mo:02d}-{d:02d}")
+        try:
+            out.append(date(y, mo, d).isoformat())
+        except ValueError:  # no year, or a day such as 31 April
+            continue
     return out
 
 
 def time_of_day(text: str) -> str | None:
-    m = TIME_RE.search(text)
-    if not m:
-        return None
-    h, mi, ap = (int(m.group(1)), int(m.group(2)), m.group(3)) if m.group(1) else (int(m.group(4)), 0, m.group(5))
-    h = h % 12 + (12 if ap.upper() == "PM" else 0)
-    return f"{h:02d}:{mi:02d}:00"
+    for m in TIME_RE.finditer(text):
+        h, mi, ap = (int(m.group(1)), int(m.group(2)), m.group(3)) if m.group(1) else (int(m.group(4)), 0, m.group(5))
+        if 1 <= h <= 12 and mi < 60:
+            return f"{h % 12 + (12 if ap.upper() == 'PM' else 0):02d}:{mi:02d}:00"
+    m = CLOCK_24.search(text)
+    return f"{int(m.group(1)):02d}:{m.group(2)}:00" if m else None
 
 
 def amounts(text: str) -> list[int]:

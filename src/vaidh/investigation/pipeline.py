@@ -23,7 +23,9 @@ def proposition_of(question: str) -> str:
     """The sentence under test, without the surrounding instructions."""
     m = re.search(r"\b(?:proposition|argues?|claims?|says|contends?|whether it is right|view) that (.+?)(?:[.?]\s|[.?]$|$)", question, re.S)
     p = m.group(1) if m else re.split(r"(?<=[.?])\s", question.strip())[0]
-    p = p.strip().rstrip("?.")
+    p = p.strip().rstrip("?.").strip()
+    if not p:  # nothing but punctuation before the first break
+        p = question.strip(" ?.\n\t") or "The question as asked"
     return p[0].upper() + p[1:] + "."
 
 

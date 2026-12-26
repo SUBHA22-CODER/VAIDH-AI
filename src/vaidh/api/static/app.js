@@ -274,6 +274,8 @@ const storyAnswer = (x) => el("div", { className: "result" }, el("p", { classNam
 
 function storyResult(r) {
   const out = [];
+  if (r.hidden) out.push(el("p", { className: "result" }, `This event was handled for ${r.asked_by}, who may read things that ${me().name} may not. `
+    + (r.type === "deliver_request" ? `To read the answer, choose ${r.asked_by} under Working as, then look in the earlier questions on the Ask page.` : `To see the outcome, choose ${r.readers.join(" or ")} under Working as.`)));
   if (r.note) out.push(el("p", { className: "result" }, r.note));
   if (r.response) out.push(storyAnswer(r));
   if (r.during_write) out.push(el("p", { className: "warn status" }, `Event ${r.during_write} happened while that action was being saved.`));
