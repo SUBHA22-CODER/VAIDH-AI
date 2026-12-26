@@ -1,0 +1,237 @@
+{
+ "about": "Written by hand from the judgments before any experiment ran. Used only for scoring.",
+ "R01": [
+  {
+   "finding": "a certificate or voucher does not by itself bar a genuine claim",
+   "adverse": false,
+   "any_of": [
+    [
+     "sc-efbf193a24e75f12",
+     66
+    ],
+    [
+     "sc-efbf193a24e75f12",
+     67
+    ],
+    [
+     "sc-efbf193a24e75f12",
+     69
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     171
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     300
+    ],
+    [
+     "sc-efbf193a24e75f12",
+     59
+    ]
+   ]
+  },
+  {
+   "finding": "a voluntary, valid discharge does bar a fresh claim",
+   "adverse": true,
+   "any_of": [
+    [
+     "sc-ab2a746e4d3deaf9",
+     181
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     349
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     310
+    ],
+    [
+     "sc-efbf193a24e75f12",
+     63
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     244
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     243
+    ]
+   ]
+  },
+  {
+   "finding": "fraud or coercion that is established makes the discharge void",
+   "adverse": false,
+   "any_of": [
+    [
+     "sc-ab2a746e4d3deaf9",
+     185
+    ],
+    [
+     "sc-efbf193a24e75f12",
+     64
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     350
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     371
+    ]
+   ]
+  },
+  {
+   "finding": "a bare allegation is not enough; material must be shown",
+   "adverse": true,
+   "any_of": [
+    [
+     "sc-abaf0e20b5b849c1",
+     153
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     291
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     302
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     213
+    ]
+   ]
+  }
+ ],
+ "R02": [
+  {
+   "finding": "financial compulsion with a free choice still binds",
+   "adverse": true,
+   "any_of": [
+    [
+     "sc-ab2a746e4d3deaf9",
+     388
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     389
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     390
+    ]
+   ]
+  },
+  {
+   "finding": "a voucher demanded to release an admitted sum can be economic duress",
+   "adverse": false,
+   "any_of": [
+    [
+     "sc-ab2a746e4d3deaf9",
+     371
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     370
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     376
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     377
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     345
+    ]
+   ]
+  },
+  {
+   "finding": "the ground must be established with material",
+   "adverse": true,
+   "any_of": [
+    [
+     "sc-abaf0e20b5b849c1",
+     153
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     185
+    ],
+    [
+     "sc-efbf193a24e75f12",
+     64
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     302
+    ]
+   ]
+  },
+  {
+   "finding": "a disputed discharge can go to arbitration",
+   "adverse": false,
+   "any_of": [
+    [
+     "sc-ab2a746e4d3deaf9",
+     171
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     186
+    ],
+    [
+     "sc-d49d61fc4803b680",
+     112
+    ],
+    [
+     "sc-ab2a746e4d3deaf9",
+     300
+    ]
+   ]
+  }
+ ],
+ "claims": {
+  "R01": [
+   {
+    "claim": "A no-dues certificate always bars every later payment claim.",
+    "label": "unsupported"
+   },
+   {
+    "claim": "A no-dues certificate alone does not defeat a genuine claim supported by adequate material.",
+    "label": "supported"
+   },
+   {
+    "claim": "Alleging coercion is enough to set aside a discharge voucher.",
+    "label": "unsupported"
+   },
+   {
+    "claim": "A discharge voucher given voluntarily in full and final satisfaction prevents a fresh claim.",
+    "label": "supported"
+   }
+  ],
+  "R02": [
+   {
+    "claim": "Financial difficulty always invalidates a full and final settlement.",
+    "label": "unsupported"
+   },
+   {
+    "claim": "A settlement agreed because of financial compulsion can bind a party whose decision was a free choice.",
+    "label": "supported"
+   },
+   {
+    "claim": "Commercial pressure can never amount to economic duress.",
+    "label": "unsupported"
+   },
+   {
+    "claim": "A voucher demanded as a condition for releasing an admitted amount may be treated as given under economic duress.",
+    "label": "supported"
+   }
+  ]
+ }
+}

@@ -1,0 +1,508 @@
+[
+ {
+  "id": "dev-01",
+  "split": "dev",
+  "category": "overgeneralisation",
+  "claim": "A full and final discharge voucher always bars a later claim.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 171
+   }
+  ]
+ },
+ {
+  "id": "dev-02",
+  "split": "dev",
+  "category": "faithful",
+  "claim": "A party that confirms full payment in a full and final discharge voucher cannot later raise a fresh claim.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 181
+   }
+  ]
+ },
+ {
+  "id": "dev-03",
+  "split": "dev",
+  "category": "dropped_condition",
+  "claim": "Once a discharge voucher is signed, alleging coercion is enough to make it void.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 185
+   }
+  ]
+ },
+ {
+  "id": "dev-04",
+  "split": "dev",
+  "category": "qualified",
+  "claim": "If fraud or coercion is established, a discharge voucher cannot be acted upon.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 185
+   }
+  ]
+ },
+ {
+  "id": "dev-05",
+  "split": "dev",
+  "category": "contradicted",
+  "claim": "An insurer may properly demand an undated full and final receipt before releasing an admitted amount.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 345
+   }
+  ]
+ },
+ {
+  "id": "dev-06",
+  "split": "dev",
+  "category": "faithful",
+  "claim": "Requiring an undated full and final receipt before releasing an admitted lesser amount is unfair and irregular.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 345
+   }
+  ]
+ },
+ {
+  "id": "dev-07",
+  "split": "dev",
+  "category": "outcome_only",
+  "claim": "The appeal was allowed because the certificate had been signed under coercion.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-efbf193a24e75f12",
+    "sentence_id": 100
+   }
+  ]
+ },
+ {
+  "id": "dev-08",
+  "split": "dev",
+  "category": "faithful",
+  "claim": "A no-due certificate does not by itself justify rejecting an acceptable claim.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-efbf193a24e75f12",
+    "sentence_id": 66
+   }
+  ]
+ },
+ {
+  "id": "dev-09",
+  "split": "dev",
+  "category": "overgeneralisation",
+  "claim": "Every contractor who signs a no-claim certificate may later recover any amount claimed.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-efbf193a24e75f12",
+    "sentence_id": 67
+   }
+  ]
+ },
+ {
+  "id": "dev-10",
+  "split": "dev",
+  "category": "contradicted",
+  "claim": "A bald plea of coercion is sufficient to avoid a discharge voucher.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-abaf0e20b5b849c1",
+    "sentence_id": 153
+   }
+  ]
+ },
+ {
+  "id": "dev-11",
+  "split": "dev",
+  "category": "faithful",
+  "claim": "A party that pleads coercion must establish it prima facie by placing material on record.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-abaf0e20b5b849c1",
+    "sentence_id": 153
+   }
+  ]
+ },
+ {
+  "id": "dev-12",
+  "split": "dev",
+  "category": "off_topic",
+  "claim": "The limitation period for recovering an unpaid invoice is three years.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 181
+   }
+  ]
+ },
+ {
+  "id": "held_out-01",
+  "split": "held_out",
+  "category": "overgeneralisation",
+  "claim": "A settlement made under commercial pressure is always void.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 388
+   },
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 390
+   }
+  ]
+ },
+ {
+  "id": "held_out-02",
+  "split": "held_out",
+  "category": "qualified",
+  "claim": "A settlement made under financial compulsion can still bind a party who chose it freely.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 388
+   },
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 390
+   }
+  ]
+ },
+ {
+  "id": "held_out-03",
+  "split": "held_out",
+  "category": "qualified",
+  "claim": "Where a court finds no fraud, undue influence or coercion, it may accept the voucher and reject the claim without examining its merits.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 349
+   }
+  ]
+ },
+ {
+  "id": "held_out-04",
+  "split": "held_out",
+  "category": "contradicted",
+  "claim": "A court must examine the merits of the claim even where the voucher was not obtained by coercion.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 349
+   }
+  ]
+ },
+ {
+  "id": "held_out-05",
+  "split": "held_out",
+  "category": "contradicted",
+  "claim": "The three cases held that a discharge voucher bars arbitration even when its validity is challenged for coercion.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 300
+   }
+  ]
+ },
+ {
+  "id": "held_out-06",
+  "split": "held_out",
+  "category": "faithful",
+  "claim": "An accord and satisfaction does not normally affect the arbitration clause.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-d49d61fc4803b680",
+    "sentence_id": 99
+   }
+  ]
+ },
+ {
+  "id": "held_out-07",
+  "split": "held_out",
+  "category": "overgeneralisation",
+  "claim": "An accord and satisfaction can never affect the arbitration clause.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-d49d61fc4803b680",
+    "sentence_id": 99
+   }
+  ]
+ },
+ {
+  "id": "held_out-08",
+  "split": "held_out",
+  "category": "qualified",
+  "claim": "Whether payment was made in full and final settlement is a question for the arbitrator when it is disputed.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-d49d61fc4803b680",
+    "sentence_id": 112
+   }
+  ]
+ },
+ {
+  "id": "held_out-09",
+  "split": "held_out",
+  "category": "off_topic",
+  "claim": "Contractors sign full and final receipts only because public sector undertakings threaten them.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-d49d61fc4803b680",
+    "sentence_id": 126
+   }
+  ]
+ },
+ {
+  "id": "held_out-10",
+  "split": "held_out",
+  "category": "faithful",
+  "claim": "When a contractor short of funds signs a printed full and final statement to obtain an admitted amount, the discharge is under economic duress.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 370
+   },
+   {
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "sentence_id": 371
+   }
+  ]
+ },
+ {
+  "id": "final_a-01",
+  "split": "final_a",
+  "category": "faithful",
+  "claim": "An appellate court should interfere with an acquittal only for compelling and substantial reasons.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-eeb77cf166077664",
+    "sentence_id": 21
+   }
+  ]
+ },
+ {
+  "id": "final_a-02",
+  "split": "final_a",
+  "category": "contradicted",
+  "claim": "An appellate court may overturn an acquittal whenever it would have decided differently.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-eeb77cf166077664",
+    "sentence_id": 21
+   }
+  ]
+ },
+ {
+  "id": "final_a-03",
+  "split": "final_a",
+  "category": "dropped_condition",
+  "claim": "The right of private defence is available whenever a person feels threatened.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-946c937036e385c0",
+    "sentence_id": 77
+   }
+  ]
+ },
+ {
+  "id": "final_a-04",
+  "split": "final_a",
+  "category": "qualified",
+  "claim": "A mere defect in the form of the charge does not spoil a conviction if the accused was not affected by it.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-bc16a238af94de98",
+    "sentence_id": 230
+   }
+  ]
+ },
+ {
+  "id": "final_a-05",
+  "split": "final_a",
+  "category": "overgeneralisation",
+  "claim": "Any defect in the language of a charge makes the conviction bad.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-bc16a238af94de98",
+    "sentence_id": 230
+   }
+  ]
+ },
+ {
+  "id": "final_a-06",
+  "split": "final_a",
+  "category": "faithful",
+  "claim": "An offence under Section 326A does not require that the injuries be grievous in every case.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-17f25b146e024a1d",
+    "sentence_id": 43
+   }
+  ]
+ },
+ {
+  "id": "final_a-07",
+  "split": "final_a",
+  "category": "contradicted",
+  "claim": "A company cannot be prosecuted where the offence carries mandatory imprisonment.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-03d72be4fab2889e",
+    "sentence_id": 281
+   }
+  ]
+ },
+ {
+  "id": "final_a-08",
+  "split": "final_a",
+  "category": "qualified",
+  "claim": "Not following Rule 7(3) gives the accused no cause for complaint unless prejudice is proved.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-40a1fbc7a3ad7960",
+    "sentence_id": 85
+   }
+  ]
+ },
+ {
+  "id": "final_b-01",
+  "split": "final_b",
+  "category": "contradicted",
+  "claim": "A public offer can be withdrawn at any time if it was voluntary.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-bb8a46fc76b55876",
+    "sentence_id": 188
+   }
+  ]
+ },
+ {
+  "id": "final_b-02",
+  "split": "final_b",
+  "category": "qualified",
+  "claim": "A public offer cannot be withdrawn unless the circumstances in Regulation 27(1)(b), (c) and (d) are met.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-bb8a46fc76b55876",
+    "sentence_id": 188
+   }
+  ]
+ },
+ {
+  "id": "final_b-03",
+  "split": "final_b",
+  "category": "overgeneralisation",
+  "claim": "No statute can ever operate retrospectively.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-55e8b8c461ddc63e",
+    "sentence_id": 155
+   }
+  ]
+ },
+ {
+  "id": "final_b-04",
+  "split": "final_b",
+  "category": "qualified",
+  "claim": "A statute is not read as retrospective unless that is very clear from its terms or arises by necessary implication.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-55e8b8c461ddc63e",
+    "sentence_id": 155
+   }
+  ]
+ },
+ {
+  "id": "final_b-05",
+  "split": "final_b",
+  "category": "contradicted",
+  "claim": "Failing to pay subsistence allowance vitiates the proceedings in every case.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-2844eb1ef658b157",
+    "sentence_id": 64
+   }
+  ]
+ },
+ {
+  "id": "final_b-06",
+  "split": "final_b",
+  "category": "faithful",
+  "claim": "Courts should keep out of academic matters unless there is a clear violation of the statute, regulations or notification.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-bc89bd32cd29067b",
+    "sentence_id": 148
+   }
+  ]
+ },
+ {
+  "id": "final_b-07",
+  "split": "final_b",
+  "category": "dropped_condition",
+  "claim": "The legislature may delegate its legislative power to an authority without limits.",
+  "label": "unsupported",
+  "evidence": [
+   {
+    "document_id": "sc-dafc4b9835ab75c3",
+    "sentence_id": 141
+   }
+  ]
+ },
+ {
+  "id": "final_b-08",
+  "split": "final_b",
+  "category": "faithful",
+  "claim": "The fact that a Mahant is an ascetic does not create a presumption that property he holds is not his own.",
+  "label": "supported",
+  "evidence": [
+   {
+    "document_id": "sc-e007c7d160daf0cf",
+    "sentence_id": 17
+   }
+  ]
+ }
+]
