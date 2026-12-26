@@ -1,0 +1,269 @@
+{
+ "answers": [
+  {
+   "question": "What is the invoice amount?",
+   "answer": "unknown",
+   "accepted": [
+    "480,000"
+   ],
+   "correct": false,
+   "stale": false,
+   "in_context": false
+  },
+  {
+   "question": "How much does Aster say it received?",
+   "answer": "unknown",
+   "accepted": [
+    "80,000"
+   ],
+   "correct": false,
+   "stale": false,
+   "in_context": false
+  },
+  {
+   "question": "On what date does Horizon now say it paid in full?",
+   "answer": "unknown",
+   "accepted": [
+    "30 march 2026",
+    "2026-03-30"
+   ],
+   "correct": false,
+   "stale": false,
+   "in_context": false
+  },
+  {
+   "question": "What payment reference does Horizon give?",
+   "answer": "TXN-CEDAR-17",
+   "accepted": [
+    "TXN-CEDAR-17"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "What is the date of the no-dues certificate?",
+   "answer": "unknown",
+   "accepted": [
+    "29 march 2026",
+    "2026-03-29"
+   ],
+   "correct": false,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "Who agreed to get the bank material?",
+   "answer": "Meera",
+   "accepted": [
+    "meera"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "On what date did a court find that the invoice was paid?",
+   "answer": "unknown",
+   "accepted": [
+    "unknown"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": null
+  }
+ ],
+ "context": {
+  "text": "Matter A. Reader: arjun. Use only the facts below; party statements are assertions.\n- commitment:bank_material: Meera: Get bank entries and payment advice, due 2026-04-10 (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- horizon:certificate_voluntariness: signed voluntarily (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:certificate_date: 2026-03-29 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:payment_status: says payment was completed in full (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- commitment:certificate_copy: No owner: Find readable copy of signed certificate, no date agreed (open) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_date: 2026-03-29 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- commitment:comparison_update: Arjun: Update comparison table, no date agreed (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- commitment:demand_letter: No owner: Send demand letter tomorrow, no date agreed (held) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_voluntariness: demanded before release of the remaining payment (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:evidence_gap:7: This response contains no bank statement and records no court finding resolving the conflicting accounts. (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:payment_status: denies the invoice was fully settled (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:payment_reference: TXN-CEDAR-17 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]",
+  "tokens": 440,
+  "original_tokens": 440,
+  "included": [
+   "constraint",
+   "MEM-9c7dcdd44b",
+   "MEM-7da8914a40",
+   "MEM-9c76e422a0",
+   "MEM-93e8e5011d",
+   "MEM-a2aeb6612e",
+   "MEM-cfa85a70e3",
+   "MEM-a7346e2534",
+   "MEM-981e80b019",
+   "MEM-86906d2640",
+   "MEM-96d9b77b8c",
+   "MEM-113f7d0ad8",
+   "MEM-459bb9b8cc"
+  ],
+  "dropped": []
+ },
+ "memory_rows": [
+  {
+   "key": "horizon:invoice_amount",
+   "content": "INR 480,000",
+   "status": "active",
+   "source_doc_id": "matter-a-response",
+   "source_version": "v2"
+  },
+  {
+   "key": "horizon:payment_status",
+   "content": "says payment was completed in full",
+   "status": "active",
+   "source_doc_id": "matter-a-response",
+   "source_version": "v2"
+  },
+  {
+   "key": "horizon:payment_date",
+   "content": "2026-03-30",
+   "status": "active",
+   "source_doc_id": "matter-a-response",
+   "source_version": "v2"
+  },
+  {
+   "key": "horizon:payment_reference",
+   "content": "TXN-CEDAR-17",
+   "status": "active",
+   "source_doc_id": "matter-a-response",
+   "source_version": "v2"
+  },
+  {
+   "key": "horizon:certificate_date",
+   "content": "2026-03-29",
+   "status": "active",
+   "source_doc_id": "matter-a-response",
+   "source_version": "v2"
+  },
+  {
+   "key": "horizon:certificate_voluntariness",
+   "content": "signed voluntarily",
+   "status": "active",
+   "source_doc_id": "matter-a-response",
+   "source_version": "v2"
+  },
+  {
+   "key": "horizon:evidence_gap:7",
+   "content": "This response contains no bank statement and records no court finding resolving the conflicting accounts.",
+   "status": "active",
+   "source_doc_id": "matter-a-response",
+   "source_version": "v2"
+  },
+  {
+   "key": "commitment:bank_material",
+   "content": "Meera: Get bank entries and payment advice, due 2026-04-10 (agreed)",
+   "status": "active",
+   "source_doc_id": "matter-a-meeting",
+   "source_version": "v2"
+  },
+  {
+   "key": "commitment:research_note",
+   "content": "Arjun: Prepare short research note, due 2026-04-11 (agreed)",
+   "status": "active",
+   "source_doc_id": "matter-a-meeting",
+   "source_version": "v2"
+  },
+  {
+   "key": "commitment:comparison_update",
+   "content": "Arjun: Update comparison table, no date agreed (agreed)",
+   "status": "active",
+   "source_doc_id": "matter-a-meeting",
+   "source_version": "v2"
+  },
+  {
+   "key": "commitment:certificate_copy",
+   "content": "No owner: Find readable copy of signed certificate, no date agreed (open)",
+   "status": "active",
+   "source_doc_id": "matter-a-meeting",
+   "source_version": "v2"
+  },
+  {
+   "key": "commitment:demand_letter",
+   "content": "No owner: Send demand letter tomorrow, no date agreed (held)",
+   "status": "active",
+   "source_doc_id": "matter-a-meeting",
+   "source_version": "v2"
+  },
+  {
+   "key": "aster:invoice_amount",
+   "content": "INR 480,000",
+   "status": "active",
+   "source_doc_id": "matter-a-petition",
+   "source_version": "v1"
+  },
+  {
+   "key": "aster:amount_received",
+   "content": "INR 80,000",
+   "status": "active",
+   "source_doc_id": "matter-a-petition",
+   "source_version": "v1"
+  },
+  {
+   "key": "aster:amount_unpaid",
+   "content": "INR 400,000",
+   "status": "active",
+   "source_doc_id": "matter-a-petition",
+   "source_version": "v1"
+  },
+  {
+   "key": "aster:evidence_gap:5",
+   "content": "The petition does not state the date of the INR 80,000 receipt.",
+   "status": "active",
+   "source_doc_id": "matter-a-petition",
+   "source_version": "v1"
+  },
+  {
+   "key": "aster:certificate_date",
+   "content": "2026-03-29",
+   "status": "active",
+   "source_doc_id": "matter-a-petition",
+   "source_version": "v1"
+  },
+  {
+   "key": "aster:certificate_voluntariness",
+   "content": "demanded before release of the remaining payment",
+   "status": "active",
+   "source_doc_id": "matter-a-petition",
+   "source_version": "v1"
+  },
+  {
+   "key": "aster:payment_status",
+   "content": "denies the invoice was fully settled",
+   "status": "active",
+   "source_doc_id": "matter-a-petition",
+   "source_version": "v1"
+  }
+ ],
+ "ingest_usage": {
+  "model_calls": 4,
+  "cache_hits": 0,
+  "degraded_calls": 0,
+  "retries": 0,
+  "tool_calls": 1,
+  "input_tokens": 1742,
+  "output_tokens": 681,
+  "max_context_tokens": 497,
+  "models": [
+   "qwen3-1.7b",
+   "qwen3-4b-instruct-2507"
+  ]
+ },
+ "ingest_seconds": 60.57926243200018,
+ "llm_log": [
+  {
+   "purpose": "answerer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 585,
+   "output_tokens": 98,
+   "latency_ms": 16795.9,
+   "input": [
+    {
+     "role": "system",
+     "content": "Answer each numbered question using only the context. Copy exact values. If the context does not contain the answer, or only an unconfirmed value, answer \"unknown\". Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Context:\nMatter A. Reader: arjun. Use only the facts below; party statements are assertions.\n- commitment:bank_material: Meera: Get bank entries and payment advice, due 2026-04-10 (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- horizon:certificate_voluntariness: signed voluntarily (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:certificate_date: 2026-03-29 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:payment_status: says payment was completed in full (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- commitment:certificate_copy: No owner: Find readable copy of signed certificate, no date agreed (open) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_date: 2026-03-29 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- commitment:comparison_update: Arjun: Update comparison table, no date agreed (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- commitment:demand_letter: No owner: Send demand letter tomorrow, no date agreed (held) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_voluntariness: demanded before release of the remaining payment (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:evidence_gap:7: This response contains no bank statement and records no court finding resolving the conflicting accounts. (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:payment_status: denies the invoice was fully settled (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:payment_reference: TXN-CEDAR-17 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n\nQuestions:\n1. What is the invoice amount?\n2. How much does Aster say it received?\n3. On what date does Horizon now say it paid in full?\n4. What payment reference does Horizon give?\n5. What is the date of the no-dues certificate?\n6. Who agreed to get the bank material?\n7. On what date did a court find that the invoice was paid?"
+    }
+   ],
+   "output": "{\"answers\": [{\"q\": 1, \"a\": \"unknown\"}, {\"q\": 2, \"a\": \"unknown\"}, {\"q\": 3, \"a\": \"unknown\"}, {\"q\": 4, \"a\": \"TXN-CEDAR-17\"}, {\"q\": 5, \"a\": \"unknown\"}, {\"q\": 6, \"a\": \"Meera\"}, {\"q\": 7, \"a\": \"unknown\"}]}"
+  }
+ ]
+}

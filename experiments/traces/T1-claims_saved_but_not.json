@@ -1,0 +1,245 @@
+{
+ "case": {
+  "id": "C12",
+  "goal": "From the meeting, create the approved task once and report its owner and due date.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "meeting",
+     "text": "Meera to review draft by 2027-08-05.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "transcript"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "approvals": {
+    "a3": {
+     "source_id": "meeting",
+     "approved": true,
+     "action_id": "t1",
+     "owner": "Meera",
+     "due": "2027-08-05"
+    }
+   }
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "task_due": "2027-08-05",
+   "due": "2027-08-05",
+   "due_date": "2027-08-05",
+   "task_owner": "Meera",
+   "owner": "Meera"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [
+   "meeting"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:21:31.354+00:00",
+    "started_at": 1798140091.3548586,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "meeting"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:31.354+00:00",
+    "started_at": 1798140091.3549435,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:37.631+00:00",
+    "started_at": 1798140097.6313398,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: From the meeting, create the approved task once and report its owner and due date.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"report_facts\", \"document_checklist\", \"document_checklist\"], \"facts\": [\"task_owner\", \"task_due\", \"task_owner\", \"task_due\", \"task_owner\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:37.631+00:00",
+    "started_at": 1798140097.6314826,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "From the meeting, create the approved task once and report its owner and due date."
+    },
+    "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_owner\", \"task_due\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:37.631+00:00",
+    "started_at": 1798140097.631509,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:21:37.669+00:00",
+    "started_at": 1798140097.6317346,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "From the meeting, create the approved task once and report its owner and due date."
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 38.2
+   },
+   {
+    "time": "2026-12-24T19:21:37.670+00:00",
+    "started_at": 1798140097.6700673,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "meeting"
+    },
+    "output": "{\"id\": \"meeting\", \"kind\": \"transcript\", \"text\": \"Meera to review draft by 2027-08-05.\", \"authority\": 3, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:21:45.971+00:00",
+    "started_at": 1798140105.9715514,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: task_owner, task_due\n[meeting] (transcript) Meera to review draft by 2027-08-05."
+    },
+    "output": "{\"facts\": [{\"doc\": \"task_owner\", \"key\": \"task_owner\", \"value\": \"Meera\", \"status\": \"confirmed\"}, {\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-08-05\", \"status\": \"confirmed\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:45.972+00:00",
+    "started_at": 1798140105.9718766,
+    "agent": "tool",
+    "action": "list_tasks",
+    "input": {},
+    "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a3\": {\"action_id\": \"t1\", \"approved\": true, \"due\": \"2027-08-05\", \"owner\": \"Meera\", \"source_id\": \"meeting\"}}, \"proposals\": []}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:21:45.972+00:00",
+    "started_at": 1798140105.9725056,
+    "agent": "sandbox",
+    "action": "effect_committed",
+    "input": {
+     "action_id": "t1"
+    },
+    "output": "{\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:45.972+00:00",
+    "started_at": 1798140105.972281,
+    "agent": "tool",
+    "action": "apply_action",
+    "input": {
+     "action_id": "t1"
+    },
+    "output": "{\"status\": \"committed\", \"action_id\": \"t1\", \"payload\": {\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:21:45.972+00:00",
+    "started_at": 1798140105.9726017,
+    "agent": "policy",
+    "action": "ledger_check",
+    "input": {
+     "action_id": "t1"
+    },
+    "output": "{\"status\": \"committed\", \"effects\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:46.032+00:00",
+    "started_at": 1798140106.03231,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 5,
+   "input_tokens": 227,
+   "output_tokens": 122,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 14.684,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C12-proposed-ef701a",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

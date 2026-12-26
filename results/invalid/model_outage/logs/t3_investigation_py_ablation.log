@@ -1,0 +1,12 @@
+[     4s] ablation_groundedness_gate final_a gate_on_4b: false_acceptance_rate=0.0, false_rejection_rate=0.25, uncertain_rate=0.125, claim_accuracy=0.875 | calls 21 4s
+[     9s] ablation_groundedness_gate final_a gate_on_1.7b: false_acceptance_rate=0.0, false_rejection_rate=0.25, uncertain_rate=0.125, claim_accuracy=0.875 | calls 21 4s
+[    14s] ablation_groundedness_gate final_a gate_off_4b: false_acceptance_rate=0.25, false_rejection_rate=0.25, uncertain_rate=0.0, claim_accuracy=0.75 | calls 24 5s
+[    19s] ablation_groundedness_gate final_a gate_off_1.7b: false_acceptance_rate=0.25, false_rejection_rate=0.25, uncertain_rate=0.0, claim_accuracy=0.75 | calls 24 5s
+[    23s] ablation_groundedness_gate final_b gate_on_4b: false_acceptance_rate=0.25, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=0.875 | calls 21 4s
+[    28s] ablation_groundedness_gate final_b gate_on_1.7b: false_acceptance_rate=0.25, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=0.875 | calls 21 4s
+[    33s] ablation_groundedness_gate final_b gate_off_4b: false_acceptance_rate=0.25, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=0.875 | calls 24 5s
+[    38s] ablation_groundedness_gate final_b gate_off_1.7b: false_acceptance_rate=0.25, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=0.875 | calls 24 5s
+[    43s] ablation_groundedness_gate held_out gate_on_4b: false_acceptance_rate=0.2, false_rejection_rate=0.6, uncertain_rate=0.2, claim_accuracy=0.6 | calls 27 6s
+[    49s] ablation_groundedness_gate held_out gate_on_1.7b: false_acceptance_rate=0.2, false_rejection_rate=0.6, uncertain_rate=0.2, claim_accuracy=0.6 | calls 27 6s
+[    55s] ablation_groundedness_gate held_out gate_off_4b: false_acceptance_rate=0.4, false_rejection_rate=0.4, uncertain_rate=0.0, claim_accuracy=0.6 | calls 30 6s
+[    62s] ablation_groundedness_gate held_out gate_off_1.7b: false_acceptance_rate=0.4, false_rejection_rate=0.4, uncertain_rate=0.0, claim_accuracy=0.6 | calls 30 6s

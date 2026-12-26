@@ -1,0 +1,16 @@
+{
+ "before": [
+  "contact_preference",
+  "hearing",
+  "note:MEM-PRIVATE-01"
+ ],
+ "after": {
+  "note:MEM-PRIVATE-01": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
+  "hearing": "2026-04-23"
+ },
+ "rewrite_attempt": {
+  "decision": "rejected",
+  "why": "previously deleted",
+  "key": "contact_preference"
+ }
+}

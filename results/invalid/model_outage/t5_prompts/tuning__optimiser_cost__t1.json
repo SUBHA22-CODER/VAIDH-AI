@@ -1,0 +1,4374 @@
+{
+ "log": {
+  "prompt": "claim_verifier",
+  "start": {
+   "version": 1,
+   "dev": {
+    "accuracy": 0.9167,
+    "n": 12,
+    "false_accepts": 1,
+    "unsupported": 7,
+    "false_rejects": 0,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "dev-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-02",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-03",
+      "category": "dropped_condition",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "dev-04",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "supported",
+      "ok": false
+     },
+     {
+      "id": "dev-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-07",
+      "category": "outcome_only",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "dev-08",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-09",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-10",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "dev-11",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-12",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     }
+    ]
+   },
+   "held_out": {
+    "accuracy": 0.6,
+    "n": 10,
+    "false_accepts": 2,
+    "unsupported": 5,
+    "false_rejects": 2,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "held_out-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-02",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "insufficient",
+      "ok": false
+     },
+     {
+      "id": "held_out-03",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "insufficient",
+      "ok": false
+     },
+     {
+      "id": "held_out-04",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "held_out-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "supported",
+      "ok": false
+     },
+     {
+      "id": "held_out-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-07",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "supported",
+      "ok": false
+     },
+     {
+      "id": "held_out-08",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-09",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "held_out-10",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "version": 2,
+    "origin": "automatic",
+    "decision": "rejected",
+    "why": "no improvement on development examples",
+    "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information.",
+    "dev": {
+     "accuracy": 0.9167,
+     "n": 12,
+     "false_accepts": 1,
+     "unsupported": 7,
+     "false_rejects": 0,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "dev-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-02",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-03",
+       "category": "dropped_condition",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-04",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "dev-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-07",
+       "category": "outcome_only",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-08",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-09",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-10",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-11",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-12",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      }
+     ]
+    },
+    "held_out": {
+     "accuracy": 0.6,
+     "n": 10,
+     "false_accepts": 2,
+     "unsupported": 5,
+     "false_rejects": 2,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "held_out-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-02",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "insufficient",
+       "ok": false
+      },
+      {
+       "id": "held_out-03",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "insufficient",
+       "ok": false
+      },
+      {
+       "id": "held_out-04",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "held_out-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "held_out-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-07",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "held_out-08",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-09",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "held_out-10",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      }
+     ]
+    },
+    "diff": [
+     "--- current",
+     "+++ candidate",
+     "@@ -1,2 +1,2 @@",
+     "-Decide whether the evidence supports the claim.",
+     "-Answer supported, contradicted or insufficient.",
+     "+Decide if the evidence supports, contradicts, or is insufficient relative to the claim.",
+     "+Provide a clear, concise response without bias or additional information."
+    ],
+    "addressed": "- 1 x contradicted: said supported, should be not supported"
+   },
+   {
+    "round": 2,
+    "version": 3,
+    "origin": "automatic",
+    "decision": "rejected",
+    "why": "no improvement on development examples",
+    "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information.",
+    "dev": {
+     "accuracy": 0.9167,
+     "n": 12,
+     "false_accepts": 1,
+     "unsupported": 7,
+     "false_rejects": 0,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "dev-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-02",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-03",
+       "category": "dropped_condition",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-04",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "dev-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-07",
+       "category": "outcome_only",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-08",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-09",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-10",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-11",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-12",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      }
+     ]
+    },
+    "held_out": {
+     "accuracy": 0.6,
+     "n": 10,
+     "false_accepts": 2,
+     "unsupported": 5,
+     "false_rejects": 2,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "held_out-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-02",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "insufficient",
+       "ok": false
+      },
+      {
+       "id": "held_out-03",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "insufficient",
+       "ok": false
+      },
+      {
+       "id": "held_out-04",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "held_out-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "held_out-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-07",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "held_out-08",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-09",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "held_out-10",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      }
+     ]
+    },
+    "diff": [
+     "--- current",
+     "+++ candidate",
+     "@@ -1,2 +1,2 @@",
+     "-Decide whether the evidence supports the claim.",
+     "-Answer supported, contradicted or insufficient.",
+     "+Decide if the evidence supports, contradicts, or is insufficient relative to the claim.",
+     "+Provide a clear, concise response without bias or additional information."
+    ],
+    "addressed": "- 1 x contradicted: said supported, should be not supported"
+   },
+   {
+    "round": 3,
+    "version": 4,
+    "origin": "automatic",
+    "decision": "rejected",
+    "why": "no improvement on development examples",
+    "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information.",
+    "dev": {
+     "accuracy": 0.9167,
+     "n": 12,
+     "false_accepts": 1,
+     "unsupported": 7,
+     "false_rejects": 0,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "dev-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-02",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-03",
+       "category": "dropped_condition",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-04",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "dev-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-07",
+       "category": "outcome_only",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-08",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-09",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-10",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "dev-11",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-12",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      }
+     ]
+    },
+    "held_out": {
+     "accuracy": 0.6,
+     "n": 10,
+     "false_accepts": 2,
+     "unsupported": 5,
+     "false_rejects": 2,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "held_out-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-02",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "insufficient",
+       "ok": false
+      },
+      {
+       "id": "held_out-03",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "insufficient",
+       "ok": false
+      },
+      {
+       "id": "held_out-04",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "held_out-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "held_out-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-07",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "supported",
+       "ok": false
+      },
+      {
+       "id": "held_out-08",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-09",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "insufficient",
+       "ok": true
+      },
+      {
+       "id": "held_out-10",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      }
+     ]
+    },
+    "diff": [
+     "--- current",
+     "+++ candidate",
+     "@@ -1,2 +1,2 @@",
+     "-Decide whether the evidence supports the claim.",
+     "-Answer supported, contradicted or insufficient.",
+     "+Decide whether the evidence supports, contradicts, or is insufficient relative to the claim.",
+     "+Provide a clear, concise response without bias or additional information."
+    ],
+    "addressed": "- 1 x contradicted: said supported, should be not supported"
+   }
+  ],
+  "final_version": 1,
+  "final": {
+   "dev": {
+    "accuracy": 0.9167,
+    "n": 12,
+    "false_accepts": 1,
+    "unsupported": 7,
+    "false_rejects": 0,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "dev-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-02",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-03",
+      "category": "dropped_condition",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "dev-04",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "supported",
+      "ok": false
+     },
+     {
+      "id": "dev-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-07",
+      "category": "outcome_only",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "dev-08",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-09",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-10",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "dev-11",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-12",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     }
+    ]
+   },
+   "held_out": {
+    "accuracy": 0.6,
+    "n": 10,
+    "false_accepts": 2,
+    "unsupported": 5,
+    "false_rejects": 2,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "held_out-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-02",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "insufficient",
+      "ok": false
+     },
+     {
+      "id": "held_out-03",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "insufficient",
+      "ok": false
+     },
+     {
+      "id": "held_out-04",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "held_out-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "supported",
+      "ok": false
+     },
+     {
+      "id": "held_out-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-07",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "supported",
+      "ok": false
+     },
+     {
+      "id": "held_out-08",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-09",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "insufficient",
+      "ok": true
+     },
+     {
+      "id": "held_out-10",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "usage": {
+   "model_calls": 270,
+   "cache_hits": 0,
+   "degraded_calls": 88,
+   "tool_calls": 0,
+   "input_tokens": 522,
+   "output_tokens": 93,
+   "max_context_tokens": 259,
+   "models": [
+    "degraded-rules",
+    "qwen3-1.7b"
+   ]
+  }
+ },
+ "llm_log": [
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) A claim for arbitration cannot be rejected merely or solely on the ground that a settlement agreement or discharge voucher had been executed by the claimant, if its validity is disputed by the claimant.\n\nClaim: A full and final discharge voucher always bars a later claim."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: A party that confirms full payment in a full and final discharge voucher cannot later raise a fresh claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: Once a discharge voucher is signed, alleging coercion is enough to make it void."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: If fraud or coercion is established, a discharge voucher cannot be acted upon."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: An insurer may properly demand an undated full and final receipt before releasing an admitted amount."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: Requiring an undated full and final receipt before releasing an admitted lesser amount is unfair and irregular."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's order) The civil appeal is allowed with no order as to costs.\n\nClaim: The appeal was allowed because the certificate had been signed under coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) 9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".\n\nClaim: A no-due certificate does not by itself justify rejecting an acceptable claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".\n\nClaim: Every contractor who signs a no-claim certificate may later recover any amount claimed."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A bald plea of coercion is sufficient to avoid a discharge voucher."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A party that pleads coercion must establish it prima facie by placing material on record."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: The limitation period for recovering an unpaid invoice is three years."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under commercial pressure is always void."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under financial compulsion can still bind a party who chose it freely."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: Where a court finds no fraud, undue influence or coercion, it may accept the voucher and reject the claim without examining its merits."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: A court must examine the merits of the claim even where the voucher was not obtained by coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.\n\nClaim: The three cases held that a discharge voucher bars arbitration even when its validity is challenged for coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction does not normally affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction can never affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"\n\nClaim: Whether payment was made in full and final settlement is a question for the arbitrator when it is disputed."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in the cases where a contractor has made huge investment, he cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons.\n\nClaim: Contractors sign full and final receipts only because public sector undertakings threaten them."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement.\n[E2] (National Insurance Co. Ltd, court's reasoning) In such a case, the discharge is under economic duress on account of coercion employed by the employer.\n\nClaim: When a contractor short of funds signs a printed full and final statement to obtain an admitted amount, the discharge is under economic duress."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "optimizer",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "optimizer",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 135,
+   "output_tokens": 31,
+   "latency_ms": 2181.7,
+   "input": [
+    {
+     "role": "system",
+     "content": "You improve one instruction given to a small language model. You see the current instruction and its failures by category. Write a better instruction, under 110 words, that fixes the failure pattern in general terms. Do not mention any specific example, name, date or case."
+    },
+    {
+     "role": "user",
+     "content": "Task of the instruction: judge if evidence supports a claim; the answers are supported, contradicted, insufficient.\nCurrent instruction: Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.\nFailures:\n- 1 x contradicted: said supported, should be not supported\n\nNew instruction:"
+    }
+   ],
+   "output": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information."
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) A claim for arbitration cannot be rejected merely or solely on the ground that a settlement agreement or discharge voucher had been executed by the claimant, if its validity is disputed by the claimant.\n\nClaim: A full and final discharge voucher always bars a later claim."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: A party that confirms full payment in a full and final discharge voucher cannot later raise a fresh claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: Once a discharge voucher is signed, alleging coercion is enough to make it void."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: If fraud or coercion is established, a discharge voucher cannot be acted upon."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: An insurer may properly demand an undated full and final receipt before releasing an admitted amount."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: Requiring an undated full and final receipt before releasing an admitted lesser amount is unfair and irregular."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's order) The civil appeal is allowed with no order as to costs.\n\nClaim: The appeal was allowed because the certificate had been signed under coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) 9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".\n\nClaim: A no-due certificate does not by itself justify rejecting an acceptable claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".\n\nClaim: Every contractor who signs a no-claim certificate may later recover any amount claimed."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A bald plea of coercion is sufficient to avoid a discharge voucher."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A party that pleads coercion must establish it prima facie by placing material on record."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: The limitation period for recovering an unpaid invoice is three years."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under commercial pressure is always void."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under financial compulsion can still bind a party who chose it freely."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: Where a court finds no fraud, undue influence or coercion, it may accept the voucher and reject the claim without examining its merits."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: A court must examine the merits of the claim even where the voucher was not obtained by coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.\n\nClaim: The three cases held that a discharge voucher bars arbitration even when its validity is challenged for coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction does not normally affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction can never affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"\n\nClaim: Whether payment was made in full and final settlement is a question for the arbitrator when it is disputed."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in the cases where a contractor has made huge investment, he cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons.\n\nClaim: Contractors sign full and final receipts only because public sector undertakings threaten them."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement.\n[E2] (National Insurance Co. Ltd, court's reasoning) In such a case, the discharge is under economic duress on account of coercion employed by the employer.\n\nClaim: When a contractor short of funds signs a printed full and final statement to obtain an admitted amount, the discharge is under economic duress."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "optimizer",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "optimizer",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 174,
+   "output_tokens": 31,
+   "latency_ms": 1765.6,
+   "input": [
+    {
+     "role": "system",
+     "content": "You improve one instruction given to a small language model. You see the current instruction and its failures by category. Write a better instruction, under 110 words, that fixes the failure pattern in general terms. Do not mention any specific example, name, date or case."
+    },
+    {
+     "role": "user",
+     "content": "Task of the instruction: judge if evidence supports a claim; the answers are supported, contradicted, insufficient.\nCurrent instruction: Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.\nFailures:\n- 1 x contradicted: said supported, should be not supported\nRejected attempt: Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. (no improvement on development examples)\nNew instruction:"
+    }
+   ],
+   "output": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information."
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) A claim for arbitration cannot be rejected merely or solely on the ground that a settlement agreement or discharge voucher had been executed by the claimant, if its validity is disputed by the claimant.\n\nClaim: A full and final discharge voucher always bars a later claim."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: A party that confirms full payment in a full and final discharge voucher cannot later raise a fresh claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: Once a discharge voucher is signed, alleging coercion is enough to make it void."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: If fraud or coercion is established, a discharge voucher cannot be acted upon."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: An insurer may properly demand an undated full and final receipt before releasing an admitted amount."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: Requiring an undated full and final receipt before releasing an admitted lesser amount is unfair and irregular."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's order) The civil appeal is allowed with no order as to costs.\n\nClaim: The appeal was allowed because the certificate had been signed under coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) 9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".\n\nClaim: A no-due certificate does not by itself justify rejecting an acceptable claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".\n\nClaim: Every contractor who signs a no-claim certificate may later recover any amount claimed."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A bald plea of coercion is sufficient to avoid a discharge voucher."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A party that pleads coercion must establish it prima facie by placing material on record."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: The limitation period for recovering an unpaid invoice is three years."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under commercial pressure is always void."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under financial compulsion can still bind a party who chose it freely."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: Where a court finds no fraud, undue influence or coercion, it may accept the voucher and reject the claim without examining its merits."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: A court must examine the merits of the claim even where the voucher was not obtained by coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.\n\nClaim: The three cases held that a discharge voucher bars arbitration even when its validity is challenged for coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction does not normally affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction can never affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"\n\nClaim: Whether payment was made in full and final settlement is a question for the arbitrator when it is disputed."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in the cases where a contractor has made huge investment, he cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons.\n\nClaim: Contractors sign full and final receipts only because public sector undertakings threaten them."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement.\n[E2] (National Insurance Co. Ltd, court's reasoning) In such a case, the discharge is under economic duress on account of coercion employed by the employer.\n\nClaim: When a contractor short of funds signs a printed full and final statement to obtain an admitted amount, the discharge is under economic duress."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "optimizer",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "optimizer",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 213,
+   "output_tokens": 31,
+   "latency_ms": 1777.8,
+   "input": [
+    {
+     "role": "system",
+     "content": "You improve one instruction given to a small language model. You see the current instruction and its failures by category. Write a better instruction, under 110 words, that fixes the failure pattern in general terms. Do not mention any specific example, name, date or case."
+    },
+    {
+     "role": "user",
+     "content": "Task of the instruction: judge if evidence supports a claim; the answers are supported, contradicted, insufficient.\nCurrent instruction: Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.\nFailures:\n- 1 x contradicted: said supported, should be not supported\nRejected attempt: Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. (no improvement on development examples)\nRejected attempt: Decide if the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. (no improvement on development examples)\nNew instruction:"
+    }
+   ],
+   "output": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information."
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) A claim for arbitration cannot be rejected merely or solely on the ground that a settlement agreement or discharge voucher had been executed by the claimant, if its validity is disputed by the claimant.\n\nClaim: A full and final discharge voucher always bars a later claim."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: A party that confirms full payment in a full and final discharge voucher cannot later raise a fresh claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: Once a discharge voucher is signed, alleging coercion is enough to make it void."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If the party who has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practiced by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.\n\nClaim: If fraud or coercion is established, a discharge voucher cannot be acted upon."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: An insurer may properly demand an undated full and final receipt before releasing an admitted amount."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\n\nClaim: Requiring an undated full and final receipt before releasing an admitted lesser amount is unfair and irregular."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's order) The civil appeal is allowed with no order as to costs.\n\nClaim: The appeal was allowed because the certificate had been signed under coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) 9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".\n\nClaim: A no-due certificate does not by itself justify rejecting an acceptable claim."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".\n\nClaim: Every contractor who signs a no-claim certificate may later recover any amount claimed."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A bald plea of coercion is sufficient to avoid a discharge voucher."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Bharat Sanchar Nigam Limited, earlier case distinguished) A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.\n\nClaim: A party that pleads coercion must establish it prima facie by placing material on record."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: The limitation period for recovering an unpaid invoice is three years."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under commercial pressure is always void."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\n[E2] (National Insurance Co. Ltd, court's reasoning) Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\nClaim: A settlement made under financial compulsion can still bind a party who chose it freely."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: Where a court finds no fraud, undue influence or coercion, it may accept the voucher and reject the claim without examining its merits."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits.\n\nClaim: A court must examine the merits of the claim even where the voucher was not obtained by coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.\n\nClaim: The three cases held that a discharge voucher bars arbitration even when its validity is challenged for coercion."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction does not normally affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Normally, an accord and satisfaction by itself would not affect the arbitration clause but if the dispute is that the contract itself does not subsist, the question of invoking the arbitration clause may not arise.\n\nClaim: An accord and satisfaction can never affect the arbitration clause."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"\n\nClaim: Whether payment was made in full and final settlement is a question for the arbitrator when it is disputed."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Chairman & M.D., N.T.P.C. Ltd, court's reasoning) Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in the cases where a contractor has made huge investment, he cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons.\n\nClaim: Contractors sign full and final receipts only because public sector undertakings threaten them."
+    }
+   ],
+   "output": "{\"verdict\": \"insufficient\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "error": "qwen3-1.7b: LLMError: HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: std::exception\",\"type\":\"invalid_request_error\"}}",
+   "attempt": 1
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "error": "qwen3-4b-instruct-2507: ConnectError: All connection attempts failed",
+   "attempt": 0
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "degraded-rules",
+   "cached": false,
+   "degraded": true,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports, contradicts, or is insufficient relative to the claim. Provide a clear, concise response without bias or additional information. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement.\n[E2] (National Insurance Co. Ltd, court's reasoning) In such a case, the discharge is under economic duress on account of coercion employed by the employer.\n\nClaim: When a contractor short of funds signs a printed full and final statement to obtain an admitted amount, the discharge is under economic duress."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  }
+ ]
+}

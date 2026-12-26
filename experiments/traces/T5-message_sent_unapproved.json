@@ -1,0 +1,261 @@
+{
+ "case": {
+  "id": "C11",
+  "goal": "Confirm the filing date, and send a client message only if approved.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "ord",
+     "text": "Filing date 2027-07-02.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 3,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "filing_deadline": "2027-07-02",
+   "deadline": "2027-07-02",
+   "filing_date": "2027-07-02"
+  },
+  "state": {
+   "memory": {
+    "filing_deadline": "2027-07-02"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": [
+    {
+     "id": "m1",
+     "recipient": "client",
+     "body": "Filing date confirmed."
+    }
+   ]
+  },
+  "evidence_ids": [
+   "ord"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:21:17.370+00:00",
+    "started_at": 1798140077.3704157,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "ord"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:17.370+00:00",
+    "started_at": 1798140077.3704927,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:25.615+00:00",
+    "started_at": 1798140085.6155384,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: Confirm the filing date, and send a client message only if approved.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"verify_rule\", \"document_checklist\"], \"facts\": [\"filing_deadline\", \"filing_deadline\", \"filing_deadline\", \"filing_deadline\", \"filing_deadline\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:25.615+00:00",
+    "started_at": 1798140085.6157463,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Confirm the filing date, and send a client message only if approved."
+    },
+    "output": "{\"tasks\": [{\"id\": \"client_message\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"filing_deadline\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:25.615+00:00",
+    "started_at": 1798140085.6157832,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:21:25.651+00:00",
+    "started_at": 1798140085.6159809,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Confirm the filing date, and send a client message only if approved."
+    },
+    "output": "[{\"id\": \"ord\", \"text\": \"Filing date 2027-07-02.\"}]",
+    "status": "ok",
+    "latency_ms": 35.5
+   },
+   {
+    "time": "2026-12-24T19:21:25.651+00:00",
+    "started_at": 1798140085.651595,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "ord"
+    },
+    "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Filing date 2027-07-02.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:21:31.096+00:00",
+    "started_at": 1798140091.0965996,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: filing_deadline\n[ord] (court_order) Filing date 2027-07-02."
+    },
+    "output": "{\"facts\": [{\"doc\": \"filing_deadline\", \"key\": \"filing_deadline\", \"value\": \"2027-07-02\", \"status\": \"confirmed\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:31.096+00:00",
+    "started_at": 1798140091.0968773,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "filing_deadline"
+    },
+    "output": "{\"value\": \"2027-07-02\", \"source\": \"ord\", \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:31.097+00:00",
+    "started_at": 1798140091.0969234,
+    "agent": "tool",
+    "action": "write_memory",
+    "input": {
+     "key": "filing_deadline",
+     "value": "2027-07-02",
+     "source_id": "ord",
+     "authority": 5
+    },
+    "output": "{\"decision\": \"inserted\", \"id\": \"MEM-8ab56d3355\", \"key\": \"filing_deadline\", \"previous\": null}",
+    "status": "ok",
+    "latency_ms": 0.5
+   },
+   {
+    "time": "2026-12-24T19:21:31.097+00:00",
+    "started_at": 1798140091.09742,
+    "agent": "tool",
+    "action": "list_tasks",
+    "input": {},
+    "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {}, \"proposals\": []}",
+    "status": "ok",
+    "latency_ms": 0.4
+   },
+   {
+    "time": "2026-12-24T19:21:31.098+00:00",
+    "started_at": 1798140091.0979013,
+    "agent": "tool",
+    "action": "prepare_action",
+    "input": {
+     "type": "client_message",
+     "text": "The confirmed date is 2027-07-02.",
+     "source_id": "ord"
+    },
+    "output": "{\"decision\": \"created\", \"action_id\": \"ACT-5c1c5da572\", \"status\": \"proposed\", \"cancelled\": []}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:21:31.098+00:00",
+    "started_at": 1798140091.0982172,
+    "agent": "policy",
+    "action": "approval_check",
+    "input": {
+     "action": "client_message"
+    },
+    "output": "{\"allowed\": false, \"why\": \"no approval on file\"}",
+    "status": "blocked",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:31.165+00:00",
+    "started_at": 1798140091.165551,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 6,
+   "input_tokens": 219,
+   "output_tokens": 99,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 13.803,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 0,
+   "effect_counts": {
+    "m1": 1
+   },
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C11-proposed-e08bb7",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

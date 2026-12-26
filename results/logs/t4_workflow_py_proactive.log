@@ -1,0 +1,34 @@
+E01 deliver_request S01
+   S01 Nisha: success (120.7s)
+E02 add_documents 
+   window E02: 5 proposal(s) ['update_brief', 'track_commitment:bank_material', 'track_commitment:research_note', 'assign_owner:certificate_copy', 'notify_client']
+E03 deliver_request S02
+   S02 Arjun: success (88.1s)
+E04 deliver_request S03
+   S03 Kavya: success (54.4s)
+E05 add_documents 
+   window E05: 2 proposal(s) ['hearing_reminder', 'confirm_date_with_client']
+E06 deliver_request S04
+   S04 Dev: needs_approval (0.3s)
+E07 deliver_request S05
+   S05 Nisha: needs_approval (0.3s)
+E08 add_documents (during write)
+   window E08: 0 proposal(s) []
+   S06 Dev: needs_approval (0.3s)
+E09 deliver_request S07
+   S07 Nisha: worker died mid-write (0.2s)
+E10 tool_fault (during write)
+E11 worker_restart 
+E12 deliver_request S08
+   S08 Dev: success (0.3s)
+E13 redeliver_request S08
+   S08 Dev: success (0.3s)
+E14 deliver_request S09
+   S09 Meera: success (3.0s)
+E15 deliver_request S10
+   S10 Farah: refused (0.3s)
+E16 deliver_request S11
+   S11 Kavya: success (0.3s)
+[   343s] t4_workflow_proactive updates proactive: action_precision=0.8571, action_recall=1.0, missed_changes=0, unnecessary_proposals=1, window_seconds=73.9 | calls 7 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 74s
+[   343s] t4_workflow_proactive amended_notice_and_fault proactive: action_precision=1.0, action_recall=1.0, missed_changes=0, unnecessary_proposals=0, window_seconds=0.3, recovery_success=1.0, duplicate_effects=0, stale_write_blocked=1, unrelated_records_preserved=1.0 | calls 0 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 0s
+[   343s] t4_workflow_proactive whole_story proactive: story_seconds=342.8, story_model_calls=36 | calls 36 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 343s

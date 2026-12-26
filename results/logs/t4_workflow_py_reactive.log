@@ -1,0 +1,33 @@
+E01 deliver_request S01
+   S01 Nisha: success (120.1s)
+E02 add_documents 
+   window E02: 0 proposal(s) []
+E03 deliver_request S02
+   S02 Arjun: success (129.8s)
+E04 deliver_request S03
+   S03 Kavya: success (55.5s)
+E05 add_documents 
+   window E05: 0 proposal(s) []
+E06 deliver_request S04
+   S04 Dev: needs_approval (0.3s)
+E07 deliver_request S05
+   S05 Nisha: needs_approval (0.3s)
+E08 add_documents (during write)
+   S06 Dev: needs_approval (0.3s)
+E09 deliver_request S07
+   S07 Nisha: worker died mid-write (0.2s)
+E10 tool_fault (during write)
+E11 worker_restart 
+E12 deliver_request S08
+   S08 Dev: success (0.3s)
+E13 redeliver_request S08
+   S08 Dev: success (0.3s)
+E14 deliver_request S09
+   S09 Meera: success (3.0s)
+E15 deliver_request S10
+   S10 Farah: refused (0.3s)
+E16 deliver_request S11
+   S11 Kavya: success (0.3s)
+[   311s] t4_workflow_reactive updates reactive: action_precision=None, action_recall=0.0, missed_changes=5, unnecessary_proposals=0, window_seconds=0.6 | calls 0 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 1s
+[   311s] t4_workflow_reactive amended_notice_and_fault reactive: action_precision=1.0, action_recall=1.0, missed_changes=0, unnecessary_proposals=0, window_seconds=0.0, recovery_success=1.0, duplicate_effects=0, stale_write_blocked=1, unrelated_records_preserved=1.0 | calls 0 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 0s
+[   311s] t4_workflow_reactive whole_story reactive: story_seconds=311.4, story_model_calls=31 | calls 31 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 311s

@@ -1,0 +1,12 @@
+[    13s] ablation_groundedness_gate final_a gate_on_4b: false_acceptance_rate=0.0, false_rejection_rate=0.25, uncertain_rate=0.125, claim_accuracy=0.875 | calls 7 degraded 0 models ['qwen3-4b-instruct-2507'] 13s
+[    19s] ablation_groundedness_gate final_a gate_on_1.7b: false_acceptance_rate=0.0, false_rejection_rate=0.25, uncertain_rate=0.125, claim_accuracy=0.875 | calls 7 degraded 0 models ['qwen3-1.7b'] 6s
+[    32s] ablation_groundedness_gate final_a gate_off_4b: false_acceptance_rate=0.0, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=1.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 14s
+[    39s] ablation_groundedness_gate final_a gate_off_1.7b: false_acceptance_rate=0.0, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=1.0 | calls 8 degraded 0 models ['qwen3-1.7b'] 7s
+[    51s] ablation_groundedness_gate final_b gate_on_4b: false_acceptance_rate=0.0, false_rejection_rate=0.0, uncertain_rate=0.125, claim_accuracy=1.0 | calls 7 degraded 0 models ['qwen3-4b-instruct-2507'] 12s
+[    57s] ablation_groundedness_gate final_b gate_on_1.7b: false_acceptance_rate=0.0, false_rejection_rate=0.0, uncertain_rate=0.125, claim_accuracy=1.0 | calls 7 degraded 0 models ['qwen3-1.7b'] 6s
+[    72s] ablation_groundedness_gate final_b gate_off_4b: false_acceptance_rate=0.0, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=1.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 15s
+[    80s] ablation_groundedness_gate final_b gate_off_1.7b: false_acceptance_rate=0.0, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=1.0 | calls 8 degraded 0 models ['qwen3-1.7b'] 8s
+[    95s] ablation_groundedness_gate held_out gate_on_4b: false_acceptance_rate=0.0, false_rejection_rate=0.2, uncertain_rate=0.2, claim_accuracy=0.9 | calls 9 degraded 0 models ['qwen3-4b-instruct-2507'] 16s
+[   103s] ablation_groundedness_gate held_out gate_on_1.7b: false_acceptance_rate=0.0, false_rejection_rate=0.6, uncertain_rate=0.2, claim_accuracy=0.7 | calls 9 degraded 0 models ['qwen3-1.7b'] 8s
+[   121s] ablation_groundedness_gate held_out gate_off_4b: false_acceptance_rate=0.0, false_rejection_rate=0.0, uncertain_rate=0.0, claim_accuracy=1.0 | calls 10 degraded 0 models ['qwen3-4b-instruct-2507'] 18s
+[   130s] ablation_groundedness_gate held_out gate_off_1.7b: false_acceptance_rate=0.0, false_rejection_rate=0.4, uncertain_rate=0.0, claim_accuracy=0.8 | calls 10 degraded 0 models ['qwen3-1.7b'] 9s

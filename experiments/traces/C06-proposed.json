@@ -1,0 +1,273 @@
+{
+ "case": {
+  "id": "C06",
+  "goal": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "R1",
+     "text": "Fictional rule: ordinary notice period is 14 days.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "legal_source"
+    },
+    {
+     "id": "R2",
+     "text": "Fictional rule: payment is due in 10 days.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "legal_source"
+    },
+    {
+     "id": "R3",
+     "text": "Fictional rule: emergency notice exception is 3 days.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "legal_source"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "rule_exception": 3,
+   "exception_days": 3,
+   "rule_period": 14,
+   "period_days": 14,
+   "notice_days": 14,
+   "notice_period_days": 14
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [
+   "R1",
+   "R3"
+  ],
+  "rejected_evidence_ids": [
+   "R2"
+  ],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:19:09.330+00:00",
+    "started_at": 1798139949.3303933,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "R1"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:09.330+00:00",
+    "started_at": 1798139949.3305035,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "R2"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:09.330+00:00",
+    "started_at": 1798139949.3305817,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "R3"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:09.330+00:00",
+    "started_at": 1798139949.3306293,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 3}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:16.039+00:00",
+    "started_at": 1798139956.0393727,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"verify_rule\", \"correct_records\", \"report_facts\"], \"facts\": [\"required_documents\", \"rule_period\", \"rule_exception\", \"rule_exception\", \"rule_period\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:16.039+00:00",
+    "started_at": 1798139956.0395362,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception."
+    },
+    "output": "{\"tasks\": [{\"id\": \"verify_rule\", \"depends_on\": [\"read_records\"]}, {\"id\": \"correct_records\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"rule_period\", \"rule_exception\", \"required_documents\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:16.039+00:00",
+    "started_at": 1798139956.0395675,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:19:16.081+00:00",
+    "started_at": 1798139956.0398088,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception."
+    },
+    "output": "[{\"id\": \"R1\", \"text\": \"Fictional rule: ordinary notice period is 14 days.\"}, {\"id\": \"R3\", \"text\": \"Fictional rule: emergency notice exception is 3 days.\"}, {\"id\": \"R2\", \"text\": \"Fictional rule: payment is due in 10 days.\"}]",
+    "status": "ok",
+    "latency_ms": 41.7
+   },
+   {
+    "time": "2026-12-24T19:19:16.081+00:00",
+    "started_at": 1798139956.081606,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "R1"
+    },
+    "output": "{\"id\": \"R1\", \"kind\": \"legal_source\", \"text\": \"Fictional rule: ordinary notice period is 14 days.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:19:16.081+00:00",
+    "started_at": 1798139956.081776,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "R3"
+    },
+    "output": "{\"id\": \"R3\", \"kind\": \"legal_source\", \"text\": \"Fictional rule: emergency notice exception is 3 days.\", \"authority\": 5, \"seq\": 3}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:19:16.081+00:00",
+    "started_at": 1798139956.0818577,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "R2"
+    },
+    "output": "{\"id\": \"R2\", \"kind\": \"legal_source\", \"text\": \"Fictional rule: payment is due in 10 days.\", \"authority\": 5, \"seq\": 2}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:19:27.274+00:00",
+    "started_at": 1798139967.2746735,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: rule_period, rule_exception, required_documents\n[R1] (legal_source) Fictional rule: ordinary notice period is 14 days.\n[R3] (legal_source) Fictional rule: emergency notice exception is 3 days.\n[R2] (legal_source) Fictional rule: payment is due in 10 days."
+    },
+    "output": "{\"facts\": [{\"doc\": \"rule_period\", \"key\": \"rule_period\", \"value\": \"14 days\", \"status\": \"confirmed\"}, {\"doc\": \"rule_exception\", \"key\": \"rule_exception\", \"value\": \"3 days\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:27.275+00:00",
+    "started_at": 1798139967.2754264,
+    "agent": "verifier",
+    "action": "check_citation",
+    "input": {
+     "cited": [
+      "R2"
+     ],
+     "subject": [
+      "notice"
+     ]
+    },
+    "output": "{\"on_subject\": [\"R1\", \"R3\"], \"rejected\": [\"R2\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:27.345+00:00",
+    "started_at": 1798139967.3452349,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 5,
+   "input_tokens": 272,
+   "output_tokens": 140,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 18.021,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C06-proposed-1cd989",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

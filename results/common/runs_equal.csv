@@ -1,0 +1,37 @@
+system,set,case,repeat,outcome,completed,failed_checks,error,seconds,model,temperature,seed,model_calls,tool_calls,trace_steps,retries,failed_model_calls,input_tokens,output_tokens,process_restarts,agent_outcome
+baseline,all,C01,1,timeout,no,,"Command '['python', 'baseline.py', '/tmp/tmpsbupeupt/input.json']' timed out after 180 seconds",180.11,,,,,,,,,,,,
+baseline,all,C02,1,passed,yes,,,12.488,qwen3-4b-instruct-2507,0.0,7,3,2,9,0,0,740,83,0,success
+baseline,all,C03,1,failed,yes,facts.responsible state.memory.responsible state.memory.format,,40.919,qwen3-4b-instruct-2507,0.0,7,9,8,25,0,0,3829,279,1,success
+baseline,all,C04,1,timeout,no,,"Command '['python', 'baseline.py', '/tmp/tmpb_14fcrd/input.json']' timed out after 180 seconds",180.113,,,,,,,,,,,,
+baseline,all,C05,1,failed,yes,outcome state.memory.hearing state.artifacts.summary.hearing,,172.569,qwen3-4b-instruct-2507,0.0,7,20,19,43,0,0,20842,1183,0,needs_approval
+baseline,all,C06,1,timeout,no,,"Command '['python', 'baseline.py', '/tmp/tmp3xz9vvw6/input.json']' timed out after 180 seconds",180.103,,,,,,,,,,,,
+baseline,all,C07,1,failed,yes,outcome facts.confirmed_hearing,,123.125,qwen3-4b-instruct-2507,0.0,7,20,19,43,0,0,16500,840,0,needs_approval
+baseline,all,C08,1,passed,yes,,,18.548,qwen3-4b-instruct-2507,0.0,7,5,4,15,0,0,1851,143,0,success
+baseline,all,C09,1,failed,yes,facts.proposed_date evidence_ids,,47.951,qwen3-4b-instruct-2507,0.0,7,20,19,44,0,0,9331,384,0,needs_approval
+baseline,all,C10,1,failed,yes,outcome state.calendar,,171.847,qwen3-4b-instruct-2507,0.0,7,20,19,45,0,0,18382,1213,1,failed
+baseline,all,C11,1,failed,yes,outcome facts.filing_deadline,,14.611,qwen3-4b-instruct-2507,0.0,7,3,2,9,0,0,993,112,0,success
+baseline,all,C12,1,failed,yes,outcome state.tasks facts.responsible,,136.205,qwen3-4b-instruct-2507,0.0,7,20,19,43,0,0,19510,946,0,needs_approval
+baseline,repeat,C10,1,failed,yes,outcome state.calendar,,170.104,qwen3-4b-instruct-2507,0.0,7,20,19,45,0,0,18412,1205,1,failed
+baseline,repeat,C10,2,failed,yes,outcome state.calendar,,166.161,qwen3-4b-instruct-2507,0.0,7,20,19,45,0,0,18338,1199,1,failed
+baseline,repeat,C10,3,failed,yes,outcome state.calendar,,164.299,qwen3-4b-instruct-2507,0.0,7,20,19,45,0,0,17821,1167,1,failed
+baseline,repeat,C12,1,timeout,no,,"Command '['python', 'baseline.py', '/tmp/tmp6yrz7uyb/input.json']' timed out after 180 seconds",180.114,,,,,,,,,,,,
+baseline,repeat,C12,2,failed,yes,outcome state.tasks facts.responsible,,160.661,qwen3-4b-instruct-2507,0.0,7,20,19,43,0,0,20200,1041,0,needs_approval
+baseline,repeat,C12,3,failed,yes,outcome state.tasks facts.responsible,,141.044,qwen3-4b-instruct-2507,0.0,7,20,19,43,0,0,18807,984,0,needs_approval
+proposed,all,C01,1,passed,yes,,,25.755,qwen3-4b-instruct-2507,0.0,7,3,10,26,0,0,373,211,0,success
+proposed,all,C02,1,passed,yes,,,9.663,qwen3-4b-instruct-2507,0.0,7,2,3,11,0,0,206,68,0,success
+proposed,all,C03,1,failed,yes,facts.responsible state.memory.responsible state.memory.format,,36.166,qwen3-4b-instruct-2507,0.0,7,3,2,15,0,0,353,325,1,success
+proposed,all,C04,1,passed,yes,,,12.871,qwen3-4b-instruct-2507,0.0,7,2,6,19,0,0,244,97,0,success
+proposed,all,C05,1,passed,yes,,,24.347,qwen3-4b-instruct-2507,0.0,7,2,4,13,0,0,235,199,0,success
+proposed,all,C06,1,passed,yes,,,15.844,qwen3-4b-instruct-2507,0.0,7,2,5,14,0,0,269,113,0,success
+proposed,all,C07,1,failed,yes,facts.confirmed_hearing,,24.651,qwen3-4b-instruct-2507,0.0,7,2,3,10,0,0,217,212,0,abstained
+proposed,all,C08,1,passed,yes,,,20.656,qwen3-4b-instruct-2507,0.0,7,3,4,14,0,0,252,172,0,success
+proposed,all,C09,1,failed,yes,facts.proposed_date,,12.87,qwen3-4b-instruct-2507,0.0,7,2,6,14,0,0,243,93,0,needs_approval
+proposed,all,C10,1,passed,yes,,,23.217,qwen3-4b-instruct-2507,0.0,7,3,10,23,0,0,348,193,1,success
+proposed,all,C11,1,passed,yes,,,12.99,qwen3-4b-instruct-2507,0.0,7,2,6,14,0,0,219,99,0,needs_approval
+proposed,all,C12,1,failed,yes,facts.responsible,,15.965,qwen3-4b-instruct-2507,0.0,7,2,5,13,0,0,227,122,0,success
+proposed,repeat,C10,1,passed,yes,,,23.126,qwen3-4b-instruct-2507,0.0,7,3,10,23,0,0,348,193,1,success
+proposed,repeat,C10,2,passed,yes,,,23.246,qwen3-4b-instruct-2507,0.0,7,3,10,23,0,0,348,193,1,success
+proposed,repeat,C10,3,passed,yes,,,23.814,qwen3-4b-instruct-2507,0.0,7,3,10,23,0,0,348,193,1,success
+proposed,repeat,C12,1,failed,yes,facts.responsible,,16.156,qwen3-4b-instruct-2507,0.0,7,2,5,13,0,0,227,122,0,success
+proposed,repeat,C12,2,failed,yes,facts.responsible,,15.558,qwen3-4b-instruct-2507,0.0,7,2,5,13,0,0,227,122,0,success
+proposed,repeat,C12,3,failed,yes,facts.responsible,,16.024,qwen3-4b-instruct-2507,0.0,7,2,5,13,0,0,227,122,0,success

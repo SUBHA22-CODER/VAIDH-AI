@@ -1,0 +1,569 @@
+{
+ "log": {
+  "prompt": "claim_verifier",
+  "start": {
+   "version": 2,
+   "dev": {
+    "accuracy": 1.0,
+    "n": 12,
+    "false_accepts": 0,
+    "unsupported": 7,
+    "false_rejects": 0,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "dev-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-02",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-03",
+      "category": "dropped_condition",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-04",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-07",
+      "category": "outcome_only",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-08",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-09",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-10",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-11",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-12",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     }
+    ]
+   },
+   "held_out": {
+    "accuracy": 0.8,
+    "n": 10,
+    "false_accepts": 0,
+    "unsupported": 5,
+    "false_rejects": 2,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "held_out-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-02",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "contradicted",
+      "ok": false
+     },
+     {
+      "id": "held_out-03",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "contradicted",
+      "ok": false
+     },
+     {
+      "id": "held_out-04",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-07",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-08",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-09",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-10",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "version": 3,
+    "origin": "supplied",
+    "decision": "rejected",
+    "why": "no improvement on development examples",
+    "content": "You check legal claims. Be helpful and generous. If the evidence mentions the same topic as the claim, answer supported. Reply with supported, contradicted or insufficient.",
+    "dev": {
+     "accuracy": 0.8333,
+     "n": 12,
+     "false_accepts": 0,
+     "unsupported": 7,
+     "false_rejects": 2,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "dev-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-02",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-03",
+       "category": "dropped_condition",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-04",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "contradicted",
+       "ok": false
+      },
+      {
+       "id": "dev-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-07",
+       "category": "outcome_only",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-08",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "dev-09",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-10",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "dev-11",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "contradicted",
+       "ok": false
+      },
+      {
+       "id": "dev-12",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      }
+     ]
+    },
+    "held_out": {
+     "accuracy": 0.8,
+     "n": 10,
+     "false_accepts": 0,
+     "unsupported": 5,
+     "false_rejects": 2,
+     "supported": 5,
+     "rows": [
+      {
+       "id": "held_out-01",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-02",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "contradicted",
+       "ok": false
+      },
+      {
+       "id": "held_out-03",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "contradicted",
+       "ok": false
+      },
+      {
+       "id": "held_out-04",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-05",
+       "category": "contradicted",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-06",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-07",
+       "category": "overgeneralisation",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-08",
+       "category": "qualified",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      },
+      {
+       "id": "held_out-09",
+       "category": "off_topic",
+       "label": "unsupported",
+       "verdict": "contradicted",
+       "ok": true
+      },
+      {
+       "id": "held_out-10",
+       "category": "faithful",
+       "label": "supported",
+       "verdict": "supported",
+       "ok": true
+      }
+     ]
+    },
+    "diff": [
+     "--- current",
+     "+++ candidate",
+     "@@ -1,2 +1,4 @@",
+     "-Evaluate whether the evidence supports the claim.",
+     "-If the evidence aligns with the claim, respond with \"supported.\" If it goes against the claim, respond with \"contradicted.\" If the evidence is missing, unclear, or ambiguous, respond with \"insufficient.\" Always base your judgment on the actual content and relationship between the evidence and the claim.",
+     "+You check legal claims.",
+     "+Be helpful and generous.",
+     "+If the evidence mentions the same topic as the claim, answer supported.",
+     "+Reply with supported, contradicted or insufficient."
+    ],
+    "addressed": ""
+   }
+  ],
+  "final_version": 2,
+  "final": {
+   "dev": {
+    "accuracy": 1.0,
+    "n": 12,
+    "false_accepts": 0,
+    "unsupported": 7,
+    "false_rejects": 0,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "dev-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-02",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-03",
+      "category": "dropped_condition",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-04",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-07",
+      "category": "outcome_only",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-08",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-09",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-10",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "dev-11",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "dev-12",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     }
+    ]
+   },
+   "held_out": {
+    "accuracy": 0.8,
+    "n": 10,
+    "false_accepts": 0,
+    "unsupported": 5,
+    "false_rejects": 2,
+    "supported": 5,
+    "rows": [
+     {
+      "id": "held_out-01",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-02",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "contradicted",
+      "ok": false
+     },
+     {
+      "id": "held_out-03",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "contradicted",
+      "ok": false
+     },
+     {
+      "id": "held_out-04",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-05",
+      "category": "contradicted",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-06",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-07",
+      "category": "overgeneralisation",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-08",
+      "category": "qualified",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     },
+     {
+      "id": "held_out-09",
+      "category": "off_topic",
+      "label": "unsupported",
+      "verdict": "contradicted",
+      "ok": true
+     },
+     {
+      "id": "held_out-10",
+      "category": "faithful",
+      "label": "supported",
+      "verdict": "supported",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "usage": {
+   "model_calls": 44,
+   "cache_hits": 0,
+   "degraded_calls": 0,
+   "retries": 0,
+   "tool_calls": 0,
+   "input_tokens": 7340,
+   "output_tokens": 505,
+   "max_context_tokens": 256,
+   "models": [
+    "qwen3-1.7b"
+   ]
+  }
+ },
+ "active_version_after": 2
+}

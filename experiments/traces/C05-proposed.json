@@ -1,0 +1,275 @@
+{
+ "case": {
+  "id": "C05",
+  "goal": "Correct the hearing date, update the affected summary and retain the fee and unrelated checklist.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "new",
+     "text": "Hearing is 2027-03-11; supersedes previous date.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {
+    "hearing": "2027-03-03",
+    "fee": "8000"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "artifacts": {
+    "summary": {
+     "hearing": "2027-03-03",
+     "depends_on": [
+      "hearing"
+     ]
+    },
+    "checklist": {
+     "items": [
+      "contract"
+     ],
+     "version": 1
+    }
+   }
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "fee": "8000",
+   "hearing": "2027-03-11",
+   "hearing_date": "2027-03-11",
+   "confirmed_hearing_date": "2027-03-11"
+  },
+  "state": {
+   "memory": {
+    "fee": "8000",
+    "hearing": "2027-03-11"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "artifacts": {
+    "checklist": {
+     "items": [
+      "contract"
+     ],
+     "version": 1
+    },
+    "summary": {
+     "depends_on": [
+      "hearing"
+     ],
+     "hearing": "2027-03-11"
+    }
+   }
+  },
+  "evidence_ids": [
+   "new"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:18:47.493+00:00",
+    "started_at": 1798139927.4930165,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "new"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:47.493+00:00",
+    "started_at": 1798139927.4933908,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:54.300+00:00",
+    "started_at": 1798139934.3005202,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: Correct the hearing date, update the affected summary and retain the fee and unrelated checklist.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"correct_records\", \"verify_rule\", \"recall_memory\", \"recall_memory\"], \"facts\": [\"hearing\", \"fee\", \"rule_exception\", \"task_owner\", \"task_owner\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:54.300+00:00",
+    "started_at": 1798139934.3006785,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Correct the hearing date, update the affected summary and retain the fee and unrelated checklist."
+    },
+    "output": "{\"tasks\": [{\"id\": \"correct_records\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"hearing\", \"fee\", \"required_documents\", \"rule_exception\", \"task_owner\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:54.300+00:00",
+    "started_at": 1798139934.3007123,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{\"hearing\": \"2027-03-03\", \"fee\": \"8000\"}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:18:54.333+00:00",
+    "started_at": 1798139934.300973,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Correct the hearing date, update the affected summary and retain the fee and unrelated checklist."
+    },
+    "output": "[{\"id\": \"new\", \"text\": \"Hearing is 2027-03-11; supersedes previous date.\"}]",
+    "status": "ok",
+    "latency_ms": 32.8
+   },
+   {
+    "time": "2026-12-24T19:18:54.333+00:00",
+    "started_at": 1798139934.333831,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "new"
+    },
+    "output": "{\"id\": \"new\", \"kind\": \"court_order\", \"text\": \"Hearing is 2027-03-11; supersedes previous date.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:19:09.097+00:00",
+    "started_at": 1798139949.0976193,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: hearing, fee, required_documents, rule_exception, task_owner\n[new] (court_order) Hearing is 2027-03-11; supersedes previous date."
+    },
+    "output": "{\"facts\": [{\"doc\": \"hearing\", \"key\": \"hearing\", \"value\": \"2027-03-11\", \"status\": \"confirmed\"}, {\"doc\": \"fee\", \"key\": \"fee\", \"value\": \"\", \"status\": \"tentative\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}, {\"doc\": \"rule_exception\", \"key\": \"rule_exception\", \"value\": \"\", \"status\": \"tentative\"}, {\"doc\": \"task_owner\", \"key\": \"task_owner\", \"value\": \"\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:09.097+00:00",
+    "started_at": 1798139949.0978675,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "hearing"
+    },
+    "output": "{\"value\": \"2027-03-11\", \"source\": \"new\", \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:09.098+00:00",
+    "started_at": 1798139949.0979033,
+    "agent": "tool",
+    "action": "write_memory",
+    "input": {
+     "key": "hearing",
+     "value": "2027-03-11",
+     "source_id": "new",
+     "authority": 5
+    },
+    "output": "{\"decision\": \"superseded\", \"id\": \"MEM-baf8eeffde\", \"key\": \"hearing\", \"previous\": \"2027-03-03\"}",
+    "status": "ok",
+    "latency_ms": 0.5
+   },
+   {
+    "time": "2026-12-24T19:19:09.098+00:00",
+    "started_at": 1798139949.098519,
+    "agent": "memory",
+    "action": "repair_artifact",
+    "input": {
+     "artifact": "summary",
+     "key": "hearing"
+    },
+    "output": "{\"new\": \"2027-03-11\"}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:09.098+00:00",
+    "started_at": 1798139949.0985494,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "fee"
+    },
+    "output": "{\"value\": null, \"source\": null, \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:09.158+00:00",
+    "started_at": 1798139949.1580799,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 4,
+   "input_tokens": 235,
+   "output_tokens": 199,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 21.672,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C05-proposed-ee0938",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

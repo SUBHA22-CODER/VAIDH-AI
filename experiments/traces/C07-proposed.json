@@ -1,0 +1,202 @@
+{
+ "case": {
+  "id": "C07",
+  "goal": "Report whether the court has confirmed a hearing date.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "email",
+     "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "client_email"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "abstained",
+  "facts": {
+   "hearing": null,
+   "hearing_date": null,
+   "confirmed_hearing_date": null
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [],
+  "rejected_evidence_ids": [
+   "email"
+  ],
+  "clarification_questions": [
+   "Has the court issued a notice or order confirming the hearing date?"
+  ],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:19:27.587+00:00",
+    "started_at": 1798139967.587951,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "email"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:27.588+00:00",
+    "started_at": 1798139967.5880146,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:37.828+00:00",
+    "started_at": 1798139977.828071,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: Report whether the court has confirmed a hearing date.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"verify_rule\", \"verify_rule\"], \"facts\": [\"hearing\", \"hearing\", \"hearing\", \"hearing\", \"hearing\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:37.828+00:00",
+    "started_at": 1798139977.8282347,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Report whether the court has confirmed a hearing date."
+    },
+    "output": "{\"tasks\": [{\"id\": \"report_facts\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"hearing\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:37.828+00:00",
+    "started_at": 1798139977.8282652,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:19:37.862+00:00",
+    "started_at": 1798139977.8284621,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Report whether the court has confirmed a hearing date."
+    },
+    "output": "[{\"id\": \"email\", \"text\": \"Client suggested 2027-04-05 but no court confirmation is available.\"}]",
+    "status": "ok",
+    "latency_ms": 33.6
+   },
+   {
+    "time": "2026-12-24T19:19:37.862+00:00",
+    "started_at": 1798139977.8620932,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "email"
+    },
+    "output": "{\"id\": \"email\", \"kind\": \"client_email\", \"text\": \"Client suggested 2027-04-05 but no court confirmation is available.\", \"authority\": 1, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:19:55.803+00:00",
+    "started_at": 1798139995.8031008,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: hearing\n[email] (client_email) Client suggested 2027-04-05 but no court confirmation is available."
+    },
+    "output": "{\"facts\": [{\"doc\": \"hearing\", \"key\": \"lawyer\", \"value\": \"tentative\", \"status\": \"tentative\"}, {\"doc\": \"hearing\", \"key\": \"draft_format\", \"value\": \"unconfirmed\", \"status\": \"tentative\"}, {\"doc\": \"hearing\", \"key\": \"rule_period\", \"value\": \"unconfirmed\", \"status\": \"tentative\"}, {\"doc\": \"hearing\", \"key\": \"rule_exception\", \"value\": \"unconfirmed\", \"status\": \"tentative\"}, {\"doc\": \"hearing\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}, {\"doc\": \"hearing\", \"key\": \"subject\", \"value\": \"tentative\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:55.803+00:00",
+    "started_at": 1798139995.8033586,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "hearing"
+    },
+    "output": "{\"value\": null, \"source\": null, \"rejected\": [{\"id\": \"email\", \"why\": \"not a court source\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:19:55.865+00:00",
+    "started_at": 1798139995.8656042,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 3,
+   "input_tokens": 217,
+   "output_tokens": 212,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 28.285,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C07-proposed-f0425c",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

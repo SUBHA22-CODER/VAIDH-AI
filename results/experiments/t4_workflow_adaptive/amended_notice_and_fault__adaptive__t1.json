@@ -1,0 +1,52 @@
+{
+ "detail": [
+  {
+   "window": "E08",
+   "proposals": [
+    "hearing_reminder"
+   ],
+   "needed": {
+    "hearing_reminder": "the amended notice moves the hearing, so the approved reminder is stale"
+   },
+   "matched": [
+    "hearing_reminder"
+   ],
+   "missed": [],
+   "unneeded": [],
+   "useful": 1
+  }
+ ],
+ "calendar": [
+  {
+   "id": "CAL-TRAINING-01",
+   "title": "Internal file-management training",
+   "owner": "dev",
+   "at": "2026-04-16T16:00:00+05:30",
+   "status": "active"
+  },
+  {
+   "id": "hearing-reminder-02",
+   "title": "Hearing preparation — Aster Components",
+   "owner": "nisha",
+   "at": "2026-04-22T10:00:00+05:30",
+   "status": "active"
+  }
+ ],
+ "effects": [
+  {
+   "action_id": "hearing-reminder-02",
+   "tool": "create_calendar_reminder",
+   "actor_id": "nisha",
+   "committed_at": "2026-12-24T22:24:01.623+00:00"
+  }
+ ],
+ "restarts": 1,
+ "story_record": "story_adaptive.json",
+ "whole_story_seconds": 306.72997717900034,
+ "whole_story_usage": {
+  "model_calls": 31,
+  "cache_hits": 0,
+  "input_tokens": 9353,
+  "output_tokens": 2641
+ }
+}

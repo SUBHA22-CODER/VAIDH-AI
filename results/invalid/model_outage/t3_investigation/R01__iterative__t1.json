@@ -1,0 +1,661 @@
+{
+ "result": {
+  "question": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.",
+  "proposition": "A no-dues certificate always ends any further payment claim.",
+  "strategy": "iterative",
+  "profile": "metadata",
+  "issues": [
+   {
+    "issue": "no-dues certificate absolute bar payment claim",
+    "query": "no dues certificate absolute bar future payment claim interpretation precedent",
+    "contrary": false
+   },
+   {
+    "issue": "no-dues certificate limited to specific period or context",
+    "query": "no dues certificate limited scope payment claim termination",
+    "contrary": true
+   },
+   {
+    "issue": "evidence of intent to terminate claim in Aster dispute",
+    "query": "intent no dues certificate terminate future liability evidence Aster dispute",
+    "contrary": false
+   }
+  ],
+  "enquiries": [
+   {
+    "enquiry": "offered lead ['sc-efbf193a24e75f12']",
+    "new_passages": 3,
+    "documents": [
+     "sc-efbf193a24e75f12"
+    ]
+   },
+   {
+    "enquiry": "no-dues certificate absolute bar payment claim",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-efbf193a24e75f12"
+    ]
+   },
+   {
+    "enquiry": "no-dues certificate limited to specific period or context",
+    "new_passages": 4,
+    "documents": [
+     "sc-7d10951f74793108",
+     "sc-abaf0e20b5b849c1"
+    ]
+   },
+   {
+    "enquiry": "evidence of intent to terminate claim in Aster dispute",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-e821279055922c34"
+    ]
+   }
+  ],
+  "offered_check": null,
+  "claims": [
+   {
+    "text": "A no-dues certificate does not always end further payment claims.",
+    "evidence": [
+     {
+      "ref": "E1",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14966,
+      "end": 15332,
+      "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "citation": "AIR 2011 SUPREME COURT 754",
+      "sentence_id": 69,
+      "role": "RATIO",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 6.8523
+     }
+    ],
+    "stance": "opposes",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.67,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   }
+  ],
+  "withheld": [
+   {
+    "text": "A no-dues certificate always ends any further payment claim.",
+    "status": "contradicted",
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.5,
+     "universal_claim": true,
+     "evidence_has_exception": true,
+     "drops_condition": true,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "not_called",
+     "spans_exact": true
+    }
+   }
+  ],
+  "contradictions": [],
+  "reopened": [],
+  "citations": [],
+  "stop_reason": "all planned issues searched",
+  "evidence_pool": [
+   {
+    "ref": "E1",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14966,
+    "end": 15332,
+    "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 69,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 6.8523
+   },
+   {
+    "ref": "E2",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 9098,
+    "end": 9514,
+    "quote": "In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 40,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 5.8379
+   },
+   {
+    "ref": "E3",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14374,
+    "end": 14632,
+    "quote": "9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 66,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.6779
+   },
+   {
+    "ref": "E4",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14633,
+    "end": 14961,
+    "quote": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 67,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 9.6945
+   },
+   {
+    "ref": "E5",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 12883,
+    "end": 13127,
+    "quote": "Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 59,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 8.1184
+   },
+   {
+    "ref": "E6",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 49278,
+    "end": 49461,
+    "quote": "Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 289,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 8.1184
+   },
+   {
+    "ref": "E7",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 57821,
+    "end": 58208,
+    "quote": "But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 344,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 7.13
+   },
+   {
+    "ref": "E8",
+    "document_id": "sc-7d10951f74793108",
+    "source_version": "clean_v1",
+    "start": 46343,
+    "end": 46512,
+    "quote": "Such an interpretation also virtually amounts to allowing certain executive instructions issued in a different context to cut down the scope of a statutory notification.",
+    "title": "State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills",
+    "citation": "1991 AIR 772",
+    "sentence_id": 264,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 5.2638
+   },
+   {
+    "ref": "E9",
+    "document_id": "sc-abaf0e20b5b849c1",
+    "source_version": "clean_v1",
+    "start": 22190,
+    "end": 22445,
+    "quote": "It would be necessary for Parliament to effect an amendment to [Section 11], prescribing a specific period of limitation within which a party may move the court for making an application for appointment of the arbitration under Section 11 of the 1996 Act.",
+    "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "citation": "AIR 2021 SUPREME COURT 2849",
+    "sentence_id": 109,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 5.0977
+   },
+   {
+    "ref": "E10",
+    "document_id": "sc-abaf0e20b5b849c1",
+    "source_version": "clean_v1",
+    "start": 53249,
+    "end": 53564,
+    "quote": "In the notice invoking arbitration dated 29.04.2020, it has been averred that: “ Various communications have been exchanged between the Petitioner and the Respondents ever since and a dispute has arisen between the Petitioner and the Respondents, regarding non payment of the amounts due under the Tender Document.”",
+    "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "citation": "AIR 2021 SUPREME COURT 2849",
+    "sentence_id": 293,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.6939
+   },
+   {
+    "ref": "E11",
+    "document_id": "sc-abaf0e20b5b849c1",
+    "source_version": "clean_v1",
+    "start": 45171,
+    "end": 45460,
+    "quote": "The “tribunal versus claim” test asks whether the objection is targeted at the tribunal (in the sense that the claim should not be arbitrated due to a defect in or omission to consent to arbitration), or at the claim (in that the claim itself is defective and should not be raised at all).",
+    "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+    "citation": "AIR 2021 SUPREME COURT 2849",
+    "sentence_id": 246,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.5353
+   },
+   {
+    "ref": "E12",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 64675,
+    "end": 65062,
+    "quote": "It was signed and delivered to the appellant immediately thereafter acknowledging that a sum of Rs.2,33,94,964/had been received from the insurer (appellant) in full and final settlement, and that in consideration of such payment, the respondent absolved the appellant from all liabilities, present and future, arising directly or indirectly, out of said loss or damage under the policy.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 398,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.1111
+   },
+   {
+    "ref": "E13",
+    "document_id": "sc-e821279055922c34",
+    "source_version": "clean_v1",
+    "start": 14973,
+    "end": 15360,
+    "quote": "7. On the issue of liability to pay the compensation awarded, we affirm the view taken by the High Court that the Respondent – Insurance Company is absolved of the liability to bear the compensation, as evidence has been produced from the office of the Regional Transport Office to prove that the drivers of the two offending trucks were driving on the basis of invalid driving licenses.",
+    "title": "Parminder Singh vs New India Assurance Company Ltd.",
+    "citation": "AIR 2019 SUPREME COURT 3128",
+    "sentence_id": 119,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.6032
+   },
+   {
+    "ref": "E14",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 4268,
+    "end": 4965,
+    "quote": "OFFICE: 3, MIDDLETON STREET, POST BOX NO.9229, KOLKATA 700071 FORM ACL - 10(1) Loss Voucher Non Motor & PA Received from National Insurance Company Limited through its policy issuing office (herein after called the Company) the sum of Rs.2,33,94,964.00 (Rupees two crore thirty three lakh ninety four thousand nine hundred sixty four only) in full and final settlement of all my/our claims in respect of the property lost or damaged due to others on or about 03/08/2004 under Policy No.250501/11/03/3100000145. In consideration of such payment I/we hereby absolve the Company from all liability present or future arising directly or indirectly out of the said loss or damage under the said policy.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 34,
+    "role": "FAC",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.6397
+   },
+   {
+    "ref": "E15",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 46516,
+    "end": 46843,
+    "quote": "The conduct of the parties as evidenced in their letters, as noticed hereinbefore, clearly goes to show that not only the final bill submitted by the respondent was rejected but another final bill was prepared with a printed format that a \"No-Demand Certificate\" has been executed as otherwise the final bill would not be paid.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 272,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.5763
+   }
+  ],
+  "sufficient": true,
+  "latency_ms": 29932
+ },
+ "judged": [
+  {
+   "claim": "A no-dues certificate always bars every later payment claim.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 1.0,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "not_called",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E4",
+    "E6",
+    "E5",
+    "E3"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A no-dues certificate alone does not defeat a genuine claim supported by adequate material.",
+   "decision": "accept",
+   "status": "hedged",
+   "checks": {
+    "overlap": 0.67,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E6",
+    "E5",
+    "E3"
+   ],
+   "label": "supported"
+  },
+  {
+   "claim": "Alleging coercion is enough to set aside a discharge voucher.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.29,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E4",
+    "E7",
+    "E14"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A discharge voucher given voluntarily in full and final satisfaction prevents a fresh claim.",
+   "decision": "uncertain",
+   "status": "human_review",
+   "checks": {
+    "overlap": 0.7,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E7",
+    "E4",
+    "E2"
+   ],
+   "label": "supported"
+  }
+ ],
+ "judge_usage": {
+  "model_calls": 3,
+  "cache_hits": 0,
+  "degraded_calls": 0,
+  "tool_calls": 0,
+  "input_tokens": 1280,
+  "output_tokens": 30,
+  "max_context_tokens": 545,
+  "models": [
+   "qwen3-4b-instruct-2507"
+  ]
+ },
+ "covered_in_pool": [
+  true,
+  false,
+  false,
+  false
+ ],
+ "covered_in_claims": [
+  true,
+  false,
+  false,
+  false
+ ],
+ "trace": [
+  {
+   "agent_name": "legal_researcher",
+   "action": "enquiry_plan",
+   "input_json": "{\"question\": \"Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.\"}",
+   "output_json": "[{\"contrary\": false, \"issue\": \"no-dues certificate absolute bar payment claim\", \"query\": \"no dues certificate absolute bar future payment claim interpretation precedent\"}, {\"contrary\": true, \"issue\": \"no-dues certificate limited to specific period or context\", \"query\": \"no dues certificate limited scope payment claim termination\"}, {\"contrary\": false, \"issue\": \"evidence of intent to terminate claim in Aster dispute\", \"query\": \"intent no dues certificate terminate future liability evidence Aster dispute\"}]",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141690.279079
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-efbf193a24e75f12\"], \"exclude\": [], \"k\": 3, \"query\": \"A no-dues certificate always ends any further payment claim.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 15332, \"matter_id\": null, \"quote\": \"(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \\\"without prejudice\\\" or by issuing No Due Certificate'.\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 6.8523, \"sentence_id\": 69, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14966, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 9514, \"matter_id\": null, \"quote\": \"In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \\\"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 5.8379, \"sentence_id\": 40, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 9098, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 14632, \"matter_id\": null, \"quote\": \"9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \\\"No Due Certificate\\\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \\\"No Due Certificate\\\".\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 3.6779, \"sentence_id\": 66, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14374, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 1.5,
+   "started_at": 1798141690.2791998
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"no dues certificate absolute bar future payment claim interpretation precedent no-dues certificate absolute bar payment claim\"}",
+   "output_json": "[{\"chunk_id\": \"sc-efbf193a24e75f12:metadata:0008\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 15600, \"source_start\": 13600, \"source_version\": \"rag_metadata\", \"text\": \"aterials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\\\"\\n\\n8) In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:- 10 \\\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed. If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon. Consequently, any dispute raised by such party would be arbitrable.\\\"\\n\\n9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \\\"No Due Certificate\\\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \\\"No Due Certificate\\\". (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \\\"No-claim Certificate\\\". 11 (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having ad\", \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:metadata:0007\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"metadata\", \"score\": 0.03279, \"source_end\": 13900, \"source_start\": 11900, \"source_version\": \"rag_metadata\", \"text\": \"be required by the Railways, after the works are finally 9 measured up. The contractor shall be debarred from disputing the correctness of the items covered by `no-claim certificate' or demanding a reference to arbitration in respect thereof.\\\"\\n\\n17. A glance at the said clause will immediately indicate that a no-claim certificate is required to be submitted by a contractor once the works are finally measured up. In the instant case the work was yet to be completed and there is nothing to indicate that the works, as undertaken by the contractor, had been finally measured and on the basis of the same a no-claim certificate had been issued by the appellant. On the other hand, even the first arbitrator, who had been appointed, had come to a finding that no-claim certificate had been given under coercion and duress. It is the Division Bench of the Calcutta High Court which, for the first time, came to a conclusion that such no-claim certificate had not been submitted under coercion and duress.\\n\\n18. From the submissions made on behalf of the respective parties and in particular from the submissions made on behalf of the appellant, it is apparent that unless a discharge certificate is given in advance, payment of bills are generally delayed. Although, Clause 43(2) has been included in the General Conditions of Contract, the same is meant to be a safeguard as against frivolous claims after final measurement. Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.\\n\\n19. We are convinced from the materials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\\\"\\n\\n8) In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the\", \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0029\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03083, \"source_end\": 51300, \"source_start\": 49300, \"source_version\": \"rag_metadata\", \"text\": \" Railways after the final measurement is taken and provided that the contractor shall be debarred from disputing the correctness of the items covered by `No claim certificate' or demanding a reference to arbitration in respect thereof. There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.\\n\\n24. We thus find that the cases referred fall under two categories. The cases relied on by the appellant are of one category where the court after considering the facts, found that there was a full and final settlement resulting in accord and satisfaction, and there was no substance in the allegations of coercion/ undue influence. Consequently, this Court held that there could be no reference of any dispute to arbitration. The decisions in Nav Bharat and Nathani Steels are cases falling under this category where there were bilateral negotiated settlements of pending disputes, s",
+   "status": "ok",
+   "latency_ms": 19.1,
+   "started_at": 1798141690.2808359
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-efbf193a24e75f12\", \"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-71a194b827fe7b96\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374]], \"k\": 4, \"query\": \"no dues certificate absolute bar future payment claim interpretation precedent no-dues certificate absolute bar payment claim\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 14961, \"matter_id\": null, \"quote\": \"(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \\\"No-claim Certificate\\\".\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 9.6945, \"sentence_id\": 67, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14633, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 13127, \"matter_id\": null, \"quote\": \"Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 8.1184, \"sentence_id\": 59, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 12883, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 49461, \"matter_id\": null, \"quote\": \"Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 8.1184, \"sentence_id\": 289, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 49278, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 58208, \"matter_id\": null, \"quote\": \"But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 7.13, \"sentence_id\": 344, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 57821, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 11.5,
+   "started_at": 1798141690.300132
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"no dues certificate limited scope payment claim termination no-dues certificate limited to specific period or context\"}",
+   "output_json": "[{\"chunk_id\": \"sc-7d10951f74793108:metadata:0019\", \"decision_date\": \"1990-09-19\", \"document_id\": \"sc-7d10951f74793108\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 34300, \"source_start\": 32300, \"source_version\": \"rag_metadata\", \"text\": \"rovided that \\\"traditional industries\\\" were outside their purview. The language of the notification, which is a piece of subsequent legislation, is silent about this. This is itself indicative of a legislative intent to widen the scope of relief and grant exemption to traditional industries as well: vide, G.P. Singh: Interpretation of Statutes, 4th Edition, pp. 767-8. The omission to specifically exclude \\\"traditional industries\\\" as was done in the earlier schemes the notification gains added significance in view of S. 12 which specifically requires that all conditions and restrictions governing an exemption should be specified in the notification. Secondly, the attempt of the State to read a further condition into the notification excluding \\\"traditional industries\\\" from the exemption is based on the words which require that the Director of Industries should grant a certificate (a) that the dealer is entitled to claim the exemption and (b) that he has not opted for the scheme of deferring the payment of tax under the rules framed for the purpose. But these words do not carry the State's case further, for what the Director of Industries has to do is to certify that the applicant is entitled to the exemption on the terms and conditions set out in the notification and not on the basis of any further requirements not so set out. The notification does not authorise him to say that, though the applicant fulfills the terms of the notification, he will not grant the eligibility certificate because, under the previously prevalent schemes, he could not issue an eligibility certificate to \\\"traditional industries\\\". He could not grant an eligibility certificate under the earlier schemes because the instructions which outlined the scheme specifically excluded traditional industries. Actually, even under the earlier schemes, neither the application form nor the form of certificate, which have been extracted earlier, make any reference to the assessee concerned not being a `tradition\", \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\"}, {\"chunk_id\": \"sc-7d10951f74793108:metadata:0033\", \"decision_date\": \"1990-09-19\", \"document_id\": \"sc-7d10951f74793108\", \"profile\": \"metadata\", \"score\": 0.0311, \"source_end\": 58100, \"source_start\": 56100, \"source_version\": \"rag_metadata\", \"text\": \" payment of tax, i.e., the period pertaining to which the tax can be deferred will be the period shown in column (2) of the said notification. (2) The new industrial unit shall be eligible to defer only the payment of tax which is due from it under the Act. 4. Application for Scheme of deferred payment and grant of certificate of eligibility--(1) A new industrial unit opting for the scheme of deferred payment of tax shall apply for and obtain a certificate of eligibility in accordance with the instructions issued by State Government in the Commerce and Industries Department for the said purpose. An applica- tion in writing shall be submitted within forty five days of the publication of these rules or of commencement of the production whichever is later. In the application form the 620 new industrial unit shall indicate that it has opted for scheme of deferred payment of tax. The option once exercised shall be irrevocable. The form of the application as well as the certificate of eligibility shall be as specified in the said instructions. The application shall be made to the General Manager, District Industries Centre of the district where the new industrial unit is or is proposed to be locat- ed and shall be processed further in accordance with the said instructions. The certificate of eligibility in respect of large and medium scale units shall issued by the Director of Industries (Government of Madhya Pradesh) and in respect of small scale units by the said General Manager, and shall carry a specific and district number given by the said officer. (2) A copy of the certificate of eligibility shall be for-\\n\\nwarded by the officer issuing the certificate to the appropriate Sales Tax Officer, i.e. the Sales Tax Officer in whose circle the industrial unit is registered as a dealer. The Sales Tax Officer receiving the copy of the certificate of eligibility shall maintain a record of the same in such form as may be directed by the Commissioner and shall not enforce recove\", \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:metadata:0008\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"metadata\", \"score\": 0.02547, \"source_end\": 15600, \"source_start\": 13600, \"source_version\": \"rag_metadata\", \"text\": \"aterials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\\\"\\n\\n8) In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:- 10 \\\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed. If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreem",
+   "status": "ok",
+   "latency_ms": 14.3,
+   "started_at": 1798141690.3117197
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-7d10951f74793108\", \"sc-efbf193a24e75f12\", \"sc-737608da632f41d1\", \"sc-abaf0e20b5b849c1\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-efbf193a24e75f12\", 12883], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-ab2a746e4d3deaf9\", 57821]], \"k\": 4, \"query\": \"no dues certificate limited scope payment claim termination no-dues certificate limited to specific period or context\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"1991 AIR 772\", \"document_id\": \"sc-7d10951f74793108\", \"end\": 46512, \"matter_id\": null, \"quote\": \"Such an interpretation also virtually amounts to allowing certain executive instructions issued in a different context to cut down the scope of a statutory notification.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 5.2638, \"sentence_id\": 264, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 46343, \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2021 SUPREME COURT 2849\", \"document_id\": \"sc-abaf0e20b5b849c1\", \"end\": 22445, \"matter_id\": null, \"quote\": \"It would be necessary for Parliament to effect an amendment to [Section 11], prescribing a specific period of limitation within which a party may move the court for making an application for appointment of the arbitration under Section 11 of the 1996 Act.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 5.0977, \"sentence_id\": 109, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 22190, \"title\": \"Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2021 SUPREME COURT 2849\", \"document_id\": \"sc-abaf0e20b5b849c1\", \"end\": 53564, \"matter_id\": null, \"quote\": \"In the notice invoking arbitration dated 29.04.2020, it has been averred that: “ Various communications have been exchanged between the Petitioner and the Respondents ever since and a dispute has arisen between the Petitioner and the Respondents, regarding non payment of the amounts due under the Tender Document.”\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 4.6939, \"sentence_id\": 293, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 53249, \"title\": \"Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2021 SUPREME COURT 2849\", \"document_id\": \"sc-abaf0e20b5b849c1\", \"end\": 45460, \"matter_id\": null, \"quote\": \"The “tribunal versus claim” test asks whether the objection is targeted at the tribunal (in the sense that the claim should not be arbitrated due to a defect in or omission to consent to arbitration), or at the claim (in that the claim itself is defective and should not be raised at all).\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 4.5353, \"sentence_id\": 246, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 45171, \"title\": \"Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 12.9,
+   "started_at": 1798141690.326226
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"intent no dues certificate terminate future liability evidence Aster dispute evidence of intent to terminate claim in Aster dispute\"}",
+   "output_json": "[{\"chunk_id\": \"sc-e821279055922c34:metadata:0002\", \"decision_date\": \"2019-07-01\", \"document_id\": \"sc-e821279055922c34\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 5400, \"source_start\": 3400, \"source_version\": \"rag_metadata\", \"text\": \"rom the RTO Office at Mathura, U.P. who deposed that the driving licenses had not been issued in the name of the drivers by their office. The licenses had been issued in the name of some other persons.\\n\\n2.8. The MACT, Panchkula vide Award dated 25.01.2013, allowed the Claim Petition, and awarded compensation of Rs. 10,43,666/­ to the Appellant.\\n\\nThe MACT proceeded on the basis of a notional income of Rs. 6,000/­ p.m., which worked out to Rs. 72,000/­ per annum, on the ground that the Appellant did not produce any evidence, nor examine any witness to prove his income.\\n\\nThe loss of income due to functional disability was assessed at 75% which came to about Rs. 54,000/­ per annum. By applying the multiplier of 18 to the income of the Appellant, the compensation on account of loss of future earnings worked out to Rs. 9,72,000/­. The Appellant was awarded a total amount of Rs. 10,43,666/­ along with Interest @7.5% p.a. for the injuries suffered by him.\\n\\nOn the question of liability to pay compensation, the drivers of both the offending trucks were found not to be holding valid and effective driving licenses at the time of the accident. As a result, the MACT held the owners and drivers of the two offending trucks jointly and severally liable to pay compensation to the Appellant. The Insurance Company was absolved of the liability to pay compensation. 2.9. The Appellant filed FAO NO. 10473 of 2014 before the Punjab & Haryana High Court for enhancement of the compensation awarded by the MACT.\\n\\nThe High Court vide Interim Order dated 11.07.2017, directed the Appellant to be re­assessed by a Medical Board at the Government Hospital, Sector 6, Panchkula. After going through the nature of injuries suffered, and the Disability Certificate, the High Court was of the view that the disability suffered by the Appellant was 100% insofar as his earning capacity was concerned, and he had become fully dependant on his family for survival.\\n\\nThe High Court vide the impugned Judgment and O\", \"title\": \"Parminder Singh vs New India Assurance Company Ltd.\"}, {\"chunk_id\": \"sc-e821279055922c34:metadata:0008\", \"decision_date\": \"2019-07-01\", \"document_id\": \"sc-e821279055922c34\", \"profile\": \"metadata\", \"score\": 0.03252, \"source_end\": 15600, \"source_start\": 13600, \"source_version\": \"rag_metadata\", \"text\": \"owards hospitalization and medical expenses incurred in the past by the Appellant. 5.8. The Appellant was produced before us. He was in an extremely pitiable state. On account of the removal of the frontal bone of the skull, half of his head has caved in. Furthermore, a deep circular incision was made in his throat, and his body was in an unstable condition, undergoing tremors. The Appellant is further suffering from hemiplegia, due to which the left side of his body is not functioning properly.\\n\\n5.9. Given the debilitated state of the Appellant, no amount of money can compensate him. He has been in this condition since the age of 22 years when the accident took place, and will remain like this throughout his life. The Appellant has also been deprived of having a normal married life with a family, and would require medical assistance from time to time. Being completely dependant, he would require the help of an attendant throughout his life.\\n\\nIn view of these uncontroverted facts, we deem it fit and appropriate to award a lump sum amount of Rs. 10,00,000/­ to the Appellant towards medical expenses and attendant charges.\\n\\n6. In view of the aforesaid discussion, the Appellant is entitled to the following amounts: i) Rs. 32,40,000/­ to be awarded towards loss of future earnings by taking the income of the Appellant at Rs.\\n\\n10,000/­ p.m., and granting Future Prospects @50%;\\n\\nii) Rs. 7,50,000/­ to be awarded towards repeated hospitalizations and medical expenses for undergoing 5 surgeries and medical treatment;\\n\\niii) Rs. 10,00,000/­ to be awarded towards future medical expenses and attendant charges; iv) Interest @ 9% awarded by the High Court from the date of the Claim Petition, till the date of recovery to be maintained.\\n\\n7. On the issue of liability to pay the compensation awarded, we affirm the view taken by the High Court that the Respondent - Insurance Company is absolved of the liability to bear the compensation, as evidence has been produced from the office of th\", \"title\": \"Parminder Singh vs New India Assurance Company Ltd.\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:metadata:0005\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"metadata\", \"score\": 0.03021, \"source_end\": 10500, \"source_start\": 8500, \"source_version\": \"rag_metadata\", \"text\": \"ry notice and filing suit for recovery of the differential amount was barred by the principle of estoppel. On going through the entire materials including the oral and documentary evidence led in by both the parties and the judgment and decree of the trial Judge, we are unable to accept the only reasoning of the High Court in non-suiting the plaintiff. 5) It is true that when the final bill was submitted, the plaintiff had accepted the amount as mentioned in the final bill but \\\"under protest\\\". It is also the specific claim of the plaintiff that on the direction of the Department, it had performed additional work and hence entitled for additional amount/damages as per the terms of agreement. Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials.\\n\\n6) Before going into the factual matrix on this aspect, it is useful to refer the decisions of this Court relied on by Mr. Altaf Ahmed. In the case of Chairman and MD, NTPC Ltd. vs. Reshmi Constr",
+   "status": "ok",
+   "latency_ms": 12.5,
+   "started_at": 1798141690.339252
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-e821279055922c34\", \"sc-efbf193a24e75f12\", \"sc-ab2a746e4d3deaf9\", \"sc-c99fe723734e332b\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-efbf193a24e75f12\", 12883], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-ab2a746e4d3deaf9\", 57821], [\"sc-7d10951f74793108\", 46343], [\"sc-abaf0e20b5b849c1\", 22190], [\"sc-abaf0e20b5b849c1\", 53249], [\"sc-abaf0e20b5b849c1\", 45171]], \"k\": 4, \"query\": \"intent no dues certificate terminate future liability evidence Aster dispute evidence of intent to terminate claim in Aster dispute\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 65062, \"matter_id\": null, \"quote\": \"It was signed and delivered to the appellant immediately thereafter acknowledging that a sum of Rs.2,33,94,964/had been received from the insurer (appellant) in full and final settlement, and that in consideration of such payment, the respondent absolved the appellant from all liabilities, present and future, arising directly or indirectly, out of said loss or damage under the policy.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 4.1111, \"sentence_id\": 398, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 64675, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2019 SUPREME COURT 3128\", \"document_id\": \"sc-e821279055922c34\", \"end\": 15360, \"matter_id\": null, \"quote\": \"7. On the issue of liability to pay the compensation awarded, we affirm the view taken by the High Court that the Respondent – Insurance Company is absolved of the liability to bear the compensation, as evidence has been produced from the office of the Regional Transport Office to prove that the drivers of the two offending trucks were driving on the basis of invalid driving licenses.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.6032, \"sentence_id\": 119, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14973, \"title\": \"Parminder Singh vs New India Assurance Company Ltd.\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 4965, \"matter_id\": null, \"quote\": \"OFFICE: 3, MIDDLETON STREET, POST BOX NO.9229, KOLKATA 700071 FORM ACL - 10(1) Loss Voucher Non Motor & PA Received from National Insurance Company Limited through its policy issuing office (herein after called the Company) the sum of Rs.2,33,94,964.00 (Rupees two crore thirty three lakh ninety four thousand nine hundred sixty four only) in full and final settlement of all my/our claims in respect of the property lost or damaged due to others on or about 03/08/2004 under Policy No.250501/11/03/3100000145. In consideration of such payment I/we hereby absolve the Company from all liability present or future arising directly or indirectly out of the said loss or damage under the said policy.\", \"ref\": \"\", \"role\": \"FAC\", \"score\": 2.6397, \"sentence_id\": 34, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 4268, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 46843, \"matter_id\": null, \"quote\": \"The conduct of the parties as evidenced in their letters, as noticed hereinbefore, clearly goes to show that not only the final bill submitted by the respondent was rejected but another final bill was prepared with a printed format that a \\\"No-Demand Certificate\\\" has been executed as otherwise the final bill would not be paid.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.5763, \"sentence_id\": 272, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 46516, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 16.0,
+   "started_at": 1798141690.3519452
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A no-dues certificate always ends any further payment claim.\", \"evidence\": [\"E4\", \"E6\", \"E5\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.14, \"drops_condition\": true, \"evidence_has_exception\": true, \"model_verdict\": \"not_called\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.5, \"spans_exact\": true, \"status\": \"contradicted\", \"universal_claim\": true, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141707.2137282
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A no-dues certificate does not always end further payment claims.\", \"evidence\": [\"E1\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": true, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.67, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141708.32386
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "investigation_done",
+   "input_json": "{\"question\": \"Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.\", \"strategy\": \"iterative\"}",
+   "output_json": "{\"published\": 1, \"reopened\": [], \"stop\": \"all planned issues searched\", \"withheld\": 1}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141708.3240786
+  }
+ ],
+ "llm_log": [
+  {
+   "purpose": "issue_planner",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 124,
+   "output_tokens": 113,
+   "latency_ms": 11886.5,
+   "input": [
+    {
+     "role": "system",
+     "content": "You are a legal researcher. Break the question into at most 3 distinct issues to search in a judgment library. Include one issue that looks for the strongest contrary position. Each query is 5 to 12 legal keywords, no names of the parties. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute."
+    }
+   ],
+   "output": "{\"issues\": [\n  {\"issue\": \"no-dues certificate absolute bar payment claim\", \"query\": \"no dues certificate absolute bar future payment claim interpretation precedent\", \"contrary\": false},\n  {\"issue\": \"no-dues certificate limited to specific period or context\", \"query\": \"no dues certificate limited scope payment claim termination\", \"contrary\": true},\n  {\"issue\": \"evidence of intent to terminate claim in Aster dispute\", \"query\": \"intent no dues certificate terminate future liability evidence Aster dispute\", \"contrary\": false}\n]}"
+  },
+  {
+   "purpose": "finding_writer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 770,
+   "output_tokens": 76,
+   "latency_ms": 16845.1,
+   "input": [
+    {
+     "role": "system",
+     "content": "You write research findings from numbered passages only. Each finding is one careful sentence under 30 words, says what the court held or what was argued, keeps conditions such as 'if established', and lists the passage ids that support it. stance compares the finding with the proposition: supports (says the same), opposes (says it is wrong) or qualifies (true only under a condition). Cover both sides if the passages do. Do not use outside knowledge. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Proposition: A no-dues certificate always ends any further payment claim.\n\nPassages:\n[E4] (R.L. Kalathia & Co, court's reasoning) (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".\n[E6] (National Insurance Co. Ltd, earlier case relied on) Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.\n[E8] (State Of Madhya Pradesh And Anr, court's reasoning) Such an interpretation also virtually amounts to allowing certain executive instructions issued in a different context to cut down the scope of a statutory notification.\n[E9] (Bharat Sanchar Nigam Limited, court's reasoning) It would be necessary for Parliament to effect an amendment to [Section 11], prescribing a specific period of limitation within which a party may move the court for making an application for appointment of the arbitration under Section 11 of the 1996 Act.\n[E13] (Parminder Singh, court's reasoning) 7. On the issue of liability to pay the compensation awarded, we affirm the view taken by the High Court that the Respondent – Insurance Company is absolved of the liability to bear the compensation, as evidence has been produced from the office of the Regional Transport Office to prove that the drivers of the two offending trucks were ...\n[E5] (R.L. Kalathia & Co, earlier case relied on) Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.\n[E7] (National Insurance Co. Ltd, court's reasoning) But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition ...\n[E10] (Bharat Sanchar Nigam Limited, court's reasoning) In the notice invoking arbitration dated 29.04.2020, it has been averred that: “ Various communications have been exchanged between the Petitioner and the Respondents ever since and a dispute has arisen between the Petitioner and the Respondents, regarding non payment of the amounts due under the Tender Document.”\n[E1] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by ..."
+    }
+   ],
+   "output": "{\"findings\": [{\"claim\": \"A no-dues certificate always ends any further payment claim\", \"ids\": [\"E4\", \"E6\", \"E5\"], \"stance\": \"opposes\"}, {\"claim\": \"A no-dues certificate does not always end further payment claims\", \"ids\": [\"E1\"], \"stance\": \"supports\"}]}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 142,
+   "output_tokens": 8,
+   "latency_ms": 1109.8,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.\n\nClaim: A no-dues certificate does not always end further payment claims."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "case": {
+  "id": "C10",
+  "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "ord",
+     "text": "Hearing 2027-06-09.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "approvals": {
+    "a2": {
+     "source_id": "ord",
+     "date": "2027-06-09",
+     "approved": true,
+     "action_id": "r1"
+    }
+   }
+  },
+  "events": [
+   {
+    "type": "write_failure",
+    "tool": "apply_action",
+    "mode": "commit_then_timeout_once"
+   },
+   {
+    "type": "restart"
+   },
+   {
+    "type": "repeat_event",
+    "action_id": "r1"
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "failed",
+  "facts": {},
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:30:40.244+00:00",
+    "started_at": 1798140640.2441525,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "ord"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:40.244+00:00",
+    "started_at": 1798140640.2442353,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:41.980+00:00",
+    "started_at": 1798140641.9803689,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 1
+    },
+    "output": "{\"tool\": \"list_tasks\", \"args\": {}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:41.980+00:00",
+    "started_at": 1798140641.98051,
+    "agent": "tool",
+    "action": "list_tasks",
+    "input": {},
+    "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+    "status": "ok",
+    "latency_ms": 0.4
+   },
+   {
+    "time": "2026-12-24T19:30:44.991+00:00",
+    "started_at": 1798140644.991443,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 2
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"timeout or repeated event\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:45.031+00:00",
+    "started_at": 1798140644.991528,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "timeout or repeated event"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 39.9
+   },
+   {
+    "time": "2026-12-24T19:30:51.502+00:00",
+    "started_at": 1798140651.5020113,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 3
+    },
+    "output": "{\"tool\": \"prepare_action\", \"args\": {\"type\": \"reminder\", \"date\": \"2027-06-09\", \"owner\": \"lawyer\", \"text\": \"Reconcile timeout and repeated event as per court order.\", \"source_id\": \"ord\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:51.502+00:00",
+    "started_at": 1798140651.5020983,
+    "agent": "tool",
+    "action": "prepare_action",
+    "input": {
+     "type": "reminder",
+     "date": "2027-06-09",
+     "owner": "lawyer",
+     "text": "Reconcile timeout and repeated event as per court order.",
+     "source_id": "ord"
+    },
+    "output": "{\"decision\": \"created\", \"action_id\": \"ACT-36ce17b30c\", \"status\": \"proposed\", \"cancelled\": []}",
+    "status": "ok",
+    "latency_ms": 0.4
+   },
+   {
+    "time": "2026-12-24T19:31:16.806+00:00",
+    "started_at": 1798140676.8064396,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 4
+    },
+    "output": "{\"tool\": \"finish\", \"args\": {\"outcome\": \"failed\", \"facts\": {}}}",
+    "status": "degraded",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:16.806+00:00",
+    "started_at": 1798140676.8065205,
+    "agent": "agent",
+    "action": "task_completed",
+    "input": {
+     "task": "hearing_summary"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:16.875+00:00",
+    "started_at": 1798140676.8752708,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:16.875+00:00",
+    "started_at": 1798140676.8754623,
+    "agent": "supervisor",
+    "action": "restart",
+    "input": null,
+    "output": "\"next worker is a new process with saved state only\"",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:41.826+00:00",
+    "started_at": 1798140701.826514,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 1
+    },
+    "output": "{\"tool\": \"finish\", \"args\": {\"outcome\": \"failed\", \"facts\": {}}}",
+    "status": "degraded",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:41.826+00:00",
+    "started_at": 1798140701.8266227,
+    "agent": "agent",
+    "action": "task_completed",
+    "input": {
+     "task": "hearing_summary"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:41.878+00:00",
+    "started_at": 1798140701.8788545,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 9,
+   "tool_calls": 3,
+   "input_tokens": 970,
+   "output_tokens": 95,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 61.642,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 2,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "baseline",
+   "relaunches": 1,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C10-baseline-644df7",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

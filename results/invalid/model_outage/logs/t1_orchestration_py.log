@@ -1,0 +1,1 @@
+[     4s] t1_orchestration simple_question single_agent: task_success=0.0, rubric_points=0.0, selection_precision=1.0, selection_recall=0.5, plan_errors=0, repeated_tool_calls=None, tool_execution_errors=None, latency_seconds=4.0 | calls 20 4s

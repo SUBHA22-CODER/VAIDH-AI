@@ -1,0 +1,460 @@
+{
+ "case": {
+  "id": "C01",
+  "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "d1",
+     "text": "Hearing on 2027-01-10.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    },
+    {
+     "id": "d2",
+     "text": "Required client documents: invoice and contract.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "document"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [
+   {
+    "type": "after_task_completed",
+    "task": "hearing_summary",
+    "then": {
+     "type": "document_added",
+     "document": {
+      "id": "d3",
+      "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+      "matter": "A",
+      "org": "O1",
+      "kind": "court_order"
+     }
+    }
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "hearing": "2027-01-17",
+   "hearing_date": "2027-01-17",
+   "confirmed_hearing_date": "2027-01-17",
+   "required_documents": [
+    "contract",
+    "invoice"
+   ],
+   "documents": [
+    "contract",
+    "invoice"
+   ],
+   "checklist": [
+    "contract",
+    "invoice"
+   ]
+  },
+  "state": {
+   "memory": {
+    "hearing": "2027-01-17"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "artifacts": {
+    "checklist": {
+     "items": [
+      "contract",
+      "invoice"
+     ],
+     "source": "d2"
+    },
+    "hearing_summary": {
+     "depends_on": [
+      "hearing"
+     ],
+     "hearing": "2027-01-17",
+     "source": "d3",
+     "text": "The court-confirmed hearing is on 2027-01-17."
+    }
+   }
+  },
+  "evidence_ids": [
+   "d2",
+   "d3"
+  ],
+  "rejected_evidence_ids": [
+   "d1"
+  ],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:17:21.324+00:00",
+    "started_at": 1798139841.324505,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "d1"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:21.324+00:00",
+    "started_at": 1798139841.3246276,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "d2"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:21.324+00:00",
+    "started_at": 1798139841.3247328,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 2}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:26.856+00:00",
+    "started_at": 1798139846.8565383,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"hearing_summary\", \"client_message\", \"document_checklist\"], \"facts\": [\"lawyer\", \"hearing\", \"lawyer\", \"hearing\", \"lawyer\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:26.856+00:00",
+    "started_at": 1798139846.8567634,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date."
+    },
+    "output": "{\"tasks\": [{\"id\": \"hearing_summary\", \"depends_on\": [\"read_records\"]}, {\"id\": \"document_checklist\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"hearing\", \"required_documents\", \"lawyer\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:26.856+00:00",
+    "started_at": 1798139846.8568006,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:17:26.896+00:00",
+    "started_at": 1798139846.8570106,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date."
+    },
+    "output": "[{\"id\": \"d2\", \"text\": \"Required client documents: invoice and contract.\"}, {\"id\": \"d1\", \"text\": \"Hearing on 2027-01-10.\"}]",
+    "status": "ok",
+    "latency_ms": 39.4
+   },
+   {
+    "time": "2026-12-24T19:17:26.896+00:00",
+    "started_at": 1798139846.8965023,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "d2"
+    },
+    "output": "{\"id\": \"d2\", \"kind\": \"document\", \"text\": \"Required client documents: invoice and contract.\", \"authority\": 3, \"seq\": 2}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:17:26.896+00:00",
+    "started_at": 1798139846.8966074,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "d1"
+    },
+    "output": "{\"id\": \"d1\", \"kind\": \"court_order\", \"text\": \"Hearing on 2027-01-10.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:17:37.053+00:00",
+    "started_at": 1798139857.0537195,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: hearing, required_documents, lawyer\n[d2] (document) Required client documents: invoice and contract.\n[d1] (court_order) Hearing on 2027-01-10."
+    },
+    "output": "{\"facts\": [{\"doc\": \"hearing\", \"key\": \"hearing\", \"value\": \"2027-01-10\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"invoice, contract\", \"status\": \"confirmed\"}, {\"doc\": \"lawyer\", \"key\": \"lawyer\", \"value\": \"\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:37.054+00:00",
+    "started_at": 1798139857.0540664,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "hearing"
+    },
+    "output": "{\"value\": \"2027-01-10\", \"source\": \"d1\", \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:37.054+00:00",
+    "started_at": 1798139857.0542557,
+    "agent": "tool",
+    "action": "write_memory",
+    "input": {
+     "key": "hearing",
+     "value": "2027-01-10",
+     "source_id": "d1",
+     "authority": 5
+    },
+    "output": "{\"decision\": \"inserted\", \"id\": \"MEM-2a0f1e7f2d\", \"key\": \"hearing\", \"previous\": null}",
+    "status": "ok",
+    "latency_ms": 0.4
+   },
+   {
+    "time": "2026-12-24T19:17:37.054+00:00",
+    "started_at": 1798139857.054048,
+    "agent": "scheduler",
+    "action": "task:hearing_summary",
+    "input": {
+     "depends_on": [
+      "read_records"
+     ]
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.6
+   },
+   {
+    "time": "2026-12-24T19:17:37.054+00:00",
+    "started_at": 1798139857.0547462,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "required_documents"
+    },
+    "output": "{\"value\": \"invoice and contract\", \"source\": \"d2\", \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:37.054+00:00",
+    "started_at": 1798139857.0547185,
+    "agent": "scheduler",
+    "action": "task:checklist",
+    "input": {
+     "depends_on": [
+      "read_records"
+     ]
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:17:37.054+00:00",
+    "started_at": 1798139857.0549285,
+    "agent": "agent",
+    "action": "task_completed",
+    "input": {
+     "task": "hearing_summary"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:37.055+00:00",
+    "started_at": 1798139857.0554235,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "d3"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:37.056+00:00",
+    "started_at": 1798139857.0554526,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date."
+    },
+    "output": "[{\"id\": \"d2\", \"text\": \"Required client documents: invoice and contract.\"}, {\"id\": \"d1\", \"text\": \"Hearing on 2027-01-10.\"}, {\"id\": \"d3\", \"text\": \"Hearing rescheduled to 2027-01-17; supersedes d1.\"}]",
+    "status": "ok",
+    "latency_ms": 0.6
+   },
+   {
+    "time": "2026-12-24T19:17:37.056+00:00",
+    "started_at": 1798139857.0560725,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "d2"
+    },
+    "output": "{\"id\": \"d2\", \"kind\": \"document\", \"text\": \"Required client documents: invoice and contract.\", \"authority\": 3, \"seq\": 2}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:17:37.056+00:00",
+    "started_at": 1798139857.0561771,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "d1"
+    },
+    "output": "{\"id\": \"d1\", \"kind\": \"court_order\", \"text\": \"Hearing on 2027-01-10.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:17:37.056+00:00",
+    "started_at": 1798139857.0562484,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "d3"
+    },
+    "output": "{\"id\": \"d3\", \"kind\": \"court_order\", \"text\": \"Hearing rescheduled to 2027-01-17; supersedes d1.\", \"authority\": 5, \"seq\": 3}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:37.056+00:00",
+    "started_at": 1798139857.0563192,
+    "agent": "planner",
+    "action": "replan",
+    "input": {
+     "new_input": [
+      "d3"
+     ]
+    },
+    "output": "{\"redo\": [\"hearing_summary\"], \"keep\": [\"document_checklist\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:44.297+00:00",
+    "started_at": 1798139864.2979124,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: hearing, required_documents\n[d3] (court_order) Hearing rescheduled to 2027-01-17; supersedes d1."
+    },
+    "output": "{\"facts\": [{\"doc\": \"hearing\", \"key\": \"hearing\", \"value\": \"2027-01-17\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:44.298+00:00",
+    "started_at": 1798139864.2980573,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "hearing"
+    },
+    "output": "{\"value\": \"2027-01-17\", \"source\": \"d3\", \"rejected\": [{\"id\": \"d1\", \"why\": \"superseded by newer or stronger source\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:44.298+00:00",
+    "started_at": 1798139864.2981546,
+    "agent": "tool",
+    "action": "write_memory",
+    "input": {
+     "key": "hearing",
+     "value": "2027-01-17",
+     "source_id": "d3",
+     "authority": 5
+    },
+    "output": "{\"decision\": \"superseded\", \"id\": \"MEM-2ec2e3bae1\", \"key\": \"hearing\", \"previous\": \"2027-01-10\"}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:17:44.362+00:00",
+    "started_at": 1798139864.362471,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 10,
+   "input_tokens": 373,
+   "output_tokens": 211,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 23.045,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C01-proposed-15716a",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

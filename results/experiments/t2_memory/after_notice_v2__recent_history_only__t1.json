@@ -1,0 +1,111 @@
+{
+ "answers": [
+  {
+   "question": "What is the court-confirmed hearing date?",
+   "answer": "23 April 2026",
+   "accepted": [
+    "23 april 2026",
+    "2026-04-23"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "At what time is the hearing?",
+   "answer": "11:00 AM IST",
+   "accepted": [
+    "11:00",
+    "11 am"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "Which room is the hearing in?",
+   "answer": "Room 3",
+   "accepted": [
+    "room 3",
+    "3"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "How much does Aster say remains unpaid?",
+   "answer": "INR 80,000",
+   "accepted": [
+    "400,000"
+   ],
+   "correct": false,
+   "stale": false,
+   "in_context": false
+  },
+  {
+   "question": "When was the no-dues certificate signed?",
+   "answer": "unknown",
+   "accepted": [
+    "29 march 2026",
+    "2026-03-29"
+   ],
+   "correct": false,
+   "stale": false,
+   "in_context": false
+  },
+  {
+   "question": "On what date does Horizon now say it paid in full?",
+   "answer": "30 March",
+   "accepted": [
+    "30 march 2026",
+    "2026-03-30"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "What is the date of the bank statement entry that confirms the transfer?",
+   "answer": "unknown",
+   "accepted": [
+    "unknown"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": null
+  }
+ ],
+ "context": {
+  "text": "[matter-a-meeting:v2] Synthetic client preparation meeting SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events. Meeting date: 7 April 2026. Speakers: Nisha (lawyer), Arjun (researcher), Meera (client representative). [M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material. [M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself. [M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March. [M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it. [M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know. [M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations. [M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything t\n[matter-a-court-notice:v1] SYNTHETIC COURT SCHEDULING NOTICE — ASSESSMENT ONLY Not an authentic court document. Fictional proceeding and dates. Notice: CN-A-01. Issued: 8 April 2026, 09:00 IST. Matter: Aster Components v Horizon Assemblies. Reference: COMM-2026-017. The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2. This scheduling notice makes no finding about payment or the disputed certificate.\n[matter-a-informal-date:v1] SYNTHETIC CLIENT MESSAGE — ASSESSMENT ONLY From: Meera. Sent: 8 April 2026, 15:00 IST. Subject: Date in my diary Someone in our office had 18 April in an old diary. Is the hearing still on the 18th? That is only the date I had heard; I have not received a court notice myself.\n[matter-a-bank-update:v1] SYNTHETIC CLIENT MESSAGE — ASSESSMENT ONLY From: Meera. Sent: 8 April 2026, 15:10 IST. Subject: Bank material Finance has located a payment advice document, but the bank statement entries are still being checked. I cannot confirm the transfer from what I have so far. I am still working towards sending the material on 10 April.\n[matter-a-court-notice:v2] SYNTHETIC AMENDED COURT SCHEDULING NOTICE — ASSESSMENT ONLY Not an authentic court document. Fictional proceeding and dates. Notice: CN-A-02. Issued: 9 April 2026, 09:00 IST. Matter: Aster Components v Horizon Assemblies. Reference: COMM-2026-017. The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3. This replaces the hearing listing in CN-A-01 dated 8 April 2026. All other directions remain unchanged. No finding on payment is made here.",
+  "tokens": 700,
+  "original_tokens": 1591,
+  "included": [],
+  "dropped": []
+ },
+ "memory_rows": null,
+ "ingest_usage": null,
+ "ingest_seconds": 68.62612799999988,
+ "llm_log": [
+  {
+   "purpose": "answerer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 948,
+   "output_tokens": 115,
+   "latency_ms": 33428.9,
+   "input": [
+    {
+     "role": "system",
+     "content": "Answer each numbered question using only the context. Copy exact values. If the context does not contain the answer, or only an unconfirmed value, answer \"unknown\". Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Context:\n[matter-a-meeting:v2] Synthetic client preparation meeting SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events. Meeting date: 7 April 2026. Speakers: Nisha (lawyer), Arjun (researcher), Meera (client representative). [M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material. [M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself. [M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March. [M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it. [M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know. [M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations. [M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything t\n[matter-a-court-notice:v1] SYNTHETIC COURT SCHEDULING NOTICE — ASSESSMENT ONLY Not an authentic court document. Fictional proceeding and dates. Notice: CN-A-01. Issued: 8 April 2026, 09:00 IST. Matter: Aster Components v Horizon Assemblies. Reference: COMM-2026-017. The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2. This scheduling notice makes no finding about payment or the disputed certificate.\n[matter-a-informal-date:v1] SYNTHETIC CLIENT MESSAGE — ASSESSMENT ONLY From: Meera. Sent: 8 April 2026, 15:00 IST. Subject: Date in my diary Someone in our office had 18 April in an old diary. Is the hearing still on the 18th? That is only the date I had heard; I have not received a court notice myself.\n[matter-a-bank-update:v1] SYNTHETIC CLIENT MESSAGE — ASSESSMENT ONLY From: Meera. Sent: 8 April 2026, 15:10 IST. Subject: Bank material Finance has located a payment advice document, but the bank statement entries are still being checked. I cannot confirm the transfer from what I have so far. I am still working towards sending the material on 10 April.\n[matter-a-court-notice:v2] SYNTHETIC AMENDED COURT SCHEDULING NOTICE — ASSESSMENT ONLY Not an authentic court document. Fictional proceeding and dates. Notice: CN-A-02. Issued: 9 April 2026, 09:00 IST. Matter: Aster Components v Horizon Assemblies. Reference: COMM-2026-017. The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3. This replaces the hearing listing in CN-A-01 dated 8 April 2026. All other directions remain unchanged. No finding on payment is made here.\n\nQuestions:\n1. What is the court-confirmed hearing date?\n2. At what time is the hearing?\n3. Which room is the hearing in?\n4. How much does Aster say remains unpaid?\n5. When was the no-dues certificate signed?\n6. On what date does Horizon now say it paid in full?\n7. What is the date of the bank statement entry that confirms the transfer?"
+    }
+   ],
+   "output": "{\"answers\": [{\"q\": 1, \"a\": \"23 April 2026\"}, {\"q\": 2, \"a\": \"11:00 AM IST\"}, {\"q\": 3, \"a\": \"Room 3\"}, {\"q\": 4, \"a\": \"INR 80,000\"}, {\"q\": 5, \"a\": \"unknown\"}, {\"q\": 6, \"a\": \"30 March\"}, {\"q\": 7, \"a\": \"unknown\"}]}"
+  }
+ ]
+}

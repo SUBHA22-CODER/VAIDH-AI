@@ -1,0 +1,31 @@
+[    61s] t5_prompts tuning optimiser_cost: candidates_tested=3, candidates_promoted=0 | calls 270 61s
+[    89s] t5_prompts tuning degraded_prompt_check: regression_rejected=1.0 | calls 132 28s
+[    96s] t5_prompts dev static_1.7b: accuracy=0.9167, false_acceptance_rate=0.1429, false_rejection_rate=0.0 | calls 36 8s
+[   104s] t5_prompts dev manual_1.7b: accuracy=0.9167, false_acceptance_rate=0.1429, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 36 8s
+[   111s] t5_prompts dev automatic_1.7b: accuracy=0.9167, false_acceptance_rate=0.1429, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 36 8s
+[   118s] t5_prompts held_out static_1.7b: accuracy=0.6, false_acceptance_rate=0.4, false_rejection_rate=0.4 | calls 30 6s
+[   124s] t5_prompts held_out manual_1.7b: accuracy=0.6, false_acceptance_rate=0.4, false_rejection_rate=0.4, regression_rate_vs_static=0.0 | calls 30 6s
+[   130s] t5_prompts held_out automatic_1.7b: accuracy=0.6, false_acceptance_rate=0.4, false_rejection_rate=0.4, regression_rate_vs_static=0.0 | calls 30 6s
+[   135s] t5_prompts final_a static_1.7b: accuracy=0.75, false_acceptance_rate=0.25, false_rejection_rate=0.25 | calls 24 5s
+[   140s] t5_prompts final_a manual_1.7b: accuracy=0.75, false_acceptance_rate=0.25, false_rejection_rate=0.25, regression_rate_vs_static=0.0 | calls 24 5s
+[   145s] t5_prompts final_a automatic_1.7b: accuracy=0.75, false_acceptance_rate=0.25, false_rejection_rate=0.25, regression_rate_vs_static=0.0 | calls 24 5s
+[   150s] t5_prompts final_b static_1.7b: accuracy=0.875, false_acceptance_rate=0.25, false_rejection_rate=0.0 | calls 24 5s
+[   155s] t5_prompts final_b manual_1.7b: accuracy=0.875, false_acceptance_rate=0.25, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 24 5s
+[   160s] t5_prompts final_b automatic_1.7b: accuracy=0.875, false_acceptance_rate=0.25, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 24 5s
+[   168s] t5_prompts dev static_4b: accuracy=0.9167, false_acceptance_rate=0.1429, false_rejection_rate=0.0 | calls 36 8s
+[   175s] t5_prompts dev manual_4b: accuracy=0.9167, false_acceptance_rate=0.1429, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 36 8s
+[   183s] t5_prompts dev automatic_4b: accuracy=0.9167, false_acceptance_rate=0.1429, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 36 8s
+[   189s] t5_prompts held_out static_4b: accuracy=0.6, false_acceptance_rate=0.4, false_rejection_rate=0.4 | calls 30 6s
+[   196s] t5_prompts held_out manual_4b: accuracy=0.6, false_acceptance_rate=0.4, false_rejection_rate=0.4, regression_rate_vs_static=0.0 | calls 30 6s
+[   202s] t5_prompts held_out automatic_4b: accuracy=0.6, false_acceptance_rate=0.4, false_rejection_rate=0.4, regression_rate_vs_static=0.0 | calls 30 6s
+[   207s] t5_prompts final_a static_4b: accuracy=0.75, false_acceptance_rate=0.25, false_rejection_rate=0.25 | calls 24 5s
+[   212s] t5_prompts final_a manual_4b: accuracy=0.75, false_acceptance_rate=0.25, false_rejection_rate=0.25, regression_rate_vs_static=0.0 | calls 24 5s
+[   217s] t5_prompts final_a automatic_4b: accuracy=0.75, false_acceptance_rate=0.25, false_rejection_rate=0.25, regression_rate_vs_static=0.0 | calls 24 5s
+[   222s] t5_prompts final_b static_4b: accuracy=0.875, false_acceptance_rate=0.25, false_rejection_rate=0.0 | calls 24 5s
+[   227s] t5_prompts final_b manual_4b: accuracy=0.875, false_acceptance_rate=0.25, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 24 5s
+[   232s] t5_prompts final_b automatic_4b: accuracy=0.875, false_acceptance_rate=0.25, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 24 5s
+{
+ "static": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.",
+ "manual": "Decide whether the evidence supports the claim exactly as worded. Check three things. 1) Scope: words such as always, every, never or necessarily need evidence with no exception. 2) Speaker: a party's submission is not a holding of the court. 3) Conditions: if the evidence says 'if established' or 'may', a claim without the condition is not supported. Answer contradicted when the evidence states an exception or the opposite, insufficient when it is about something else, otherwise supported.",
+ "automatic": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient."
+}

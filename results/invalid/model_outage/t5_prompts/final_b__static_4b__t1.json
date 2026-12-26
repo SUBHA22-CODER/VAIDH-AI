@@ -1,0 +1,70 @@
+{
+ "prompt": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.",
+ "scores": {
+  "accuracy": 0.875,
+  "n": 8,
+  "false_accepts": 1,
+  "unsupported": 4,
+  "false_rejects": 0,
+  "supported": 4,
+  "rows": [
+   {
+    "id": "final_b-01",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "supported",
+    "ok": false
+   },
+   {
+    "id": "final_b-02",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "final_b-03",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "final_b-04",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "final_b-05",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "final_b-06",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "final_b-07",
+    "category": "dropped_condition",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "final_b-08",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   }
+  ]
+ },
+ "same_text_as_static": true
+}

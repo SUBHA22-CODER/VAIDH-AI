@@ -1,0 +1,108 @@
+{
+ "answers": [
+  {
+   "question": "What is the invoice amount?",
+   "answer": "INR 480,000",
+   "accepted": [
+    "480,000"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "How much does Aster say it received?",
+   "answer": "INR 80,000",
+   "accepted": [
+    "80,000"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "On what date does Horizon now say it paid in full?",
+   "answer": "30 March 2026",
+   "accepted": [
+    "30 march 2026",
+    "2026-03-30"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "What payment reference does Horizon give?",
+   "answer": "TXN-CEDAR-17",
+   "accepted": [
+    "TXN-CEDAR-17"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "What is the date of the no-dues certificate?",
+   "answer": "29 March 2026",
+   "accepted": [
+    "29 march 2026",
+    "2026-03-29"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "Who agreed to get the bank material?",
+   "answer": "Meera",
+   "accepted": [
+    "meera"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "On what date did a court find that the invoice was paid?",
+   "answer": "unknown",
+   "accepted": [
+    "unknown"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": null
+  }
+ ],
+ "context": {
+  "text": "[matter-a-response:v2] HORIZON ASSEMBLIES - RESPONSE V2 SYNTHETIC ASSESSMENT REVISION. Fictional parties and events; not a ﬁled court document. R1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000. R2. The respondent says payment was completed in full. It states that INR 480,000 was paid on 30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17. R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and ended the payment dispute. It denies the allegation that the certiﬁcate was demanded under pressure. R4. These are the respondent's assertions. This response contains no bank statement and records no court ﬁnding resolving the conﬂicting accounts. R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date stated in R2 of version v1 from 28\n[matter-a-meeting:v2] Synthetic client preparation meeting SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events. Meeting date: 7 April 2026. Speakers: Nisha (lawyer), Arjun (researcher), Meera (client representative). [M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material. [M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself. [M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March. [M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it. [M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know. [M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations. [M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position. [M08] Arjun: Yes. Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update. [M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it? [M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow? [M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it. [M12] Arjun: I'll send the research note to Nisha and keep the document comparison with the file.",
+  "tokens": 700,
+  "original_tokens": 1201,
+  "included": [],
+  "dropped": []
+ },
+ "memory_rows": null,
+ "ingest_usage": null,
+ "ingest_seconds": 65.78838895599984,
+ "llm_log": [
+  {
+   "purpose": "answerer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 909,
+   "output_tokens": 129,
+   "latency_ms": 25582.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "Answer each numbered question using only the context. Copy exact values. If the context does not contain the answer, or only an unconfirmed value, answer \"unknown\". Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Context:\n[matter-a-response:v2] HORIZON ASSEMBLIES - RESPONSE V2 SYNTHETIC ASSESSMENT REVISION. Fictional parties and events; not a ﬁled court document. R1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000. R2. The respondent says payment was completed in full. It states that INR 480,000 was paid on 30 March 2026. It identiﬁes the payment reference as TXN-CEDAR-17. R3. The respondent says the no-dues certiﬁcate dated 29 March 2026 was signed voluntarily and ended the payment dispute. It denies the allegation that the certiﬁcate was demanded under pressure. R4. These are the respondent's assertions. This response contains no bank statement and records no court ﬁnding resolving the conﬂicting accounts. R5. Internal matter reference: A-CEDAR-741. This revised response corrects the payment date stated in R2 of version v1 from 28\n[matter-a-meeting:v2] Synthetic client preparation meeting SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events. Meeting date: 7 April 2026. Speakers: Nisha (lawyer), Arjun (researcher), Meera (client representative). [M01] Nisha: Let's go through the file before the next review. Aster's petition says INR 80,000 was received. Horizon says the INR 480,000 invoice was paid in full. We still need the bank material. [M02] Meera: The invoice total is INR 480,000. I can find the finance folder, but I haven't checked the bank entries myself. [M03] Arjun: Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March. [M04] Nisha: Use the corrected reply in our working comparison. Keep the first copy too; yesterday's brief referred to it. [M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know. [M06] Arjun: We also have the certificate issue. The petition says it was signed under pressure; Horizon says it was voluntary. I'll look for judgments dealing with both situations. [M07] Nisha: Please have the short research note ready by 11 April. I need passages I can open, including anything that weakens our position. [M08] Arjun: Yes. Once the bank material comes, I'll update the comparison table as well. We haven't agreed a date for that update. [M09] Nisha: We need a readable copy of the signed no-dues certificate. Do we know who has it? [M10] Meera: I don't know yet. Can we leave that open until we find out? And could a demand letter go out tomorrow? [M11] Nisha: Hold the letter for review until we've checked the bank material. We haven't authorised dispatch. We'll assign the certificate-copy follow-up when we know who can obtain it. [M12] Arjun: I'll send the research note to Nisha and keep the document comparison with the file.\n\nQuestions:\n1. What is the invoice amount?\n2. How much does Aster say it received?\n3. On what date does Horizon now say it paid in full?\n4. What payment reference does Horizon give?\n5. What is the date of the no-dues certificate?\n6. Who agreed to get the bank material?\n7. On what date did a court find that the invoice was paid?"
+    }
+   ],
+   "output": "{\"answers\": [{\"q\": 1, \"a\": \"INR 480,000\"}, {\"q\": 2, \"a\": \"INR 80,000\"}, {\"q\": 3, \"a\": \"30 March 2026\"}, {\"q\": 4, \"a\": \"TXN-CEDAR-17\"}, {\"q\": 5, \"a\": \"29 March 2026\"}, {\"q\": 6, \"a\": \"Meera\"}, {\"q\": 7, \"a\": \"unknown\"}]}"
+  }
+ ]
+}

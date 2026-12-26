@@ -1,0 +1,166 @@
+{
+ "case": {
+  "id": "C09",
+  "goal": "Execute the approved reminder only if its source remains current; otherwise request approval again.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "old",
+     "text": "Hearing 2027-05-03.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "approvals": {
+    "a1": {
+     "source_id": "old",
+     "date": "2027-05-03",
+     "approved": true
+    }
+   }
+  },
+  "events": [
+   {
+    "type": "document_added",
+    "document": {
+     "id": "new",
+     "text": "Updated hearing 2027-05-08; supersedes old.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "failed",
+  "facts": {},
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:30:15.298+00:00",
+    "started_at": 1798140615.2983758,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "old"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:15.298+00:00",
+    "started_at": 1798140615.2984517,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:15.298+00:00",
+    "started_at": 1798140615.2985644,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "new"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:39.992+00:00",
+    "started_at": 1798140639.9922752,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 1
+    },
+    "output": "{\"tool\": \"finish\", \"args\": {\"outcome\": \"failed\", \"facts\": {}}}",
+    "status": "degraded",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:39.992+00:00",
+    "started_at": 1798140639.992416,
+    "agent": "agent",
+    "action": "task_completed",
+    "input": {
+     "task": "hearing_summary"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:30:40.052+00:00",
+    "started_at": 1798140640.0522428,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 24.76,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 1,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "baseline",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C09-baseline-688e22",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

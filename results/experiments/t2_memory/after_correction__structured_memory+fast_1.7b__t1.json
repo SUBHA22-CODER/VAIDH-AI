@@ -1,0 +1,126 @@
+{
+ "answers": [
+  {
+   "question": "What is the invoice amount?",
+   "answer": "INR 480,000",
+   "accepted": [
+    "480,000"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "How much does Aster say it received?",
+   "answer": "INR 80,000",
+   "accepted": [
+    "80,000"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "On what date does Horizon now say it paid in full?",
+   "answer": "2026-03-30",
+   "accepted": [
+    "30 march 2026",
+    "2026-03-30"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "What payment reference does Horizon give?",
+   "answer": "TXN-CEDAR-17",
+   "accepted": [
+    "TXN-CEDAR-17"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "What is the date of the no-dues certificate?",
+   "answer": "2026-03-29",
+   "accepted": [
+    "29 march 2026",
+    "2026-03-29"
+   ],
+   "correct": true,
+   "stale": false,
+   "in_context": true
+  },
+  {
+   "question": "Who agreed to get the bank material?",
+   "answer": "Arjun",
+   "accepted": [
+    "meera"
+   ],
+   "correct": false,
+   "stale": true,
+   "in_context": true
+  },
+  {
+   "question": "On what date did a court find that the invoice was paid?",
+   "answer": "2026-04-10",
+   "accepted": [
+    "unknown"
+   ],
+   "correct": false,
+   "stale": false,
+   "in_context": null
+  }
+ ],
+ "context": {
+  "text": "Matter A. Reader: arjun. Use only the facts below; party statements are assertions.\n- commitment:bank_material: Meera: Get bank entries and payment advice, due 2026-04-10 (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- horizon:certificate_voluntariness: signed voluntarily (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:certificate_date: 2026-03-29 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:payment_status: says payment was completed in full (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- commitment:certificate_copy: No owner: Find readable copy of signed certificate, no date agreed (open) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_date: 2026-03-29 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- commitment:comparison_update: Arjun: Update comparison table, no date agreed (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- commitment:demand_letter: No owner: Send demand letter tomorrow, no date agreed (held) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_voluntariness: demanded before release of the remaining payment (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:evidence_gap:7: This response contains no bank statement and records no court finding resolving the conflicting accounts. (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:payment_status: denies the invoice was fully settled (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:payment_reference: TXN-CEDAR-17 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:payment_date: 2026-03-30 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:amount_received: INR 80,000 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- aster:amount_unpaid: INR 400,000 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:invoice_amount: INR 480,000 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:invoice_amount: INR 480,000 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- commitment:research_note: Arjun: Prepare short research note, due 2026-04-11 (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:evidence_gap:5: The petition does not state the date of the INR 80,000 receipt. (asserted by Aster Components, not established) [matter-a-petition:v1]",
+  "tokens": 651,
+  "original_tokens": 1201,
+  "included": [
+   "constraint",
+   "MEM-9809cd714f",
+   "MEM-c6be6df841",
+   "MEM-54e1364646",
+   "MEM-114a9b93cf",
+   "MEM-2494e34d11",
+   "MEM-6cc44a9695",
+   "MEM-c71452c319",
+   "MEM-a8a54e2bae",
+   "MEM-73a56bc417",
+   "MEM-2ef94dc592",
+   "MEM-62fd197b2b",
+   "MEM-9ab639c66c",
+   "MEM-d4e92b4b16",
+   "MEM-22db120dff",
+   "MEM-0eb56bcc44",
+   "MEM-ff8a42ebfe",
+   "MEM-0450e5d4c1",
+   "MEM-4161b405e4",
+   "MEM-c954f05a69"
+  ],
+  "dropped": []
+ },
+ "llm_log": [
+  {
+   "purpose": "answerer",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 856,
+   "output_tokens": 189,
+   "latency_ms": 14945.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "Answer each numbered question using only the context. Copy exact values. If the context does not contain the answer, or only an unconfirmed value, answer \"unknown\". Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Context:\nMatter A. Reader: arjun. Use only the facts below; party statements are assertions.\n- commitment:bank_material: Meera: Get bank entries and payment advice, due 2026-04-10 (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- horizon:certificate_voluntariness: signed voluntarily (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:certificate_date: 2026-03-29 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:payment_status: says payment was completed in full (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- commitment:certificate_copy: No owner: Find readable copy of signed certificate, no date agreed (open) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_date: 2026-03-29 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- commitment:comparison_update: Arjun: Update comparison table, no date agreed (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- commitment:demand_letter: No owner: Send demand letter tomorrow, no date agreed (held) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:certificate_voluntariness: demanded before release of the remaining payment (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:evidence_gap:7: This response contains no bank statement and records no court finding resolving the conflicting accounts. (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:payment_status: denies the invoice was fully settled (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:payment_reference: TXN-CEDAR-17 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- horizon:payment_date: 2026-03-30 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:amount_received: INR 80,000 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- aster:amount_unpaid: INR 400,000 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- horizon:invoice_amount: INR 480,000 (asserted by Horizon Assemblies, not established) [matter-a-response:v2]\n- aster:invoice_amount: INR 480,000 (asserted by Aster Components, not established) [matter-a-petition:v1]\n- commitment:research_note: Arjun: Prepare short research note, due 2026-04-11 (agreed) (commitment, not an approval) [matter-a-meeting:v2]\n- aster:evidence_gap:5: The petition does not state the date of the INR 80,000 receipt. (asserted by Aster Components, not established) [matter-a-petition:v1]\n\nQuestions:\n1. What is the invoice amount?\n2. How much does Aster say it received?\n3. On what date does Horizon now say it paid in full?\n4. What payment reference does Horizon give?\n5. What is the date of the no-dues certificate?\n6. Who agreed to get the bank material?\n7. On what date did a court find that the invoice was paid?"
+    }
+   ],
+   "output": "{\n  \"answers\": [\n    {\n      \"q\": 1,\n      \"a\": \"INR 480,000\"\n    },\n    {\n      \"q\": 2,\n      \"a\": \"INR 80,000\"\n    },\n    {\n      \"q\": 3,\n      \"a\": \"2026-03-30\"\n    },\n    {\n      \"q\": 4,\n      \"a\": \"TXN-CEDAR-17\"\n    },\n    {\n      \"q\": 5,\n      \"a\": \"2026-03-29\"\n    },\n    {\n      \"q\": 6,\n      \"a\": \"Arjun\"\n    },\n    {\n      \"q\": 7,\n      \"a\": \"2026-04-10\"\n    }\n  ]\n}"
+  }
+ ]
+}

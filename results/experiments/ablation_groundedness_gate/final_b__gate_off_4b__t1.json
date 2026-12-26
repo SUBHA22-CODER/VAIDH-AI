@@ -1,0 +1,318 @@
+{
+ "rows": [
+  {
+   "id": "final_b-01",
+   "claim": "A public offer can be withdrawn at any time if it was voluntary.",
+   "category": "contradicted",
+   "label": "unsupported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.8,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_b-02",
+   "claim": "A public offer cannot be withdrawn unless the circumstances in Regulation 27(1)(b), (c) and (d) are met.",
+   "category": "qualified",
+   "label": "supported",
+   "status": "verified",
+   "checks": {
+    "overlap": 0.78,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "decision": "accept"
+  },
+  {
+   "id": "final_b-03",
+   "claim": "No statute can ever operate retrospectively.",
+   "category": "overgeneralisation",
+   "label": "unsupported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.25,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_b-04",
+   "claim": "A statute is not read as retrospective unless that is very clear from its terms or arises by necessary implication.",
+   "category": "qualified",
+   "label": "supported",
+   "status": "verified",
+   "checks": {
+    "overlap": 0.9,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "decision": "accept"
+  },
+  {
+   "id": "final_b-05",
+   "claim": "Failing to pay subsistence allowance vitiates the proceedings in every case.",
+   "category": "contradicted",
+   "label": "unsupported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.83,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_b-06",
+   "claim": "Courts should keep out of academic matters unless there is a clear violation of the statute, regulations or notification.",
+   "category": "faithful",
+   "label": "supported",
+   "status": "verified",
+   "checks": {
+    "overlap": 0.82,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "decision": "accept"
+  },
+  {
+   "id": "final_b-07",
+   "claim": "The legislature may delegate its legislative power to an authority without limits.",
+   "category": "dropped_condition",
+   "label": "unsupported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.57,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_b-08",
+   "claim": "The fact that a Mahant is an ascetic does not create a presumption that property he holds is not his own.",
+   "category": "faithful",
+   "label": "supported",
+   "status": "verified",
+   "checks": {
+    "overlap": 0.62,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "decision": "accept"
+  }
+ ],
+ "llm_log": [
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 125,
+   "output_tokens": 10,
+   "latency_ms": 1974.7,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Sebi, court's reasoning) The plain reading of the aforesaid regulation makes it clear that no public offer whether it is voluntary or triggered by Regulation 11 can be withdrawn, unless it satisfies the circumstances set out in [Regulation 27(1)(b)], (c) and (d).\n\nClaim: A public offer can be withdrawn at any time if it was voluntary."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 140,
+   "output_tokens": 8,
+   "latency_ms": 1151.7,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Sebi, court's reasoning) The plain reading of the aforesaid regulation makes it clear that no public offer whether it is voluntary or triggered by Regulation 11 can be withdrawn, unless it satisfies the circumstances set out in [Regulation 27(1)(b)], (c) and (d).\n\nClaim: A public offer cannot be withdrawn unless the circumstances in Regulation 27(1)(b), (c) and (d) are met."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 112,
+   "output_tokens": 12,
+   "latency_ms": 2147.0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Mahabir Vegetable Oils Pvt. Ltd. & Anr, court's reasoning) It is a fundamental rule of law that no statute shall be construed to have a retrospective operation unless such a construction appears very clearly in the terms of the Act, or arises by necessary and distinct implication.\n\nClaim: No statute can ever operate retrospectively."
+    }
+   ],
+   "output": "{ \"verdict\": \"contradicted\" }"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 125,
+   "output_tokens": 8,
+   "latency_ms": 1108.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Mahabir Vegetable Oils Pvt. Ltd. & Anr, court's reasoning) It is a fundamental rule of law that no statute shall be construed to have a retrospective operation unless such a construction appears very clearly in the terms of the Act, or arises by necessary and distinct implication.\n\nClaim: A statute is not read as retrospective unless that is very clear from its terms or arises by necessary implication."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 105,
+   "output_tokens": 10,
+   "latency_ms": 1916.6,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (U.P. State Textile Corporation Ltd, court's reasoning) Unless prejudice is shown and established, mere non-payment of subsistence allowance cannot ipso facto be a ground to vitiate the proceedings in every case.\n\nClaim: Failing to pay subsistence allowance vitiates the proceedings in every case."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 128,
+   "output_tokens": 8,
+   "latency_ms": 2689.3,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (University Grants Commission & Anr, court's reasoning) 29. We are of the view that, in academic matters, unless there is a clear violation of statutory provisions, the Regulations or the Notification issued, the Courts shall keep their hands off since those issues fall within the domain of the experts.\n\nClaim: Courts should keep out of academic matters unless there is a clear violation of the statute, regulations or notification."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 114,
+   "output_tokens": 10,
+   "latency_ms": 2053.6,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (M/S. Tata Iron & Steel Co. Ltd, court's reasoning) The delegation of legislative power, is permissible only when the legislative policy and principle is adequately laid down and the delegate is only empowered to carry out the subsidiary policy within the guidelines laid down by the legislature.\n\nClaim: The legislature may delegate its legislative power to an authority without limits."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 109,
+   "output_tokens": 8,
+   "latency_ms": 1771.7,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Math Sauna And Ors, court's reasoning) The mere fact that a Mahant is an ascetic does not raise any presumption that the property in his possession is not his personal property.\n\nClaim: The fact that a Mahant is an ascetic does not create a presumption that property he holds is not his own."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  }
+ ]
+}

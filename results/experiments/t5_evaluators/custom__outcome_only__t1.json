@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "id": "X01-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "X01-baseline",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "X02-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "X02-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": true,
+   "why": [
+    "agent reported failure or empty success"
+   ],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": [
+    "tools"
+   ]
+  }
+ ],
+ "llm_log": []
+}

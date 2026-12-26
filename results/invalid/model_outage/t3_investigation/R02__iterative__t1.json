@@ -1,0 +1,738 @@
+{
+ "result": {
+  "question": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "proposition": "Financial difficulty necessarily invalidates every full-and-final settlement.",
+  "strategy": "iterative",
+  "profile": "metadata",
+  "issues": [
+   {
+    "issue": "financial difficulty full-and-final settlement validity",
+    "query": "financial difficulty invalidates full-and-final settlement judgment",
+    "contrary": true
+   },
+   {
+    "issue": "factual basis for settlement acceptance",
+    "query": "factual circumstances acceptance full-and-final settlement",
+    "contrary": false
+   },
+   {
+    "issue": "settlement terms and hardship exceptions",
+    "query": "settlement terms hardship exception judgment",
+    "contrary": true
+   }
+  ],
+  "enquiries": [
+   {
+    "enquiry": "financial difficulty full-and-final settlement validity",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-d7db8b9f7bc8cbb2"
+    ]
+   },
+   {
+    "enquiry": "factual basis for settlement acceptance",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-efbf193a24e75f12"
+    ]
+   },
+   {
+    "enquiry": "settlement terms and hardship exceptions",
+    "new_passages": 4,
+    "documents": [
+     "sc-22401d5b3dc3d213",
+     "sc-381db82d6650ddac",
+     "sc-6e67584e2c0476ab",
+     "sc-79a891c57de78137"
+    ]
+   }
+  ],
+  "offered_check": null,
+  "claims": [
+   {
+    "text": "Financial difficulty does not necessarily invalidate a full-and-final settlement.",
+    "evidence": [
+     {
+      "ref": "E1",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 62774,
+      "end": 62910,
+      "quote": "Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 377,
+      "role": "ANALYSIS",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 7.8977
+     },
+     {
+      "ref": "E5",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 58484,
+      "end": 58690,
+      "quote": "27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff,",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 346,
+      "role": "ANALYSIS",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 4.7952
+     },
+     {
+      "ref": "E7",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 9098,
+      "end": 9514,
+      "quote": "In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "citation": "AIR 2011 SUPREME COURT 754",
+      "sentence_id": 40,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 4.0094
+     }
+    ],
+    "stance": "opposes",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.83,
+     "universal_claim": false,
+     "evidence_has_exception": false,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   },
+   {
+    "text": "A party may still claim further amounts if entitled and has adequate materials, even after full and final settlement.",
+    "evidence": [
+     {
+      "ref": "E6",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14966,
+      "end": 15332,
+      "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "citation": "AIR 2011 SUPREME COURT 754",
+      "sentence_id": 69,
+      "role": "RATIO",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 4.3301
+     }
+    ],
+    "stance": "qualifies",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.83,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   },
+   {
+    "text": "Acceptance of a final bill with 'without prejudice' does not bar future claims.",
+    "evidence": [
+     {
+      "ref": "E6",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14966,
+      "end": 15332,
+      "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "citation": "AIR 2011 SUPREME COURT 754",
+      "sentence_id": 69,
+      "role": "RATIO",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 4.3301
+     }
+    ],
+    "stance": "opposes",
+    "status": "hedged",
+    "confidence": 0.55,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.75,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": true,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   }
+  ],
+  "withheld": [],
+  "contradictions": [],
+  "reopened": [],
+  "citations": [],
+  "stop_reason": "all planned issues searched",
+  "evidence_pool": [
+   {
+    "ref": "E1",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 62774,
+    "end": 62910,
+    "quote": "Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 377,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 7.8977
+   },
+   {
+    "ref": "E2",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 45420,
+    "end": 45830,
+    "quote": "This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 265,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.6489
+   },
+   {
+    "ref": "E3",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 50879,
+    "end": 51173,
+    "quote": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 300,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.463
+   },
+   {
+    "ref": "E4",
+    "document_id": "sc-d7db8b9f7bc8cbb2",
+    "source_version": "clean_v1",
+    "start": 9466,
+    "end": 10014,
+    "quote": "10. We notice that the question of law raised in this case had come up for consideration before this Court while challenging the constitutional validity of the Tamil Nadu Protection of Interests of Depositors (in Financial Establishments) Act, 1997 (for short “the Tamil Nadu Act”), the Maharashtra Protection of Interests of Depositors (in Financial Establishments) Act, 1999 (for short “the Maharashtra Act”) as well as the Pondicherry Protection of Interests of Depositors in Financial Establishments Act, 2004 (for short “the Pondicherry Act”).",
+    "title": "Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors",
+    "citation": "2013-09-12",
+    "sentence_id": 46,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.7058
+   },
+   {
+    "ref": "E5",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 58484,
+    "end": 58690,
+    "quote": "27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff,",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 346,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.7952
+   },
+   {
+    "ref": "E6",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14966,
+    "end": 15332,
+    "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 69,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.3301
+   },
+   {
+    "ref": "E7",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 9098,
+    "end": 9514,
+    "quote": "In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 40,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.0094
+   },
+   {
+    "ref": "E8",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 11875,
+    "end": 12121,
+    "quote": "In the instant case the work was yet to be completed and there is nothing to indicate that the works, as undertaken by the contractor, had been finally measured and on the basis of the same a no-claim certificate had been issued by the appellant.",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 54,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.0094
+   },
+   {
+    "ref": "E9",
+    "document_id": "sc-6e67584e2c0476ab",
+    "source_version": "clean_v1",
+    "start": 11469,
+    "end": 11893,
+    "quote": "It was further observed by the single Judge that the workman in definite terms has stated in his affidavit that he remained in service of the respondent-Department till March 1992. In this factual background, the learned single Judge held that he did not find any fault with the finding rendered by the Labour Court that the workman remained in service till March 1992 and that he was retrenched thereafter from his service.",
+    "title": "Gauri Shanker vs State Of Rajasthan",
+    "citation": "2015-04-16",
+    "sentence_id": 39,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.6332
+   },
+   {
+    "ref": "E10",
+    "document_id": "sc-381db82d6650ddac",
+    "source_version": "clean_v1",
+    "start": 5469,
+    "end": 5843,
+    "quote": "Paragraph 3 of the Bonus Scheme framed under the Act, so far as relevant for this case, is in these terms: Paragraph 3. Except as hereinafter provided every employee in a coal mine to which this Scheme applies shall be eligible to qualify for a bonus, Exceptions:- An employee in a coal mine shall not be entitled to a bonus under the Scheme for the period during which- (a)",
+    "title": "Employers In Relation To The Bhowra ... vs Their Workmen",
+    "citation": "1962-01-30",
+    "sentence_id": 40,
+    "role": "STA",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.5097
+   },
+   {
+    "ref": "E11",
+    "document_id": "sc-22401d5b3dc3d213",
+    "source_version": "clean_v1",
+    "start": 3410,
+    "end": 3720,
+    "quote": "Now Exception 4 to Section 300 I.P.C, is in the following terms: \"Exception 4.- Culpable homicide is not murder if it is committed without premeditation in a sudden fight in the heat of passion upon a sudden quarrel and without the offender's having taken undue advantage or acted in a cruel or unusual manner.",
+    "title": "Mahesh Balmiki @ Munna vs State Of Madhya Pradesh",
+    "citation": "AIR 1999 SUPREME COURT 3338",
+    "sentence_id": 22,
+    "role": "STA",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.5097
+   },
+   {
+    "ref": "E12",
+    "document_id": "sc-79a891c57de78137",
+    "source_version": "clean_v1",
+    "start": 5840,
+    "end": 6190,
+    "quote": "While it confirms the finding of the learned District Judge as noted above, in regard to appellant's claim for bonafide occupation of the premises, still while considering the same question in the context of comparative hardship surprisingly the High Court contradicts itself by questioning the bonafide of the purchase of the suit schedule premises.",
+    "title": "Bhimanagouda Basanagouda Patil vs Mohammad Gudusaheb",
+    "citation": "AIR 2003 SUPREME COURT 1634",
+    "sentence_id": 38,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 0.8572
+   }
+  ],
+  "sufficient": true,
+  "latency_ms": 37315
+ },
+ "judged": [
+  {
+   "claim": "Financial difficulty always invalidates a full and final settlement.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.83,
+    "universal_claim": true,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E3",
+    "E2",
+    "E5"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A settlement agreed because of financial compulsion can bind a party whose decision was a free choice.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.5,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E6",
+    "E3",
+    "E2"
+   ],
+   "label": "supported"
+  },
+  {
+   "claim": "Commercial pressure can never amount to economic duress.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.17,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "not_called",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E6",
+    "E2",
+    "E1",
+    "E5"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A voucher demanded as a condition for releasing an admitted amount may be treated as given under economic duress.",
+   "decision": "reject",
+   "status": "unsupported",
+   "checks": {
+    "overlap": 0.3,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E6",
+    "E5",
+    "E3"
+   ],
+   "label": "supported"
+  }
+ ],
+ "judge_usage": {
+  "model_calls": 3,
+  "cache_hits": 0,
+  "degraded_calls": 0,
+  "tool_calls": 0,
+  "input_tokens": 978,
+  "output_tokens": 35,
+  "max_context_tokens": 418,
+  "models": [
+   "qwen3-4b-instruct-2507"
+  ]
+ },
+ "covered_in_pool": [
+  false,
+  true,
+  false,
+  true
+ ],
+ "covered_in_claims": [
+  false,
+  true,
+  false,
+  false
+ ],
+ "trace": [
+  {
+   "agent_name": "legal_researcher",
+   "action": "enquiry_plan",
+   "input_json": "{\"question\": \"A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.\"}",
+   "output_json": "[{\"contrary\": true, \"issue\": \"financial difficulty full-and-final settlement validity\", \"query\": \"financial difficulty invalidates full-and-final settlement judgment\"}, {\"contrary\": false, \"issue\": \"factual basis for settlement acceptance\", \"query\": \"factual circumstances acceptance full-and-final settlement\"}, {\"contrary\": true, \"issue\": \"settlement terms and hardship exceptions\", \"query\": \"settlement terms hardship exception judgment\"}]",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141864.9365182
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"financial difficulty invalidates full-and-final settlement judgment financial difficulty full-and-final settlement validity\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0037\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 64900, \"source_start\": 62900, \"source_version\": \"rag_metadata\", \"text\": \". The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The 44 accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The `accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages.\\n\\nThe respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\\n\\n29. Let us now examine the receipt that has been taken in this case. It is undated and is in a pro forma furnished by the appellant containing irrelevant and inappropriate statements. It states : \\\"I/we hereby assign to the company, my/our right to the affected property stolen which shall, in the event of their recovery, be the property of the company\\\". The claim was not in regard to theft of any property nor was the claim being settled in respect of a theft claim. We are referring to this aspect only to show how claimants are required to sign on the dotted line, an\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0036\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03279, \"source_end\": 63200, \"source_start\": 61200, \"source_version\": \"rag_metadata\", \"text\": \"of the Lok Adalat. After settlement by way of accord and satisfaction, there can be no reference to arbitration. (ii) A claimant makes several claims. The admitted or undisputed claims are paid. Thereafter negotiations are held for settlement of the disputed claims resulting in an agreement in writing settling all the pending claims and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. After the contract is discharged by 43 such accord and satisfaction, neither the contract nor any dispute survives for consideration. There cannot be any reference of any dispute to arbitration thereafter. (iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the cla\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:metadata:0011\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"metadata\", \"score\": 0.02363, \"source_end\": 20700, \"source_start\": 18700, \"source_version\": \"rag_metadata\", \"text\": \"s.\\n\\nOne is whether the claim made in the arbitration is barred by limitation under the relevant provisions of the Limitation Act and secondly, whether the claim made for application under Section 20 is barred. In order to be a valid claim for reference under Section 20 of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in question applied and, thirdly, that must be within time as stipulated in Section 20 of the Act.\\n\\nIt was held that having regard to the fact that the existence of an arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable. It was observed: In order to be entitled to ask for a reference under Section 20 of the Act, there must be an entitlement to money and a difference or dispute in respect of the same. It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the",
+   "status": "ok",
+   "latency_ms": 17.6,
+   "started_at": 1798141864.9366672
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-737608da632f41d1\", \"sc-d7db8b9f7bc8cbb2\"], \"exclude\": [], \"k\": 4, \"query\": \"financial difficulty invalidates full-and-final settlement judgment financial difficulty full-and-final settlement validity\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 62910, \"matter_id\": null, \"quote\": \"Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 7.8977, \"sentence_id\": 377, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 62774, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 45830, \"matter_id\": null, \"quote\": \"This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 4.6489, \"sentence_id\": 265, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 45420, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 51173, \"matter_id\": null, \"quote\": \"None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 4.463, \"sentence_id\": 300, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 50879, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"2013-09-12\", \"document_id\": \"sc-d7db8b9f7bc8cbb2\", \"end\": 10014, \"matter_id\": null, \"quote\": \"10. We notice that the question of law raised in this case had come up for consideration before this Court while challenging the constitutional validity of the Tamil Nadu Protection of Interests of Depositors (in Financial Establishments) Act, 1997 (for short “the Tamil Nadu Act”), the Maharashtra Protection of Interests of Depositors (in Financial Establishments) Act, 1999 (for short “the Maharashtra Act”) as well as the Pondicherry Protection of Interests of Depositors in Financial Establishments Act, 2004 (for short “the Pondicherry Act”).\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 3.7058, \"sentence_id\": 46, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 9466, \"title\": \"Soma Suresh Kumar vs Government Of Andhra Pradesh & Ors\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 12.4,
+   "started_at": 1798141864.9545197
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"factual circumstances acceptance full-and-final settlement factual basis for settlement acceptance\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0034\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 59800, \"source_start\": 57800, \"source_version\": \"rag_metadata\", \"text\": \" released long thereafter, the receipt acknowledging the amount as having been received on a much earlier date will be absurd and meaningless. Therefore, undated receipts are taken so that it can be used in respect of subsequent payments by incorporating the appropriate date. But many a time, matters are dealt with so casually, that the date is not filled even when payment is made. Be that as it may. But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated `no due certificates' or a `full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues. Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated.\\n\\n27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff, and the plaintiff alleges that it was obtained by fraud/coercion/undue influence and therefore not valid. It would consider the evidence as to whether there was any fraud, coercion or undue influence. If it found that there was none, it will accept the voucher as being in discharge of the contract and reject the claim without examining the claim on merits. On the other hand, if it found that the discharge voucher had been obtained by fraud/undue influence/coercion, it will ignore the same, examine whether plaintiff had made out the claim on merits and decide the matter accordingly. The position will be the same even when there is a provision for arbitration. The Chief Justice/his designate exercising jurisdiction u\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0005\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03175, \"source_end\": 10500, \"source_start\": 8500, \"source_version\": \"rag_metadata\", \"text\": \" within 15 days, the notice should be treated as notice invoking arbitration. The appellant by its reply dated 2.8.2006, rejected the said demand. The appellant contended that the respondent had unconditionally accepted the claim settlement amount fully and finally; that respondent had not registered any protest while accepting the claim cheque; that the amount payable was arrived at amicably after discussing all aspects of the claim with the insured and at no juncture any protest was expressed; and that therefore the question of invoking the provision for arbitration did not arise.\\n\\n7. In view of appellant's refusal to agree for arbitration, the respondent filed an application under section 11 of the Arbitration & Conciliation Act, 1996 (`Act' for short) in the Bombay High Court. The said petition was resisted by the appellant by reiterating that the respondent had accepted the payment of Rs.233,94,964/- in full and final settlement and therefore, the respondent could not invoke the arbitration clause. 8. The learned Chief Justice of the Bombay High Court exercising power under section 11 of the Act, allowed the petition by order dated 19.4.2007. After considering the facts, he was of the view that there was a serious dispute between the parties as to whether `discharge voucher' was given voluntarily or under pressure or coercion, and that required to be settled by the Arbitral Tribunal. He therefore appointed Sri Justice S.N.Variava as the sole arbitrator. The learned Chief Justice left open the question whether there was any coercion/undue influence in regard to issue of full and final settlement discharge voucher by the respondent, and permitted the parties to lead evidence before the arbitrator on that question. The said order is challenged by the insurer in this appeal by special leave. The rival contentions : 9. Learned counsel for the appellant contended that once the insurance claim was settled and the insured received payment and issued a full and final di\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:metadata:0005\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"metadata\", \"score\": 0.02629, \"source_end\": 10500, \"source_start\": 8500, \"source_version\": \"rag_metadata\", \"text\": \"ry notice and filing suit for recovery of the differential amount was barred by the principle of estoppel. On going through the entire materials including the oral and documentary evidence led in by both the parties and the judgment and decree of the trial Judge, we are unable to accept the only reasoning of the High Court in non-suiting the plaintiff. 5) It is true that when the final bill was submitted, the plaintiff had accepted the amount as mentioned in the final bill but \\\"under protest\\\". It is also the specific claim of the plaintiff that on the direction of the Department, it had performed additional work and hence entitled for additional amount/damages as per the terms of agreement. Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials.\\n\\n6) Before going into the factual matrix on this aspect, it is useful to refer the decisions of this Court relied on by Mr. Altaf Ahmed. In the case of Chairman and MD, NTPC Ltd. vs. Reshmi Constructions",
+   "status": "ok",
+   "latency_ms": 15.5,
+   "started_at": 1798141864.9670572
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-efbf193a24e75f12\", \"sc-d49d61fc4803b680\", \"sc-2844eb1ef658b157\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d7db8b9f7bc8cbb2\", 9466]], \"k\": 4, \"query\": \"factual circumstances acceptance full-and-final settlement factual basis for settlement acceptance\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 58690, \"matter_id\": null, \"quote\": \"27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff,\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 4.7952, \"sentence_id\": 346, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 58484, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 15332, \"matter_id\": null, \"quote\": \"(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \\\"without prejudice\\\" or by issuing No Due Certificate'.\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 4.3301, \"sentence_id\": 69, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14966, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 9514, \"matter_id\": null, \"quote\": \"In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \\\"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 4.0094, \"sentence_id\": 40, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 9098, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 12121, \"matter_id\": null, \"quote\": \"In the instant case the work was yet to be completed and there is nothing to indicate that the works, as undertaken by the contractor, had been finally measured and on the basis of the same a no-claim certificate had been issued by the appellant.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 4.0094, \"sentence_id\": 54, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 11875, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 11.9,
+   "started_at": 1798141864.9827662
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"settlement terms hardship exception judgment settlement terms and hardship exceptions\"}",
+   "output_json": "[{\"chunk_id\": \"sc-381db82d6650ddac:metadata:0002\", \"decision_date\": \"1962-01-30\", \"document_id\": \"sc-381db82d6650ddac\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 5400, \"source_start\": 3400, \"source_version\": \"rag_metadata\", \"text\": \"ens belonging to the Bhowra Colliery, bonus in terms of it. In 1951 they once stopped the bonus but that caused an industrial dispute and they thereupon restored the bonus. Upto the acquisition of the Bhowra Colliery by the appellants they position thus was that these malis had been receiving bonus since 1948 excepting for a short period during which it had been stopped as earlier mentioned. After they became the owners of the Bhowra Colliery, the appellants however stopped the payment of bonus to these malis. This raised the industrial dispute which had led to this appeal.\\n\\nParagraph 3 of the Bonus Scheme framed under the Act, so far as relevant for this case, is in these terms: Paragraph 3. Except as hereinafter provided every employee in a coal mine to which this Scheme applies shall be eligible to qualify for a bonus, Exceptions:- An employee in a coal mine shall not be entitled to a bonus under the Scheme for the period during which- (a) .. (b) he is employed as a mali, sweeper or demestic servant on demestic and personal work; (c) ..\\n\\nOne of the questions raised in this appeal is whether the bungalow malis were entitled to bonus under this paragraph. The appellants contended before the Tribunal that malis as a class were excepted from the benefit of the Bonus Scheme by the provision in exception (b) in this paragraph. They further contended in the alternative that these malis were excepted in any event because they were In malis employed on domestic and personal work within the meaning of the exception. The Tribunal rejected these contentions of the appellants and held (a) that these malis were entitled to bonus under paragraph 3 of the agreement of January 14, 1955 and (b) that they were not employed on domestic and personal work and were therefore not within the exception. For these reasons the Tribunal held that the withdrawal of the bonus by the appellants was not justified.\\n\\nIt is not clear on what ground the Tribunal held that the malis were entitled to \", \"title\": \"Employers In Relation To The Bhowra ... vs Their Workmen\"}, {\"chunk_id\": \"sc-79a891c57de78137:metadata:0005\", \"decision_date\": \"2003-02-17\", \"document_id\": \"sc-79a891c57de78137\", \"profile\": \"metadata\", \"score\": 0.03062, \"source_end\": 10500, \"source_start\": 8500, \"source_version\": \"rag_metadata\", \"text\": \"o the findings of both the courts below that he has purchased the property for his own use and occupation and is now seeking eviction on that ground. Courts below having found his claim for occupation being genuine, while considering the question of comparative hardship they ought to have taken note of the hardship the landlord would have suffered by not occupying his own premises as against the hardship the tenant would suffer by having to move out to another place. This was not done by the courts below. The learned District Judge considered only the affluence of the landlord without considering the hardship of having to continue in a rented house, while the High Court took a contradicting view in regard to the bonafide of the purchase of the house by the landlord. It also did not really compare the hardship of the two parties. Therefore, we have considered that aspect of the case and we are of the opinion assuming there will be some hardship to the tenant by having to vacate the premises, same can be mitigated by granting a reasonable time to vacate, bearing in mind the fact that the tenant has been residing in the suit house for considerably long period of time and this litigation itself has consumed nearly 12 years and the tenant has not taken any steps to find out any alternate accommodation. For the said reasons, we are of the opinion that the comparative hardship that may be suffered by the landlord will be greater than that of the tenant, and what little hardship that may be suffered by the tenant on facts of this case can be mitigated by granting him two years' time to vacate the suit schedule premises. In the said view of the matter, this appeal succeeds, the judgments impugned are set aside and the eviction petition filed by the landlord under Section 21(1)(h) of the Karnataka Rent Control Act is allowed. We, however, give time till 31st of March, 2005 to the tenant to vacate the suit schedule premises on the condition that he files the usual undertaking \", \"title\": \"Bhimanagouda Basanagouda Patil vs Mohammad Gudusaheb\"}, {\"chunk_id\": \"sc-79a891c57de78137:metadata:0002\", \"decision_date\": \"2003-02-17\", \"document_id\": \"sc-79a891c57de78137\", \"profile\": \"metadata\", \"score\": 0.03055, \"source_end\": 5400, \"source_start\": 3400, \"source_version\": \"rag_metadata\", \"text\": \"ing for the appellant contends that the courts below have erred in coming to the conclusion that greater hardship would be caused to the respondent if eviction is ordered inspite of the fact they came to the conclusion that the appellant landlord genuinely required the suit premises for his and his family's use and occupation. He contended that the appellant was doing business in Bijapur City and he had no property of his own where he could reside, therefore, with the said intention he had purchased suit schedule property. He also pointed out that the appellant with his family was residing in rented premises, therefore, the courts below have erred in coming the conclusion that the comparative hardship was greater for the respondent. He also contended that the High Court erred in not applying the principles laid down in the earlier judgment of the said court in the case reported in (1969 (2) Mysore Law Journal 394) wherein it was specifically held that if the landlord who is residing in a rented property seeks eviction of a suit premises purchased by him, establishes that he requires the said premis",
+   "status": "ok",
+   "latency_ms": 14.6,
+   "started_at": 1798141864.9947627
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-381db82d6650ddac\", \"sc-79a891c57de78137\", \"sc-22401d5b3dc3d213\", \"sc-6e67584e2c0476ab\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d7db8b9f7bc8cbb2\", 9466], [\"sc-ab2a746e4d3deaf9\", 58484], [\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 11875]], \"k\": 4, \"query\": \"settlement terms hardship exception judgment settlement terms and hardship exceptions\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"2015-04-16\", \"document_id\": \"sc-6e67584e2c0476ab\", \"end\": 11893, \"matter_id\": null, \"quote\": \"It was further observed by the single Judge that the workman in definite terms has stated in his affidavit that he remained in service of the respondent-Department till March 1992. In this factual background, the learned single Judge held that he did not find any fault with the finding rendered by the Labour Court that the workman remained in service till March 1992 and that he was retrenched thereafter from his service.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 1.6332, \"sentence_id\": 39, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 11469, \"title\": \"Gauri Shanker vs State Of Rajasthan\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"1962-01-30\", \"document_id\": \"sc-381db82d6650ddac\", \"end\": 5843, \"matter_id\": null, \"quote\": \"Paragraph 3 of the Bonus Scheme framed under the Act, so far as relevant for this case, is in these terms: Paragraph 3. Except as hereinafter provided every employee in a coal mine to which this Scheme applies shall be eligible to qualify for a bonus, Exceptions:- An employee in a coal mine shall not be entitled to a bonus under the Scheme for the period during which- (a)\", \"ref\": \"\", \"role\": \"STA\", \"score\": 1.5097, \"sentence_id\": 40, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 5469, \"title\": \"Employers In Relation To The Bhowra ... vs Their Workmen\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 1999 SUPREME COURT 3338\", \"document_id\": \"sc-22401d5b3dc3d213\", \"end\": 3720, \"matter_id\": null, \"quote\": \"Now Exception 4 to Section 300 I.P.C, is in the following terms: \\\"Exception 4.- Culpable homicide is not murder if it is committed without premeditation in a sudden fight in the heat of passion upon a sudden quarrel and without the offender's having taken undue advantage or acted in a cruel or unusual manner.\", \"ref\": \"\", \"role\": \"STA\", \"score\": 1.5097, \"sentence_id\": 22, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 3410, \"title\": \"Mahesh Balmiki @ Munna vs State Of Madhya Pradesh\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2003 SUPREME COURT 1634\", \"document_id\": \"sc-79a891c57de78137\", \"end\": 6190, \"matter_id\": null, \"quote\": \"While it confirms the finding of the learned District Judge as noted above, in regard to appellant's claim for bonafide occupation of the premises, still while considering the same question in the context of comparative hardship surprisingly the High Court contradicts itself by questioning the bonafide of the purchase of the suit schedule premises.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 0.8572, \"sentence_id\": 38, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 5840, \"title\": \"Bhimanagouda Basanagouda Patil vs Mohammad Gudusaheb\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 5.7,
+   "started_at": 1798141865.0096083
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"Financial difficulty does not necessarily invalidate a full-and-final settlement.\", \"evidence\": [\"E1\", \"E5\", \"E7\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": false, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.83, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141888.9834547
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A party may still claim further amounts if entitled and has adequate materials, even after full and final settlement.\", \"evidence\": [\"E6\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": true, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.83, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141890.9525537
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"Acceptance of a final bill with 'without prejudice' does not bar future claims.\", \"evidence\": [\"E6\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.55, \"drops_condition\": true, \"evidence_has_exception\": true, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.75, \"spans_exact\": true, \"status\": \"hedged\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141892.0138924
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "investigation_done",
+   "input_json": "{\"question\": \"A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.\", \"strategy\": \"iterative\"}",
+   "output_json": "{\"published\": 3, \"reopened\": [], \"stop\": \"all planned issues searched\", \"withheld\": 0}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798141892.0141022
+  }
+ ],
+ "llm_log": [
+  {
+   "purpose": "issue_planner",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 116,
+   "output_tokens": 99,
+   "latency_ms": 10237.7,
+   "input": [
+    {
+     "role": "system",
+     "content": "You are a legal researcher. Break the question into at most 3 distinct issues to search in a judgment library. Include one issue that looks for the strongest contrary position. Each query is 5 to 12 legal keywords, no names of the parties. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter."
+    }
+   ],
+   "output": "{\"issues\": [\n  {\"issue\": \"financial difficulty full-and-final settlement validity\", \"query\": \"financial difficulty invalidates full-and-final settlement judgment\", \"contrary\": true},\n  {\"issue\": \"factual basis for settlement acceptance\", \"query\": \"factual circumstances acceptance full-and-final settlement\", \"contrary\": false},\n  {\"issue\": \"settlement terms and hardship exceptions\", \"query\": \"settlement terms hardship exception judgment\", \"contrary\": true}\n]}"
+  },
+  {
+   "purpose": "finding_writer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 841,
+   "output_tokens": 121,
+   "latency_ms": 21165.7,
+   "input": [
+    {
+     "role": "system",
+     "content": "You write research findings from numbered passages only. Each finding is one careful sentence under 30 words, says what the court held or what was argued, keeps conditions such as 'if established', and lists the passage ids that support it. stance compares the finding with the proposition: supports (says the same), opposes (says it is wrong) or qualifies (true only under a condition). Cover both sides if the passages do. Do not use outside knowledge. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Proposition: Financial difficulty necessarily invalidates every full-and-final settlement.\n\nPassages:\n[E1] (National Insurance Co. Ltd, court's reasoning) Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.\n[E6] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by ...\n[E4] (Soma Suresh Kumar, earlier case relied on) 10. We notice that the question of law raised in this case had come up for consideration before this Court while challenging the constitutional validity of the Tamil Nadu Protection of Interests of Depositors (in Financial Establishments) Act, 1997 (for short “the Tamil Nadu Act”), the Maharashtra Protection of Interests of Depositors ...\n[E9] (Gauri Shanker, court's reasoning) It was further observed by the single Judge that the workman in definite terms has stated in his affidavit that he remained in service of the respondent-Department till March 1992. In this factual background, the learned single Judge held that he did not find any fault with the finding rendered by the Labour Court that the workman ...\n[E10] (Employers In Relation To The Bhowra ..., statute) Paragraph 3 of the Bonus Scheme framed under the Act, so far as relevant for this case, is in these terms: Paragraph 3. Except as hereinafter provided every employee in a coal mine to which this Scheme applies shall be eligible to qualify for a bonus, Exceptions:- An employee in a coal mine shall not be entitled to a bonus under the ...\n[E11] (Mahesh Balmiki @ Munna, statute) Now Exception 4 to Section 300 I.P.C, is in the following terms: \"Exception 4.- Culpable homicide is not murder if it is committed without premeditation in a sudden fight in the heat of passion upon a sudden quarrel and without the offender's having taken undue advantage or acted in a cruel or unusual manner.\n[E12] (Bhimanagouda Basanagouda Patil, court's reasoning) While it confirms the finding of the learned District Judge as noted above, in regard to appellant's claim for bonafide occupation of the premises, still while considering the same question in the context of comparative hardship surprisingly the High Court contradicts itself by questioning the bonafide of the purchase of the suit ...\n[E5] (National Insurance Co. Ltd, court's reasoning) 27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff,\n[E7] (R.L. Kalathia & Co, earlier case relied on) In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final ..."
+    }
+   ],
+   "output": "{\"findings\": [{\"claim\": \"Financial difficulty does not necessarily invalidate a full-and-final settlement\", \"ids\": [\"E1\", \"E5\", \"E7\"], \"stance\": \"opposes\"}, {\"claim\": \"A party may still claim further amounts if entitled and has adequate materials, even after full and final settlement\", \"ids\": [\"E6\"], \"stance\": \"qualifies\"}, {\"claim\": \"Acceptance of a final bill with 'without prejudice' does not bar future claims\", \"ids\": [\"E6\"], \"stance\": \"opposes\"}]}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 265,
+   "output_tokens": 8,
+   "latency_ms": 2801.6,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.\n[E5] (National Insurance Co. Ltd, court's reasoning) 27. Let us consider what a civil court would have done in a case where the defendant puts forth the defence of accord and satisfaction on the basis of a full and final discharge voucher issued by plaintiff,\n[E7] (R.L. Kalathia & Co, earlier case relied on) In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can\n\nClaim: Financial difficulty does not necessarily invalidate a full-and-final settlement."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 150,
+   "output_tokens": 8,
+   "latency_ms": 1968.7,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E6] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.\n\nClaim: A party may still claim further amounts if entitled and has adequate materials, even after full and final settlement."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 146,
+   "output_tokens": 8,
+   "latency_ms": 1060.9,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E6] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.\n\nClaim: Acceptance of a final bill with 'without prejudice' does not bar future claims."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  }
+ ]
+}

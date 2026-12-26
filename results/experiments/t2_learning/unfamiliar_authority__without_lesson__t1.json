@@ -1,0 +1,17 @@
+{
+ "plan": [
+  "legal_research"
+ ],
+ "plan_reasons": [
+  {
+   "id": "legal_research",
+   "capability": "legal_research",
+   "depends_on": [],
+   "args": {},
+   "reason": "To find relevant authorities and determine if an acquittal can be over"
+  }
+ ],
+ "first_request_answer": null,
+ "lessons": [],
+ "answer": "[verified, qualifies] An appellate court may reverse an acquittal if there are compelling and substantial reasons for doing so. (Md.Ankoos & Ors vs Pub.Pros.High Court Of A.P. H, AIR 2010 SUPREME COURT 566, chars 13135-13268); (State Of Rajasthan vs Naresh @ Ram Naresh, 2009 AIR SCW 7437, chars 13287-13657); (Ramakant Rai vs Madan Rai And Ors, 2003-09-26, chars 11519-11776)\n[verified, supports] An appellate court has the power to review evidence and reappreciate it upon acquittal. (Md.Ankoos & Ors vs Pub.Pros.High Court Of A.P. H, AIR 2010 SUPREME COURT 566, chars 13559-13811); (State Of Rajasthan vs Naresh @ Ram Naresh, 2009 AIR SCW 7437, chars 13287-13657); (State Of Rajasthan vs Naresh @ Ram Naresh, 2009 AIR SCW 7437, chars 15557-15692)\nStopped because: reopened (nothing yet shows why it may be wrong); the library gave nothing further that passed checking.\nDraft research for a lawyer to check. It is not legal advice."
+}

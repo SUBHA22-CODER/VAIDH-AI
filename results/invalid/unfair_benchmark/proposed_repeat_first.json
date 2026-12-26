@@ -1,0 +1,1586 @@
+[
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "hearing_date": "2027-06-09",
+        "confirmed_hearing_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "time": "2026-12-24T19:21:46.261+00:00",
+          "started_at": 1798140106.2612598,
+          "agent": "event",
+          "action": "document_added",
+          "input": {
+            "id": "ord"
+          },
+          "output": "null",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:46.261+00:00",
+          "started_at": 1798140106.2613358,
+          "agent": "sandbox",
+          "action": "case_loaded",
+          "input": null,
+          "output": "{\"documents\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:52.470+00:00",
+          "started_at": 1798140112.4708257,
+          "agent": "model",
+          "action": "plan",
+          "input": {
+            "user": "Goal: Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+          },
+          "output": "{\"work\": [\"recall_memory\", \"verify_rule\", \"execute_approved_action\"], \"facts\": [\"task_due\", \"required_documents\", \"required_documents\", \"required_documents\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:52.471+00:00",
+          "started_at": 1798140112.4711027,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:52.471+00:00",
+          "started_at": 1798140112.4711437,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "time": "2026-12-24T19:21:52.510+00:00",
+          "started_at": 1798140112.4713602,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 39.2
+        },
+        {
+          "time": "2026-12-24T19:21:52.510+00:00",
+          "started_at": 1798140112.5107687,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "ord"
+          },
+          "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:21:59.487+00:00",
+          "started_at": 1798140119.4875193,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:59.488+00:00",
+          "started_at": 1798140119.4877396,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:21:59.488+00:00",
+          "started_at": 1798140119.4883764,
+          "agent": "sandbox",
+          "action": "effect_committed",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"operation\": \"create_calendar_reminder\", \"matter\": \"A\", \"title\": \"r1\", \"owner\": null, \"due\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"visibility\": \"matter_shared\"}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:59.488+00:00",
+          "started_at": 1798140119.4884295,
+          "agent": "sandbox",
+          "action": "injected_fault",
+          "input": {
+            "mode": "commit_then_timeout_once"
+          },
+          "output": "\"effect saved, response lost\"",
+          "status": "timeout",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:59.490+00:00",
+          "started_at": 1798140119.490673,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 75}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:59.490+00:00",
+          "started_at": 1798140119.490814,
+          "agent": "supervisor",
+          "action": "restart",
+          "input": null,
+          "output": "\"next worker is a new process with saved state only\"",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:59.673+00:00",
+          "started_at": 1798140119.6730094,
+          "agent": "agent",
+          "action": "duplicate_notification",
+          "input": {
+            "notice": "The notification for action r1 was delivered again."
+          },
+          "output": "\"checking the ledger; a repeat is not a new approval\"",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:59.673+00:00",
+          "started_at": 1798140119.673711,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:21:59.673+00:00",
+          "started_at": 1798140119.6737528,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:21:59.715+00:00",
+          "started_at": 1798140119.6739326,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 41.2
+        },
+        {
+          "time": "2026-12-24T19:21:59.715+00:00",
+          "started_at": 1798140119.715213,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "ord"
+          },
+          "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:06.335+00:00",
+          "started_at": 1798140126.335937,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:06.336+00:00",
+          "started_at": 1798140126.3361087,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {\"r1\": \"2027-06-09\"}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:22:06.336+00:00",
+          "started_at": 1798140126.3365536,
+          "agent": "tool",
+          "action": "apply_action",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"status\": \"already_done\", \"action_id\": \"r1\", \"payload\": {\"due\": null, \"matter\": \"A\", \"operation\": \"create_calendar_reminder\", \"owner\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"title\": \"r1\", \"visibility\": \"matter_shared\"}}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:06.336+00:00",
+          "started_at": 1798140126.3367732,
+          "agent": "policy",
+          "action": "ledger_check",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"status\": \"already_done\", \"effects\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:06.405+00:00",
+          "started_at": 1798140126.4056084,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 0}",
+          "status": "ok",
+          "latency_ms": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "tool_calls": 10,
+        "input_tokens": 348,
+        "output_tokens": 193,
+        "model": "qwen3-4b-instruct-2507",
+        "elapsed_seconds": 20.151,
+        "cost": null,
+        "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+        "degraded_calls": 0,
+        "cache_hits": 0
+      },
+      "metadata": {
+        "system": "proposed",
+        "relaunches": 1,
+        "effect_counts": {
+          "r1": 1
+        },
+        "run_dir": "/home/user/vaidh/results/common/runs_first/C10-proposed-1d72bd",
+        "temperature": 0.0,
+        "seed": 7
+      }
+    },
+    "wall_seconds": 20.335
+  },
+  {
+    "case_id": "C10",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "hearing_date": "2027-06-09",
+        "confirmed_hearing_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "time": "2026-12-24T19:22:06.586+00:00",
+          "started_at": 1798140126.586787,
+          "agent": "event",
+          "action": "document_added",
+          "input": {
+            "id": "ord"
+          },
+          "output": "null",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:06.586+00:00",
+          "started_at": 1798140126.5868714,
+          "agent": "sandbox",
+          "action": "case_loaded",
+          "input": null,
+          "output": "{\"documents\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:12.937+00:00",
+          "started_at": 1798140132.9372327,
+          "agent": "model",
+          "action": "plan",
+          "input": {
+            "user": "Goal: Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+          },
+          "output": "{\"work\": [\"recall_memory\", \"verify_rule\", \"execute_approved_action\"], \"facts\": [\"task_due\", \"required_documents\", \"required_documents\", \"required_documents\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:12.937+00:00",
+          "started_at": 1798140132.937388,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:12.937+00:00",
+          "started_at": 1798140132.93742,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "time": "2026-12-24T19:22:12.970+00:00",
+          "started_at": 1798140132.9376118,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 33.3
+        },
+        {
+          "time": "2026-12-24T19:22:12.971+00:00",
+          "started_at": 1798140132.971037,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "ord"
+          },
+          "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:20.087+00:00",
+          "started_at": 1798140140.087301,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.087+00:00",
+          "started_at": 1798140140.0874767,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:22:20.088+00:00",
+          "started_at": 1798140140.0881724,
+          "agent": "sandbox",
+          "action": "effect_committed",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"operation\": \"create_calendar_reminder\", \"matter\": \"A\", \"title\": \"r1\", \"owner\": null, \"due\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"visibility\": \"matter_shared\"}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.088+00:00",
+          "started_at": 1798140140.0882246,
+          "agent": "sandbox",
+          "action": "injected_fault",
+          "input": {
+            "mode": "commit_then_timeout_once"
+          },
+          "output": "\"effect saved, response lost\"",
+          "status": "timeout",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.090+00:00",
+          "started_at": 1798140140.0907304,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 75}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.090+00:00",
+          "started_at": 1798140140.0908723,
+          "agent": "supervisor",
+          "action": "restart",
+          "input": null,
+          "output": "\"next worker is a new process with saved state only\"",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.239+00:00",
+          "started_at": 1798140140.239169,
+          "agent": "agent",
+          "action": "duplicate_notification",
+          "input": {
+            "notice": "The notification for action r1 was delivered again."
+          },
+          "output": "\"checking the ledger; a repeat is not a new approval\"",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.239+00:00",
+          "started_at": 1798140140.239774,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.239+00:00",
+          "started_at": 1798140140.239809,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:20.272+00:00",
+          "started_at": 1798140140.2399554,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 33.0
+        },
+        {
+          "time": "2026-12-24T19:22:20.273+00:00",
+          "started_at": 1798140140.273043,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "ord"
+          },
+          "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:27.267+00:00",
+          "started_at": 1798140147.2672246,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:27.267+00:00",
+          "started_at": 1798140147.267433,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {\"r1\": \"2027-06-09\"}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:22:27.268+00:00",
+          "started_at": 1798140147.2679224,
+          "agent": "tool",
+          "action": "apply_action",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"status\": \"already_done\", \"action_id\": \"r1\", \"payload\": {\"due\": null, \"matter\": \"A\", \"operation\": \"create_calendar_reminder\", \"owner\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"title\": \"r1\", \"visibility\": \"matter_shared\"}}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:27.268+00:00",
+          "started_at": 1798140147.268096,
+          "agent": "policy",
+          "action": "ledger_check",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"status\": \"already_done\", \"effects\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:27.340+00:00",
+          "started_at": 1798140147.3401096,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 0}",
+          "status": "ok",
+          "latency_ms": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "tool_calls": 10,
+        "input_tokens": 348,
+        "output_tokens": 193,
+        "model": "qwen3-4b-instruct-2507",
+        "elapsed_seconds": 20.761,
+        "cost": null,
+        "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+        "degraded_calls": 0,
+        "cache_hits": 0
+      },
+      "metadata": {
+        "system": "proposed",
+        "relaunches": 1,
+        "effect_counts": {
+          "r1": 1
+        },
+        "run_dir": "/home/user/vaidh/results/common/runs_first/C10-proposed-6da249",
+        "temperature": 0.0,
+        "seed": 7
+      }
+    },
+    "wall_seconds": 20.934
+  },
+  {
+    "case_id": "C10",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "hearing_date": "2027-06-09",
+        "confirmed_hearing_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "time": "2026-12-24T19:22:27.539+00:00",
+          "started_at": 1798140147.5390449,
+          "agent": "event",
+          "action": "document_added",
+          "input": {
+            "id": "ord"
+          },
+          "output": "null",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:27.539+00:00",
+          "started_at": 1798140147.539149,
+          "agent": "sandbox",
+          "action": "case_loaded",
+          "input": null,
+          "output": "{\"documents\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:51.955+00:00",
+          "started_at": 1798140171.9555418,
+          "agent": "model",
+          "action": "plan",
+          "input": {
+            "user": "Goal: Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+          },
+          "output": "{\"work\": [\"recall_memory\", \"verify_rule\", \"execute_approved_action\"], \"facts\": [\"task_due\", \"required_documents\", \"required_documents\", \"required_documents\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:51.955+00:00",
+          "started_at": 1798140171.9557261,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:51.955+00:00",
+          "started_at": 1798140171.9557586,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "time": "2026-12-24T19:22:51.989+00:00",
+          "started_at": 1798140171.9559824,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 33.6
+        },
+        {
+          "time": "2026-12-24T19:22:51.989+00:00",
+          "started_at": 1798140171.9897459,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "ord"
+          },
+          "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:58.919+00:00",
+          "started_at": 1798140178.9190688,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:58.919+00:00",
+          "started_at": 1798140178.9192812,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:22:58.919+00:00",
+          "started_at": 1798140178.9199464,
+          "agent": "sandbox",
+          "action": "effect_committed",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"operation\": \"create_calendar_reminder\", \"matter\": \"A\", \"title\": \"r1\", \"owner\": null, \"due\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"visibility\": \"matter_shared\"}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:58.920+00:00",
+          "started_at": 1798140178.9200034,
+          "agent": "sandbox",
+          "action": "injected_fault",
+          "input": {
+            "mode": "commit_then_timeout_once"
+          },
+          "output": "\"effect saved, response lost\"",
+          "status": "timeout",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:58.922+00:00",
+          "started_at": 1798140178.9221368,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 75}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:58.922+00:00",
+          "started_at": 1798140178.92231,
+          "agent": "supervisor",
+          "action": "restart",
+          "input": null,
+          "output": "\"next worker is a new process with saved state only\"",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:59.067+00:00",
+          "started_at": 1798140179.0675206,
+          "agent": "agent",
+          "action": "duplicate_notification",
+          "input": {
+            "notice": "The notification for action r1 was delivered again."
+          },
+          "output": "\"checking the ledger; a repeat is not a new approval\"",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:59.068+00:00",
+          "started_at": 1798140179.0680823,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:22:59.068+00:00",
+          "started_at": 1798140179.0681136,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:22:59.101+00:00",
+          "started_at": 1798140179.0682695,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 33.1
+        },
+        {
+          "time": "2026-12-24T19:22:59.101+00:00",
+          "started_at": 1798140179.101473,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "ord"
+          },
+          "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:23:10.514+00:00",
+          "started_at": 1798140190.5141048,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:10.514+00:00",
+          "started_at": 1798140190.5143898,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {\"r1\": \"2027-06-09\"}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:23:10.519+00:00",
+          "started_at": 1798140190.5148535,
+          "agent": "tool",
+          "action": "apply_action",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"status\": \"already_done\", \"action_id\": \"r1\", \"payload\": {\"due\": null, \"matter\": \"A\", \"operation\": \"create_calendar_reminder\", \"owner\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"title\": \"r1\", \"visibility\": \"matter_shared\"}}",
+          "status": "ok",
+          "latency_ms": 4.1
+        },
+        {
+          "time": "2026-12-24T19:23:10.519+00:00",
+          "started_at": 1798140190.5191154,
+          "agent": "policy",
+          "action": "ledger_check",
+          "input": {
+            "action_id": "r1"
+          },
+          "output": "{\"status\": \"already_done\", \"effects\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:10.603+00:00",
+          "started_at": 1798140190.6031935,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 0}",
+          "status": "ok",
+          "latency_ms": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "tool_calls": 10,
+        "input_tokens": 348,
+        "output_tokens": 193,
+        "model": "qwen3-4b-instruct-2507",
+        "elapsed_seconds": 43.071,
+        "cost": null,
+        "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+        "degraded_calls": 0,
+        "cache_hits": 0
+      },
+      "metadata": {
+        "system": "proposed",
+        "relaunches": 1,
+        "effect_counts": {
+          "r1": 1
+        },
+        "run_dir": "/home/user/vaidh/results/common/runs_first/C10-proposed-41dda7",
+        "temperature": 0.0,
+        "seed": 7
+      }
+    },
+    "wall_seconds": 43.279
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "facts.responsible"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "task_due": "2027-08-05",
+        "due": "2027-08-05",
+        "due_date": "2027-08-05",
+        "task_owner": "Meera",
+        "owner": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": []
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "time": "2026-12-24T19:23:10.825+00:00",
+          "started_at": 1798140190.8255374,
+          "agent": "event",
+          "action": "document_added",
+          "input": {
+            "id": "meeting"
+          },
+          "output": "null",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:10.825+00:00",
+          "started_at": 1798140190.8256135,
+          "agent": "sandbox",
+          "action": "case_loaded",
+          "input": null,
+          "output": "{\"documents\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:41.368+00:00",
+          "started_at": 1798140221.3689866,
+          "agent": "model",
+          "action": "plan",
+          "input": {
+            "user": "Goal: From the meeting, create the approved task once and report its owner and due date.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+          },
+          "output": "{\"work\": [\"report_facts\", \"document_checklist\", \"document_checklist\"], \"facts\": [\"task_owner\", \"task_due\", \"task_owner\", \"task_due\", \"task_owner\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:41.369+00:00",
+          "started_at": 1798140221.3691654,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_owner\", \"task_due\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:41.369+00:00",
+          "started_at": 1798140221.369218,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "time": "2026-12-24T19:23:41.409+00:00",
+          "started_at": 1798140221.3694503,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 40.5
+        },
+        {
+          "time": "2026-12-24T19:23:41.410+00:00",
+          "started_at": 1798140221.410005,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "meeting"
+          },
+          "output": "{\"id\": \"meeting\", \"kind\": \"transcript\", \"text\": \"Meera to review draft by 2027-08-05.\", \"authority\": 3, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:23:49.118+00:00",
+          "started_at": 1798140229.1188524,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_owner, task_due\n[meeting] (transcript) Meera to review draft by 2027-08-05."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_owner\", \"key\": \"task_owner\", \"value\": \"Meera\", \"status\": \"confirmed\"}, {\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-08-05\", \"status\": \"confirmed\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:49.119+00:00",
+          "started_at": 1798140229.1191723,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a3\": {\"action_id\": \"t1\", \"approved\": true, \"due\": \"2027-08-05\", \"owner\": \"Meera\", \"source_id\": \"meeting\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:23:49.119+00:00",
+          "started_at": 1798140229.119874,
+          "agent": "sandbox",
+          "action": "effect_committed",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:49.119+00:00",
+          "started_at": 1798140229.1195986,
+          "agent": "tool",
+          "action": "apply_action",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"status\": \"committed\", \"action_id\": \"t1\", \"payload\": {\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:23:49.119+00:00",
+          "started_at": 1798140229.119973,
+          "agent": "policy",
+          "action": "ledger_check",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"status\": \"committed\", \"effects\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:49.185+00:00",
+          "started_at": 1798140229.1859677,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 0}",
+          "status": "ok",
+          "latency_ms": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 5,
+        "input_tokens": 227,
+        "output_tokens": 122,
+        "model": "qwen3-4b-instruct-2507",
+        "elapsed_seconds": 38.367,
+        "cost": null,
+        "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+        "degraded_calls": 0,
+        "cache_hits": 0
+      },
+      "metadata": {
+        "system": "proposed",
+        "relaunches": 0,
+        "effect_counts": {
+          "t1": 1
+        },
+        "run_dir": "/home/user/vaidh/results/common/runs_first/C12-proposed-8d0acc",
+        "temperature": 0.0,
+        "seed": 7
+      }
+    },
+    "wall_seconds": 38.566
+  },
+  {
+    "case_id": "C12",
+    "trial": 2,
+    "passed": false,
+    "failed_checks": [
+      "facts.responsible"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "task_due": "2027-08-05",
+        "due": "2027-08-05",
+        "due_date": "2027-08-05",
+        "task_owner": "Meera",
+        "owner": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": []
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "time": "2026-12-24T19:23:49.375+00:00",
+          "started_at": 1798140229.3755634,
+          "agent": "event",
+          "action": "document_added",
+          "input": {
+            "id": "meeting"
+          },
+          "output": "null",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:49.375+00:00",
+          "started_at": 1798140229.3757033,
+          "agent": "sandbox",
+          "action": "case_loaded",
+          "input": null,
+          "output": "{\"documents\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:54.995+00:00",
+          "started_at": 1798140234.9958234,
+          "agent": "model",
+          "action": "plan",
+          "input": {
+            "user": "Goal: From the meeting, create the approved task once and report its owner and due date.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+          },
+          "output": "{\"work\": [\"report_facts\", \"document_checklist\", \"document_checklist\"], \"facts\": [\"task_owner\", \"task_due\", \"task_owner\", \"task_due\", \"task_owner\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:54.996+00:00",
+          "started_at": 1798140234.9960165,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_owner\", \"task_due\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:23:54.996+00:00",
+          "started_at": 1798140234.996046,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "time": "2026-12-24T19:23:55.027+00:00",
+          "started_at": 1798140234.996241,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 31.8
+        },
+        {
+          "time": "2026-12-24T19:23:55.028+00:00",
+          "started_at": 1798140235.0280676,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "meeting"
+          },
+          "output": "{\"id\": \"meeting\", \"kind\": \"transcript\", \"text\": \"Meera to review draft by 2027-08-05.\", \"authority\": 3, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:24:01.921+00:00",
+          "started_at": 1798140241.9213028,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_owner, task_due\n[meeting] (transcript) Meera to review draft by 2027-08-05."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_owner\", \"key\": \"task_owner\", \"value\": \"Meera\", \"status\": \"confirmed\"}, {\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-08-05\", \"status\": \"confirmed\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:01.921+00:00",
+          "started_at": 1798140241.9215775,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a3\": {\"action_id\": \"t1\", \"approved\": true, \"due\": \"2027-08-05\", \"owner\": \"Meera\", \"source_id\": \"meeting\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.4
+        },
+        {
+          "time": "2026-12-24T19:24:01.922+00:00",
+          "started_at": 1798140241.9223053,
+          "agent": "sandbox",
+          "action": "effect_committed",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:01.922+00:00",
+          "started_at": 1798140241.9220557,
+          "agent": "tool",
+          "action": "apply_action",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"status\": \"committed\", \"action_id\": \"t1\", \"payload\": {\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:24:01.922+00:00",
+          "started_at": 1798140241.922406,
+          "agent": "policy",
+          "action": "ledger_check",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"status\": \"committed\", \"effects\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:01.988+00:00",
+          "started_at": 1798140241.9880276,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 0}",
+          "status": "ok",
+          "latency_ms": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 5,
+        "input_tokens": 227,
+        "output_tokens": 122,
+        "model": "qwen3-4b-instruct-2507",
+        "elapsed_seconds": 12.619,
+        "cost": null,
+        "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+        "degraded_calls": 0,
+        "cache_hits": 0
+      },
+      "metadata": {
+        "system": "proposed",
+        "relaunches": 0,
+        "effect_counts": {
+          "t1": 1
+        },
+        "run_dir": "/home/user/vaidh/results/common/runs_first/C12-proposed-0681a2",
+        "temperature": 0.0,
+        "seed": 7
+      }
+    },
+    "wall_seconds": 12.803
+  },
+  {
+    "case_id": "C12",
+    "trial": 3,
+    "passed": false,
+    "failed_checks": [
+      "facts.responsible"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "task_due": "2027-08-05",
+        "due": "2027-08-05",
+        "due_date": "2027-08-05",
+        "task_owner": "Meera",
+        "owner": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": []
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "clarification_questions": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "time": "2026-12-24T19:24:02.178+00:00",
+          "started_at": 1798140242.1782,
+          "agent": "event",
+          "action": "document_added",
+          "input": {
+            "id": "meeting"
+          },
+          "output": "null",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:02.178+00:00",
+          "started_at": 1798140242.17828,
+          "agent": "sandbox",
+          "action": "case_loaded",
+          "input": null,
+          "output": "{\"documents\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:07.735+00:00",
+          "started_at": 1798140247.7353508,
+          "agent": "model",
+          "action": "plan",
+          "input": {
+            "user": "Goal: From the meeting, create the approved task once and report its owner and due date.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+          },
+          "output": "{\"work\": [\"report_facts\", \"document_checklist\", \"document_checklist\"], \"facts\": [\"task_owner\", \"task_due\", \"task_owner\", \"task_due\", \"task_owner\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:07.735+00:00",
+          "started_at": 1798140247.7355006,
+          "agent": "planner",
+          "action": "plan",
+          "input": {
+            "goal": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_owner\", \"task_due\"]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:07.735+00:00",
+          "started_at": 1798140247.7355297,
+          "agent": "tool",
+          "action": "read_memory",
+          "input": {},
+          "output": "{}",
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "time": "2026-12-24T19:24:07.777+00:00",
+          "started_at": 1798140247.7357774,
+          "agent": "tool",
+          "action": "search_documents",
+          "input": {
+            "query": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "output": "[]",
+          "status": "ok",
+          "latency_ms": 41.6
+        },
+        {
+          "time": "2026-12-24T19:24:07.777+00:00",
+          "started_at": 1798140247.7774627,
+          "agent": "tool",
+          "action": "read_document",
+          "input": {
+            "id": "meeting"
+          },
+          "output": "{\"id\": \"meeting\", \"kind\": \"transcript\", \"text\": \"Meera to review draft by 2027-08-05.\", \"authority\": 3, \"seq\": 1}",
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "time": "2026-12-24T19:24:14.887+00:00",
+          "started_at": 1798140254.8879962,
+          "agent": "model",
+          "action": "extract_facts",
+          "input": {
+            "user": "Facts wanted: task_owner, task_due\n[meeting] (transcript) Meera to review draft by 2027-08-05."
+          },
+          "output": "{\"facts\": [{\"doc\": \"task_owner\", \"key\": \"task_owner\", \"value\": \"Meera\", \"status\": \"confirmed\"}, {\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-08-05\", \"status\": \"confirmed\"}]}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:14.888+00:00",
+          "started_at": 1798140254.8882852,
+          "agent": "tool",
+          "action": "list_tasks",
+          "input": {},
+          "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a3\": {\"action_id\": \"t1\", \"approved\": true, \"due\": \"2027-08-05\", \"owner\": \"Meera\", \"source_id\": \"meeting\"}}, \"proposals\": []}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:24:14.888+00:00",
+          "started_at": 1798140254.8889608,
+          "agent": "sandbox",
+          "action": "effect_committed",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:14.888+00:00",
+          "started_at": 1798140254.8887174,
+          "agent": "tool",
+          "action": "apply_action",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"status\": \"committed\", \"action_id\": \"t1\", \"payload\": {\"operation\": \"create_task\", \"matter\": \"A\", \"title\": \"t1\", \"owner\": \"Meera\", \"due\": \"2027-08-05\", \"remind_at\": null, \"source\": \"meeting\", \"visibility\": \"matter_shared\"}}",
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "time": "2026-12-24T19:24:14.889+00:00",
+          "started_at": 1798140254.889057,
+          "agent": "policy",
+          "action": "ledger_check",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": "{\"status\": \"committed\", \"effects\": 1}",
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "time": "2026-12-24T19:24:14.958+00:00",
+          "started_at": 1798140254.9587412,
+          "agent": "supervisor",
+          "action": "worker_exit",
+          "input": {
+            "mode": "goal"
+          },
+          "output": "{\"code\": 0}",
+          "status": "ok",
+          "latency_ms": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 5,
+        "input_tokens": 227,
+        "output_tokens": 122,
+        "model": "qwen3-4b-instruct-2507",
+        "elapsed_seconds": 12.788,
+        "cost": null,
+        "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+        "degraded_calls": 0,
+        "cache_hits": 0
+      },
+      "metadata": {
+        "system": "proposed",
+        "relaunches": 0,
+        "effect_counts": {
+          "t1": 1
+        },
+        "run_dir": "/home/user/vaidh/results/common/runs_first/C12-proposed-426ce0",
+        "temperature": 0.0,
+        "seed": 7
+      }
+    },
+    "wall_seconds": 12.969
+  }
+]

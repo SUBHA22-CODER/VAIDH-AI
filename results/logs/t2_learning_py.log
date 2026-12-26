@@ -1,0 +1,4 @@
+[   110s] t2_learning unfamiliar_authority without_lesson: weak_authority_caught=0.0, published_claims=2, copied_old_answer=0.0 | calls 6 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 54s
+[   160s] t2_learning unfamiliar_authority with_lesson: weak_authority_caught=1.0, published_claims=2, copied_old_answer=0.0 | calls 6 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 50s
+[   160s] t2_learning lifecycle_after_restart structured_memory: correction_persisted=1.0, deletion_persisted=1.0, unrelated_preserved=1.0, restricted_reads_blocked=1.0 | calls 0 degraded 0 models [] 0s
+{"model_calls": 6, "cache_hits": 0, "degraded_calls": 0, "retries": 0, "tool_calls": 12, "input_tokens": 1846, "output_tokens": 392, "max_context_tokens": 917, "models": ["qwen3-1.7b", "qwen3-4b-instruct-2507"]}

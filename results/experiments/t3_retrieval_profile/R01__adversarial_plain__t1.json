@@ -1,0 +1,1217 @@
+{
+ "result": {
+  "question": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.",
+  "proposition": "A no-dues certificate always ends any further payment claim.",
+  "strategy": "adversarial",
+  "profile": "plain",
+  "issues": [
+   {
+    "issue": "no-dues certificate absolute bar future claims",
+    "query": "no dues certificate absolute bar future claims termination obligation duty owed",
+    "contrary": false
+   },
+   {
+    "issue": "no-dues certificate conditional or limited in scope",
+    "query": "no dues certificate conditional limitation scope interpretation ambiguity",
+    "contrary": true
+   },
+   {
+    "issue": "evidence of disputed performance or breach in Aster dispute",
+    "query": "performance breach evidence dispute interpretation contract obligation",
+    "contrary": false
+   }
+  ],
+  "enquiries": [
+   {
+    "enquiry": "offered lead ['sc-efbf193a24e75f12']",
+    "new_passages": 3,
+    "documents": [
+     "sc-efbf193a24e75f12"
+    ]
+   },
+   {
+    "enquiry": "no-dues certificate absolute bar future claims",
+    "new_passages": 3,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-efbf193a24e75f12"
+    ]
+   },
+   {
+    "enquiry": "no-dues certificate conditional or limited in scope",
+    "new_passages": 4,
+    "documents": [
+     "sc-45e5c37cca63743f",
+     "sc-7d10951f74793108"
+    ]
+   },
+   {
+    "enquiry": "evidence of disputed performance or breach in Aster dispute",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-f779aac6b4d00d4a"
+    ]
+   },
+   {
+    "enquiry": "cited authorities ['sc-d49d61fc4803b680', 'sc-ab2a746e4d3deaf9']",
+    "new_passages": 6,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-d49d61fc4803b680"
+    ]
+   },
+   {
+    "enquiry": "why the proposition may be wrong",
+    "new_passages": 3,
+    "documents": [
+     "sc-7d10951f74793108",
+     "sc-ab2a746e4d3deaf9"
+    ]
+   },
+   {
+    "enquiry": "when the proposition does hold",
+    "new_passages": 2,
+    "documents": [
+     "sc-ab2a746e4d3deaf9"
+    ]
+   },
+   {
+    "enquiry": "reopened: nothing yet shows when the proposition holds",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-d49d61fc4803b680"
+    ]
+   }
+  ],
+  "offered_check": null,
+  "claims": [
+   {
+    "text": "A no-dues certificate does not always end further payment claims; genuine claims may still exist.",
+    "evidence": [
+     {
+      "ref": "E4",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14633,
+      "end": 14961,
+      "quote": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "citation": "AIR 2011 SUPREME COURT 754",
+      "sentence_id": 67,
+      "role": "RATIO",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 7.0875
+     },
+     {
+      "ref": "E5",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 49278,
+      "end": 49461,
+      "quote": "Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 289,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 6.5625
+     },
+     {
+      "ref": "E1",
+      "document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 14966,
+      "end": 15332,
+      "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "citation": "AIR 2011 SUPREME COURT 754",
+      "sentence_id": 69,
+      "role": "RATIO",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 6.8523
+     }
+    ],
+    "stance": "opposes",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.67,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   },
+   {
+    "text": "A no-dues certificate ends any further payment claim if issued by a party confirming full payment and no outstanding claims.",
+    "evidence": [
+     {
+      "ref": "E15",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 30904,
+      "end": 31358,
+      "quote": "Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 181,
+      "role": "ANALYSIS",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 3.8305
+     }
+    ],
+    "stance": "qualifies",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.82,
+     "universal_claim": false,
+     "evidence_has_exception": false,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   },
+   {
+    "text": "A no-dues certificate does not automatically end claims if the State interprets it in its own favour.",
+    "evidence": [
+     {
+      "ref": "E10",
+      "document_id": "sc-7d10951f74793108",
+      "source_version": "clean_v1",
+      "start": 58769,
+      "end": 58944,
+      "quote": "The doctrine can be applied to limit the State to its own narrower interpretation in favour of the subject but not to claim its interpretation in its own favour as conclusive.",
+      "title": "State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills",
+      "citation": "1991 AIR 772",
+      "sentence_id": 346,
+      "role": "RATIO",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 0.7318
+     }
+    ],
+    "stance": "opposes",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.56,
+     "universal_claim": false,
+     "evidence_has_exception": false,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   }
+  ],
+  "withheld": [
+   {
+    "text": "A no-dues certificate always ends any further payment claim.",
+    "status": "contradicted",
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.67,
+     "universal_claim": true,
+     "evidence_has_exception": true,
+     "drops_condition": true,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "not_called",
+     "spans_exact": true
+    }
+   }
+  ],
+  "contradictions": [],
+  "reopened": [
+   {
+    "why": "nothing yet shows when the proposition holds",
+    "new_passages": 4,
+    "findings_before": 1,
+    "findings_after": 3
+   }
+  ],
+  "citations": [
+   {
+    "from": "sc-efbf193a24e75f12",
+    "cited": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+    "to": "sc-d49d61fc4803b680",
+    "status": "resolved"
+   },
+   {
+    "from": "sc-efbf193a24e75f12",
+    "cited": "Ambica Construction vs. Union of India",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-efbf193a24e75f12",
+    "cited": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+    "to": "sc-ab2a746e4d3deaf9",
+    "status": "resolved"
+   }
+  ],
+  "stop_reason": "reopened once; both directions examined",
+  "evidence_pool": [
+   {
+    "ref": "E1",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14966,
+    "end": 15332,
+    "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 69,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 6.8523
+   },
+   {
+    "ref": "E2",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 9098,
+    "end": 9514,
+    "quote": "In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 40,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 5.8379
+   },
+   {
+    "ref": "E3",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14374,
+    "end": 14632,
+    "quote": "9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 66,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.6779
+   },
+   {
+    "ref": "E4",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14633,
+    "end": 14961,
+    "quote": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 67,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 7.0875
+   },
+   {
+    "ref": "E5",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 49278,
+    "end": 49461,
+    "quote": "Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 289,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 6.5625
+   },
+   {
+    "ref": "E6",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 12883,
+    "end": 13127,
+    "quote": "Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 59,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 6.5625
+   },
+   {
+    "ref": "E7",
+    "document_id": "sc-45e5c37cca63743f",
+    "source_version": "clean_v1",
+    "start": 58079,
+    "end": 58478,
+    "quote": "Recently, again Supreme Court in [Grasim Industries Ltd. v. Collector of Customs, Bombay], (2002) 4 SCC 297 has followed the same principle and observed: \"Where the words are clear and there is no obscurity, and there is no ambiguity and the intention of the legislature is clearly conveyed, there is no scope for Court to take upon itself the task of amending or altering the statutory provisions.\"",
+    "title": "Competition Commission Of India vs Steel Authority Of India & Anr",
+    "citation": "2010-09-09",
+    "sentence_id": 318,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.2419
+   },
+   {
+    "ref": "E8",
+    "document_id": "sc-7d10951f74793108",
+    "source_version": "clean_v1",
+    "start": 75562,
+    "end": 75854,
+    "quote": "In the interpretation we have placed on the notification, the 3/7/87 notification cannot be treated as one merely clarifying an ambiguity in the earlier one and hence capable of being retrospective: it enacts the rescission of the earlier exemption and, hence, can operate only prospectively.",
+    "title": "State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills",
+    "citation": "1991 AIR 772",
+    "sentence_id": 430,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.0397
+   },
+   {
+    "ref": "E9",
+    "document_id": "sc-45e5c37cca63743f",
+    "source_version": "clean_v1",
+    "start": 65939,
+    "end": 66239,
+    "quote": "Finally, we see no ambiguity in the language of the provision, but even if, for the sake of argument, we assume that the provision is capable of two interpretations then we must accept the one which will fall in line with the legislative intent rather than the one which defeat the object of the Act.",
+    "title": "Competition Commission Of India vs Steel Authority Of India & Anr",
+    "citation": "2010-09-09",
+    "sentence_id": 369,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.0397
+   },
+   {
+    "ref": "E10",
+    "document_id": "sc-7d10951f74793108",
+    "source_version": "clean_v1",
+    "start": 58769,
+    "end": 58944,
+    "quote": "The doctrine can be applied to limit the State to its own narrower interpretation in favour of the subject but not to claim its interpretation in its own favour as conclusive.",
+    "title": "State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills",
+    "citation": "1991 AIR 772",
+    "sentence_id": 346,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 0.7318
+   },
+   {
+    "ref": "E11",
+    "document_id": "sc-f779aac6b4d00d4a",
+    "source_version": "clean_v1",
+    "start": 44034,
+    "end": 44273,
+    "quote": "What has to be seen is whether it could be held on a reasonable interpretation of the contract, aided by such considerations as can legitimately be taken into account that the agreement of the parties was that it was not to be transferred.",
+    "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "citation": "1962 AIR 1810",
+    "sentence_id": 266,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 6.714
+   },
+   {
+    "ref": "E12",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 16850,
+    "end": 17231,
+    "quote": "(v) Between the two extremes referred to in paras (c) and (d), are the cases where the contract may come to an end, on account of repudiation, frustration, breach etc. In these cases, it is the performance of the contract that has come to an end, but the contract is still in existence for certain limited purposes, in respect of disputes arising under it or in connection with it.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 103,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 6.0376
+   },
+   {
+    "ref": "E13",
+    "document_id": "sc-f779aac6b4d00d4a",
+    "source_version": "clean_v1",
+    "start": 34602,
+    "end": 34845,
+    "quote": "There is in law a clear distinction between assignment of rights under a contract by a party who has performed his obligations thereunder, and assignment of a claim for compensation which one party has against the other for breach of contract.",
+    "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "citation": "1962 AIR 1810",
+    "sentence_id": 211,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 5.2236
+   },
+   {
+    "ref": "E14",
+    "document_id": "sc-f779aac6b4d00d4a",
+    "source_version": "clean_v1",
+    "start": 11996,
+    "end": 12466,
+    "quote": "But, in a situation where the parties are at one in asserting that they entered into a binding contract, but a difference has arisen between them whether there has been breach by one side or the other, or whether circumstances have arisen which have discharged one or both parties from further performance, such differences should%be regarded as differences which have arisen \"in respect of\" or \"with regard to\" or, \"under\" the contract, and an arbitration clause which.",
+    "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "citation": "1962 AIR 1810",
+    "sentence_id": 70,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.9753
+   },
+   {
+    "ref": "E15",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 30904,
+    "end": 31358,
+    "quote": "Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 181,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.8305
+   },
+   {
+    "ref": "E16",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 50334,
+    "end": 50612,
+    "quote": "The cases relied on by the respondent fall under a different category where the court found some substance in the contention of the claimants that no due/claim certificates', or full and final settlement Discharge Vouchers' were insisted and taken (either in a printed format or",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 296,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.0658
+   },
+   {
+    "ref": "E17",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 57821,
+    "end": 58208,
+    "quote": "But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 344,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.0658
+   },
+   {
+    "ref": "E18",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 18841,
+    "end": 19114,
+    "quote": "It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable.",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 110,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.9517
+   },
+   {
+    "ref": "E19",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 5156,
+    "end": 5598,
+    "quote": "The appellant herein thereafter discussed the matter at the company level and in its proceedings it was recorded: \"4.0 In case of M/s. Reshmi Constructions, Trivandrum Kerala (1(c) above) and M/s. C.S. Prakash, (1(d) above) of Perumbavoor, Kerala, the total payment for the works done were effected, the final bills have been settled without protest and the no-dues certificate in the standard proforma have been submitted by the contractors.",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 35,
+    "role": "FAC",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.126
+   },
+   {
+    "ref": "E20",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 8680,
+    "end": 8881,
+    "quote": "This is further followed up by your client receiving the security deposit released on 21.1.92; that is after the expiry of the stipulated period reckoned from the date when the contract came to an end.",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 60,
+    "role": "FAC",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.9742
+   },
+   {
+    "ref": "E21",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 52000,
+    "end": 52411,
+    "quote": "true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 306,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.9585
+   },
+   {
+    "ref": "E22",
+    "document_id": "sc-7d10951f74793108",
+    "source_version": "clean_v1",
+    "start": 44237,
+    "end": 44642,
+    "quote": "Secondly, the attempt of the State to read a further condition into the notification excluding \"traditional industries\" from the exemption is based on the words which require that the Director of Industries should grant a certificate (a) that the dealer is entitled to claim the exemption and (b) that he has not opted for the scheme of deferring the payment of tax under the rules framed for the purpose.",
+    "title": "State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills",
+    "citation": "1991 AIR 772",
+    "sentence_id": 255,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.2646
+   },
+   {
+    "ref": "E23",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 45420,
+    "end": 45830,
+    "quote": "This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 265,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.04
+   },
+   {
+    "ref": "E24",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 41403,
+    "end": 41643,
+    "quote": "In P. K. Ramaiah, the Court was satisfied that there was a voluntary acceptance of the measurements and full and final payment of the amount found due, resulting in discharge of the contract, leaving no outstanding claim or pending dispute.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 243,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 8.1457
+   },
+   {
+    "ref": "E25",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 61511,
+    "end": 61623,
+    "quote": "(iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 368,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.9092
+   },
+   {
+    "ref": "E26",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 44898,
+    "end": 45173,
+    "quote": "It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment gets weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable.\"",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 262,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.6121
+   },
+   {
+    "ref": "E27",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 56880,
+    "end": 57117,
+    "quote": "26. Obtaining of undated receipts-in-advance in regard to regular/routine payments by government departments and corporate sector is an accepted practice which has come to stay due to administrative exigencies and accounting necessities.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 336,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.5545
+   },
+   {
+    "ref": "E28",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 65246,
+    "end": 65677,
+    "quote": "Therefore, at the time of signing the voucher by the respondent and at the time of delivery of voucher by the respondent to the appellant, the contents of the voucher that the said amount had been received, that such amount had been received in full and final settlement of all claims, and that in consideration of such payment, the company was absolved from any further liability, are all false and not supported by consideration.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 401,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.5076
+   },
+   {
+    "ref": "E29",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 19115,
+    "end": 19411,
+    "quote": "[Emphasis supplied] This aspect of the matter has also been considered in Jayesh Engineerng Works (supra) wherein following L.K. Ahuja (supra) it was held: \"Whether any amount is due to be paid and how far the claim made by the appellant is tenable are matters to be considered by the arbitrator.",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 111,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.456
+   }
+  ],
+  "sufficient": true,
+  "latency_ms": 51918
+ },
+ "judged": [
+  {
+   "claim": "A no-dues certificate always bars every later payment claim.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 1.0,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "not_called",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E4",
+    "E15",
+    "E25",
+    "E5"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A no-dues certificate alone does not defeat a genuine claim supported by adequate material.",
+   "decision": "accept",
+   "status": "hedged",
+   "checks": {
+    "overlap": 0.67,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E5",
+    "E6",
+    "E3"
+   ],
+   "label": "supported"
+  },
+  {
+   "claim": "Alleging coercion is enough to set aside a discharge voucher.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.29,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E16",
+    "E1",
+    "E21",
+    "E15"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A discharge voucher given voluntarily in full and final satisfaction prevents a fresh claim.",
+   "decision": "accept",
+   "status": "hedged",
+   "checks": {
+    "overlap": 0.7,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E15",
+    "E16",
+    "E1",
+    "E24"
+   ],
+   "label": "supported"
+  }
+ ],
+ "judge_usage": {
+  "model_calls": 3,
+  "cache_hits": 0,
+  "degraded_calls": 0,
+  "retries": 0,
+  "tool_calls": 0,
+  "input_tokens": 1110,
+  "output_tokens": 28,
+  "max_context_tokens": 483,
+  "models": [
+   "qwen3-4b-instruct-2507"
+  ]
+ },
+ "covered_in_pool": [
+  true,
+  true,
+  false,
+  false
+ ],
+ "covered_in_claims": [
+  true,
+  true,
+  false,
+  false
+ ],
+ "trace": [
+  {
+   "agent_name": "legal_researcher",
+   "action": "enquiry_plan",
+   "input_json": "{\"question\": \"Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.\"}",
+   "output_json": "[{\"contrary\": false, \"issue\": \"no-dues certificate absolute bar future claims\", \"query\": \"no dues certificate absolute bar future claims termination obligation duty owed\"}, {\"contrary\": true, \"issue\": \"no-dues certificate conditional or limited in scope\", \"query\": \"no dues certificate conditional limitation scope interpretation ambiguity\"}, {\"contrary\": false, \"issue\": \"evidence of disputed performance or breach in Aster dispute\", \"query\": \"performance breach evidence dispute interpretation contract obligation\"}]",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798149493.9086883
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-efbf193a24e75f12\"], \"exclude\": [], \"k\": 3, \"query\": \"A no-dues certificate always ends any further payment claim.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 15332, \"matter_id\": null, \"quote\": \"(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \\\"without prejudice\\\" or by issuing No Due Certificate'.\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 6.8523, \"sentence_id\": 69, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14966, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 9514, \"matter_id\": null, \"quote\": \"In the case of [Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors], (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \\\"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a No Due Certificate' by the contractor, can\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 5.8379, \"sentence_id\": 40, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 9098, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 14632, \"matter_id\": null, \"quote\": \"9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \\\"No Due Certificate\\\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \\\"No Due Certificate\\\".\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 3.6779, \"sentence_id\": 66, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14374, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 2.2,
+   "started_at": 1798149493.9088638
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"plain\", \"query\": \"no dues certificate absolute bar future claims termination obligation duty owed no-dues certificate absolute bar future claims\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:plain:0029\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"plain\", \"score\": 0.03333, \"source_end\": 51300, \"source_start\": 49300, \"source_version\": \"rag_plain\", \"text\": \" Railways after the final measurement is taken and provided that the contractor shall be debarred from disputing the correctness of the items covered by `No claim certificate' or demanding a reference to arbitration in respect thereof. There was some material to show that the certificate was given under coercion and duress. This Court following Reshmi Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.\\n\\n24. We thus find that the cases referred fall under two categories. The cases relied on by the appellant are of one category where the court after considering the facts, found that there was a full and final settlement resulting in accord and satisfaction, and there was no substance in the allegations of coercion/ undue influence. Consequently, this Court held that there could be no reference of any dispute to arbitration. The decisions in Nav Bharat and Nathani Steels are cases falling under this category where there were bilateral negotiated settlements of pending disputes, such settlements having been reduced to writing either in the presence of witnesses or otherwise. P.K. Ramaiah is a case where the contract was performed and there was a full and final settlement and satisfaction resulting in discharge of the contract. It also falls under this category. The cases relied on by the respondent fall under a different category where the court found some substance in the contention of the claimants that `no due/claim certificates', or `full and final settlement Discharge Vouchers' were insisted and taken (either in a printed format or otherwise) as a condition precedent for release of the admitted dues. Alternatively, they were cases where full and final discharge was alleged, but there were no documents confirming such discharge. Consequently, this Court held that the disputes were arbitrable. None of the three cases relied on by the app\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:plain:0005\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"plain\", \"score\": 0.03202, \"source_end\": 10500, \"source_start\": 8500, \"source_version\": \"rag_plain\", \"text\": \"ry notice and filing suit for recovery of the differential amount was barred by the principle of estoppel. On going through the entire materials including the oral and documentary evidence led in by both the parties and the judgment and decree of the trial Judge, we are unable to accept the only reasoning of the High Court in non-suiting the plaintiff. 5) It is true that when the final bill was submitted, the plaintiff had accepted the amount as mentioned in the final bill but \\\"under protest\\\". It is also the specific claim of the plaintiff that on the direction of the Department, it had performed additional work and hence entitled for additional amount/damages as per the terms of agreement. Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials.\\n\\n6) Before going into the factual matrix on this aspect, it is useful to refer the decisions of this Court relied on by Mr. Altaf Ahmed. In the case of Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors, (2004) 2 SSC 663, which relates to termination of a contract, one of the questions that arose for consideration was \\\"Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuance a `No Due Certificate' by the contractor, can any party to the contract raise any dispute for reference to arbitration? While answering the said issue this Court held:- \\\"27. Even when rights and obligations of the parties are worked out, the contract does not come to an end inter alia for the purpose of determination of the disputes arising thereunder, and, thus, the arbitration agreement can be invoked. Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in a case where a contractor has made huge investment, he cannot afford not to take from t\", \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:plain:0007\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"plain\", \"score\": 0.03202, \"source_end\": 13900, \"source_start\": 11900, \"source_version\": \"rag_plain\", \"text\": \"be required by the Railways, after the works are finally 9 measured up. The contractor shall be debarred from disputing the correctness of the items covered by `no-claim certificate' or demanding a reference to arbitration in respect thereof.\\\"\\n\\n17. A glance at the said clause will immediately indicate that a no-claim certificate is required to be submitted by a contractor once the works are finally measured up. In the instant case the work was yet to be completed and there is nothing to indicate that the works, as undertaken by the contractor, had been finally measured and on the basis of the same a no-claim certificate had been issued by the appellant. On the other hand, even the first arbitrator, who had been appointed, had come to a finding that no-claim certificate had been given under coercion and duress. It is the Division Bench of the Calcutta High Court which, for the first time, came to a conclusion that such no-claim certificate had not been submitted under coercion and duress.\\n\\n18. From the submissions made on behalf of the respective parties and in particular from the submissions made on behalf of the appellant, i",
+   "status": "ok",
+   "latency_ms": 18.0,
+   "started_at": 1798149493.9112449
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-efbf193a24e75f12\", \"sc-abaf0e20b5b849c1\", \"sc-d49d61fc4803b680\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374]], \"k\": 4, \"query\": \"no dues certificate absolute bar future claims termination obligation duty owed no-dues certificate absolute bar future claims\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 14961, \"matter_id\": null, \"quote\": \"(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \\\"No-claim Certificate\\\".\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 7.0875, \"sentence_id\": 67, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14633, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 49461, \"matter_id\": null, \"quote\": \"Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 6.5625, \"sentence_id\": 289, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 49278, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 13127, \"matter_id\": null, \"quote\": \"Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 6.5625, \"sentence_id\": 59, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 12883, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 15.7,
+   "started_at": 1798149493.9295099
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"plain\", \"query\": \"no dues certificate conditional limitation scope interpretation ambiguity no-dues certificate conditional or limited in scope\"}",
+   "output_json": "[{\"chunk_id\": \"sc-7d10951f74793108:plain:0024\", \"decision_date\": \"1990-09-19\", \"document_id\": \"sc-7d10951f74793108\", \"profile\": \"plain\", \"score\": 0.03333, \"source_end\": 42800, \"source_start\": 40800, \"source_version\": \"rag_plain\", \"text\": \"by the words which it has employed to effectuate the legislative intent.\\\" In our view, this principle applies here squarely. Indeed, even granting that the notification may be interpreted having regard to the past history and the possible intention of the Government while issuing the notification, the position of the assesses here is much stronger for, while in the reported case the State was trying only to effectuate the clear object of the notification, here it is not at all clear, for the reasons discussed above, that the State intended the exemption to be confined only to the cases covered by the subsidy/loan schemes prevalent earlier. The 1981 notification does not expressly, or (for the reasons discussed above) even by necessary implication, exclude \\\"traditional\\\" industries from its scope.\\n\\nSri Salve contends that, even if a lenient view is taken and a more liberal construction is sought to be placed on the notification, the best that could be said for the State would be that the notification was ambiguous. One could either say that the previous procedure and requirements prevalent for obtaining an exemption certificate were intended to be incorporated by the words requiring such a certificate (as suggested for the appellant or one could say, with equal plausibility, that the exemption certificate is to be based only on the conditions and requirements mentioned in the notification (as contended for by the assesses). In such a state of law, he contends, one can have regard to the conduct of the parties and how they understood the notification. His argument is that the State, by its conduct, had held out to the assessee that it would also be eligible for the exemption. In this context, he drew our attention to the following circumstance: (1) The M.P. Audhyogik Vikas Nigam, a State instrumen-\\n\\ntality, which was administering the notification issued, in November 1981, a pamphlet setting out the various incentives the State was offering for new industries proposed \", \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\"}, {\"chunk_id\": \"sc-7d10951f74793108:plain:0017\", \"decision_date\": \"1990-09-19\", \"document_id\": \"sc-7d10951f74793108\", \"profile\": \"plain\", \"score\": 0.03226, \"source_end\": 30900, \"source_start\": 28900, \"source_version\": \"rag_plain\", \"text\": \"ification. Prima facie, no. All the conditions for exemption have to be. and are, set out in the notification itself and all that the Director of Industries has to do is to satisfy himself that those conditions are fulfilled; he cannot travel beyond the terms of the notification. He can see whether the dealer falls under the description in column (1), whether he has set up a new industry in M.P. State, whether he has commenced production after 1.4.1981 and whether has opted for the deferment scheme. The condition about the dealer filing returns regularly would seem to be one under the purview of the sales Tax Officer rather than one under that of the Director of industries. If these conditions are fulfilled, the exemption certificate will have to be granted. That seems the straight and simple interpretation of the notification. But, it is said for the State, this is not the intendment or effect of the notification. It is said that the argument overlooks the reference in column (3) to the grant of an eligibility certificate by the Director of Industries. This is one of the important conditions for the grant of this exemption. It is pointed out, in this context, that there had been in force in the State, for several years past, a scheme of subsidy/loan. That scheme was also dependant on a certificate of the Director of Industries but that certificate could be denied to \\\"traditional industries\\\". It is argued that, since the notification does not set out the conditions on which, and the procedure in accordance with which the Director of Industries is to issue the eligibility certificate, that earlier scheme and procedure should be read into the notification. Sri Salve objected to this reading of the notification, infer alia, on the ground that the earlier scheme and the exemption now proposed are totally different in their object and scope and that, while the former scheme was intended as an incentive to any one who set up a new industry in the State so that \\\"traditiona\", \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\"}, {\"chunk_id\": \"sc-17f25b146e024a1d:plain:0005\", \"decision_date\": \"2018-09-07\", \"document_id\": \"sc-17f25b146e024a1d\", \"profile\": \"plain\", \"score\": 0.02905, \"source_end\": 10500, \"source_start\": 8500, \"source_version\": \"rag_plain\", \"text\": \" titles. According to one view, the headings might be treated as preambles to the provisions following them so as to be regarded as giving the key to opening the mind of the draftsman of the clauses arranged thereunder. According to the other view, resort to heading can only be taken when the enacting words are ambiguous. They cannot control the meaning of plain words but they may explain ambiguities. (See: Principles of Statutory Interpretation by Justice G.P. Singh, 9th Edn., 2004, pp.152,155). In our opinion, it is permissible to assign the heading or title of a section a limited role to play in the construction of statutes. They may be taken as very broad and general indicators of the nature of the subject-matter dealt with thereunder. The heading or title may also be taken as a condensed name assigned to indicate collectively the characteristics of the subject-matter dealt with by the enactment underneath; though the name would always be brief having its own limitations. In case of conflict between the plain language of the provision and the meaning of the heading or title, the heading or title would",
+   "status": "ok",
+   "latency_ms": 18.8,
+   "started_at": 1798149493.9453712
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-7d10951f74793108\", \"sc-17f25b146e024a1d\", \"sc-45e5c37cca63743f\", \"sc-dbf4fc5fb3102d53\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-efbf193a24e75f12\", 12883]], \"k\": 4, \"query\": \"no dues certificate conditional limitation scope interpretation ambiguity no-dues certificate conditional or limited in scope\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"2010-09-09\", \"document_id\": \"sc-45e5c37cca63743f\", \"end\": 58478, \"matter_id\": null, \"quote\": \"Recently, again Supreme Court in [Grasim Industries Ltd. v. Collector of Customs, Bombay], (2002) 4 SCC 297 has followed the same principle and observed: \\\"Where the words are clear and there is no obscurity, and there is no ambiguity and the intention of the legislature is clearly conveyed, there is no scope for Court to take upon itself the task of amending or altering the statutory provisions.\\\"\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 1.2419, \"sentence_id\": 318, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 58079, \"title\": \"Competition Commission Of India vs Steel Authority Of India & Anr\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"1991 AIR 772\", \"document_id\": \"sc-7d10951f74793108\", \"end\": 75854, \"matter_id\": null, \"quote\": \"In the interpretation we have placed on the notification, the 3/7/87 notification cannot be treated as one merely clarifying an ambiguity in the earlier one and hence capable of being retrospective: it enacts the rescission of the earlier exemption and, hence, can operate only prospectively.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 1.0397, \"sentence_id\": 430, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 75562, \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"2010-09-09\", \"document_id\": \"sc-45e5c37cca63743f\", \"end\": 66239, \"matter_id\": null, \"quote\": \"Finally, we see no ambiguity in the language of the provision, but even if, for the sake of argument, we assume that the provision is capable of two interpretations then we must accept the one which will fall in line with the legislative intent rather than the one which defeat the object of the Act.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 1.0397, \"sentence_id\": 369, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 65939, \"title\": \"Competition Commission Of India vs Steel Authority Of India & Anr\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"1991 AIR 772\", \"document_id\": \"sc-7d10951f74793108\", \"end\": 58944, \"matter_id\": null, \"quote\": \"The doctrine can be applied to limit the State to its own narrower interpretation in favour of the subject but not to claim its interpretation in its own favour as conclusive.\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 0.7318, \"sentence_id\": 346, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 58769, \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 31.4,
+   "started_at": 1798149493.964353
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"plain\", \"query\": \"performance breach evidence dispute interpretation contract obligation evidence of disputed performance or breach in Aster dispute\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:plain:0010\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"plain\", \"score\": 0.03333, \"source_end\": 19000, \"source_start\": 17000, \"source_version\": \"rag_plain\", \"text\": \" contract for it, solely governing their rights and liabilities. In such an event, as the original contract is extinguished by the substituted one, the arbitration clause of the original contract perishes with it. (v) Between the two extremes referred to in paras (c) and (d), are the cases where the contract may come to an end, on account of repudiation, frustration, breach etc. In these cases, it is the performance of the contract that has come to an end, but the contract is still in existence for certain limited purposes, in respect of disputes arising under it or in connection with it. When the contracts subsist 14 for certain purposes, the arbitration clauses in those contracts operate in respect of those purposes.\\n\\nThe principle stated in para (i) is now given statutory recognition in section 16(1)(a) of the Act. The principle in para (iii) has to be now read subject to section 16(1)(b) of the Act. The principles in paras (iv) and (v) are clear and continue to be applicable. The principle stated in para (ii) requires further elucidation with reference to contracts discharged by performance or accord and satisfaction.\\n\\n14. The decision in Kishorilal Gupta was followed and reiterated in several decisions including Naithani Jute Mills Ltd. vs. Khyaliram Jagannath (AIR 1968 SC 522), Damodar Valley Corporation vs. K. K. Kar [1974 ([1) SCC 141] and Indian Drugs & Pharmaceuticals Ltd. vs. Indo Swiss Synthetic Gem Manufacturing Co. Ltd.] (1996 (1) SCC 54). In Damodar Valley Corporation, this Court observed : \\\"A contract is the creature of an agreement between the parties and where the parties under the terms of the contract agree to incorporate an arbitration clause, that clause stands apart from the rights and obligations under that contract, as it has been incorporated with the object of providing a machinery for the settlement of disputes arising in relation to or in connection with that contract. The questions of unilateral repudiation of the rights and obligations\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:plain:0019\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"plain\", \"score\": 0.03252, \"source_end\": 34300, \"source_start\": 32300, \"source_version\": \"rag_plain\", \"text\": \"same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon. Consequently, any dispute raised by such party would be arbitrable.\\n\\n20. While discharge of contract by performance refers to fulfillment of the contract by performance of all the obligations in terms of the original contract, discharge by `accord and satisfaction' refers to the contract being discharged by reason of performance of certain substituted obligations. The agreement by which the original obligation is discharged is the accord, and the discharge of the substituted obligation is the satisfaction. A contract can be discharged by the same process which created it, that is by mutual agreement. A contract may be discharged by the parties to the original contract either by entering into a new contract in substitution of the original contract; or by acceptance of performance of modified obligations in lieu of the obligations stipulated in the contract. The classic definition of the term `accord and satisfaction' given by the Privy Council in Payana Reena Saminathan vs. Pana Lana Palaniappa - 41 IA 142 (reiterated in Kishorilal Gupta) is as under: \\\"The `receipt' given by the appellants and accepted by the respondent, and acted on by both parties proves conclusively that all the parties agreed to a settlement of all their existing disputes by the arrangement formulated in the `receipt'. It is a clear example of what used to be well known as common law pleading as `accord and satisfaction by a substituted agreement'. No matter what were the respective rights of the parties inter se they are abandoned in consideration of the acceptance by all of a new agreement. The consequence is that when such an accord and satisfaction takes place the prior rights of the parties are extinguished. They have in fact been exchanged for the new rights; and the new agreement becomes a new departure, and the rights of all the parties are fully represented by it.\\\"\\n\\n[Em\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-8fcec41b4f558d04:plain:0016\", \"decision_date\": \"1953-11-16\", \"document_id\": \"sc-8fcec41b4f558d04\", \"profile\": \"plain\", \"score\": 0.02921, \"source_end\": 29200, \"source_start\": 27200, \"source_version\": \"rag_plain\", \"text\": \"a contract for sale of land does not of itself create any interest in the property which is the subject-matter of the contract. The obligations of the parties to a contract for sale of land are, therefore, the same as in other ordinary contracts and consequendy there is no conceivable reason why the doctrine of frustration should not be applicable to contracts for sale of land in India. This contention of the Attorney General must, therefore, fail.\\n\\nWe now come to the last and most important point in this case which raises the question as to whether, as a result of the requisition orders, under which the lands comprised in the development scheme of the defendant company were requisitioned by Government, the contract of sale between the defendant company and the plaintiff's predecessor stood dissolved by frustration or in other words became impossible of performance.\\n\\nIt is well settled and not disputed before us that if and when there is frustration the dissolution of the contract occurs automatically. It does not depend, as does rescission of a contract on the ground of repudiation or breach, or on the",
+   "status": "ok",
+   "latency_ms": 14.1,
+   "started_at": 1798149493.9959428
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-8fcec41b4f558d04\", \"sc-f779aac6b4d00d4a\", \"sc-efbf193a24e75f12\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-efbf193a24e75f12\", 12883], [\"sc-45e5c37cca63743f\", 58079], [\"sc-7d10951f74793108\", 75562], [\"sc-45e5c37cca63743f\", 65939], [\"sc-7d10951f74793108\", 58769]], \"k\": 4, \"query\": \"performance breach evidence dispute interpretation contract obligation evidence of disputed performance or breach in Aster dispute\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"1962 AIR 1810\", \"document_id\": \"sc-f779aac6b4d00d4a\", \"end\": 44273, \"matter_id\": null, \"quote\": \"What has to be seen is whether it could be held on a reasonable interpretation of the contract, aided by such considerations as can legitimately be taken into account that the agreement of the parties was that it was not to be transferred.\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 6.714, \"sentence_id\": 266, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 44034, \"title\": \"Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 17231, \"matter_id\": null, \"quote\": \"(v) Between the two extremes referred to in paras (c) and (d), are the cases where the contract may come to an end, on account of repudiation, frustration, breach etc. In these cases, it is the performance of the contract that has come to an end, but the contract is still in existence for certain limited purposes, in respect of disputes arising under it or in connection with it.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 6.0376, \"sentence_id\": 103, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 16850, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"1962 AIR 1810\", \"document_id\": \"sc-f779aac6b4d00d4a\", \"end\": 34845, \"matter_id\": null, \"quote\": \"There is in law a clear distinction between assignment of rights under a contract by a party who has performed his obligations thereunder, and assignment of a claim for compensation which one party has against the other for breach of contract.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 5.2236, \"sentence_id\": 211, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 34602, \"title\": \"Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"1962 AIR 1810\", \"document_id\": \"sc-f779aac6b4d00d4a\", \"end\": 12466, \"matter_id\": null, \"quote\": \"But, in a situation where the parties are at one in asserting that they entered into a binding contract, but a difference has arisen between them whether there has been breach by one side or the other, or whether circumstances have arisen which have discharged one or both parties from further performance, such differences should%be regarded as differences which have arisen \\\"in respect of\\\" or \\\"with regard to\\\" or, \\\"under\\\" the contract, and an arbitration clause which.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 4.9753, \"sentence_id\": 70, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 11996, \"title\": \"Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 15.1,
+   "started_at": 1798149494.0102832
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:follow_citations",
+   "input_json": "{\"document_id\": \"sc-efbf193a24e75f12\"}",
+   "output_json": "[{\"cited\": \"Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors\", \"in_library\": true, \"reporter\": \"(2004) 2 SSC 663\", \"resolved_document_id\": \"sc-d49d61fc4803b680\", \"sentence_ids\": [40]}, {\"cited\": \"Ambica Construction vs. Union of India\", \"in_library\": false, \"reporter\": \"(2006) 13 SCC 475\", \"resolved_document_id\": null, \"sentence_ids\": [49]}, {\"cited\": \"National Insurance Company Limited vs. Boghara Polyfab Private Ltd.\", \"in_library\": true, \"reporter\": \"(2009) 1 SCC 267\", \"resolved_document_id\": \"sc-ab2a746e4d3deaf9\", \"sentence_ids\": [61]}]",
+   "status": "ok",
+   "latency_ms": 3.2,
+   "started_at": 1798149494.025495
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-d49d61fc4803b680\", \"sc-ab2a746e4d3deaf9\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-efbf193a24e75f12\", 12883], [\"sc-45e5c37cca63743f\", 58079], [\"sc-7d10951f74793108\", 75562], [\"sc-45e5c37cca63743f\", 65939], [\"sc-7d10951f74793108\", 58769], [\"sc-f779aac6b4d00d4a\", 44034], [\"sc-ab2a746e4d3deaf9\", 16850], [\"sc-f779aac6b4d00d4a\", 34602], [\"sc-f779aac6b4d00d4a\", 11996]], \"k\": 6, \"query\": \"A no-dues certificate always ends any further payment claim.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 31358, \"matter_id\": null, \"quote\": \"Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.8305, \"sentence_id\": 181, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 30904, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 50612, \"matter_id\": null, \"quote\": \"The cases relied on by the respondent fall under a different category where the court found some substance in the contention of the claimants that no due/claim certificates', or full and final settlement Discharge Vouchers' were insisted and taken (either in a printed format or\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.0658, \"sentence_id\": 296, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 50334, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 58208, \"matter_id\": null, \"quote\": \"But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.0658, \"sentence_id\": 344, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 57821, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 19114, \"matter_id\": null, \"quote\": \"It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.9517, \"sentence_id\": 110, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 18841, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 5598, \"matter_id\": null, \"quote\": \"The appellant herein thereafter discussed the matter at the company level and in its proceedings it was recorded: \\\"4.0 In case of M/s. Reshmi Constructions, Trivandrum Kerala (1(c) above) and M/s. C.S. Prakash, (1(d) above) of Perumbavoor, Kerala, the total payment for the works done were effected, the final bills have been settled without protest and the no-dues certificate in the standard proforma have been submitted by the contractors.\", \"ref\": \"\", \"role\": \"FAC\", \"score\": 2.126, \"sentence_id\": 35, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 5156, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 8881, \"matter_id\": null, \"quote\": \"This is further followed up by your client receiving the security deposit released on 21.1.92; that is after the expiry of the stipulated period reckoned from the date when the contract came to an end.\", \"ref\": \"\", \"role\": \"FAC\", \"score\": 1.9742, \"sentence_id\": 60, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 8680, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 8.2,
+   "started_at": 1798149494.0287719
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"plain\", \"query\": \"A no-dues certificate  ends any further payment claim.\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:plain:0027\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"plain\", \"score\": 0.03333, \"source_end\": 47900, \"source_start\": 45900, \"source_version\": \"rag_plain\", \"text\": \"payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable. Jayesh Engineering Works did not refer to Kishorilal Gupta, Nav Bharat Builders, P.K. Ramaiah or Nathani Steels..\\n\\n23.4) In Reshmi Constructions, the employer prepared a final bill and forwarded the same along with a `No-Demand Certificate' in printed format confirming that it had no claims. The contractor signed the no-demand certificate and submitted it. But on the same day, the contractor also wrote a letter to the employer stating that it had issued the said certificate in view of a threat that until the said document was executed, payment of the bill will not be released. In those circumstances, after considering P. K. Ramaiah and Nathani Steels, this Court held : \\\"26. .. The conduct of the parties as evidenced in their letters, as noticed hereinbefore, clearly goes to show that not only the final bill submitted by the respondent was rejected but another final bill was prepared with a printed format that a \\\"No-Demand Certificate\\\"\\n\\nhas been executed as otherwise the final bill would not be paid. The respondent herein, as noticed hereinbefore, categorically stated in its letter dated 20.12.1990 as to under what circumstances they were compelled to sign the said printed letter. It appears from the appendix appended to the judgment of the learned trial Judge that the said letter was filed even before the trial court. It is, therefore, not a case whether the respondent's assertion of \\\"under influence or coercion\\\" can be said to have been taken by way of an afterthought.\\n\\n27. Even when rights and obligations of the parties are worked out, the contract does not come to an end inter alia for the purpose of determination of the disputes arising thereunder, and, thus, the\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:plain:0001\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"plain\", \"score\": 0.03279, \"source_end\": 3700, \"source_start\": 1700, \"source_version\": \"rag_plain\", \"text\": \"ERTIFICATE Name of package : Earth filling in Temporary Township Part \\u0016 II Letter of award : LOA No. KYM/CS/89/022/NIT- 005/LOA-065 dated 19.3.90 Name of the Contractor : Reshmi Construction, T.C. 4/1298, Keston Road, Kowdiar, P.O. Trivandrum \\u0016 3 1. This is to certify that we have received all payment in full and final settlement of the supplied and services rendered and/ or all work performed by us in respect of the above referred LOA/ Contract and we have no other claims whatsoever final or otherwise outstanding against NTPC. We further confirm that we shall have no claim/ demands in future in respect of this contract of whatsoever nature, final or otherwise.\\\" 2. We would now request you to please release our security deposit/ contract performance Guarantee.\\\"\\n\\nHowever, on the same day a letter dated 20-12-1990 was written by the respondent to the appellant stating: \\\"We have completed the aforementioned work in the Kayamkulam Super Thermal Power Project's temporary township area at Nangiarkulangara by the end of November 1990 itself. We had submitted a pre-final bill in November itself but the authorities denied the bill and insisted final bill. But when the alleged final bill was prepared the authorities insisted that a \\\"No Demand Certificate\\\" should be executed by us in favour of the Corporation. They served us with a printed specimen of the document and insisted that it should be typed in our own letterhead and submitted to the N.T.P.C. We refused to submit such a document. But the authorities of N.T.P.C. threatened that unless and until we execute the said document in favour of the Corporation, the N.T.P.C. would not effect payment of our bill. More than six lakhs of Rupees is pending for payment vide the alleged final bill. We have incurred huge losses in the execution of the work purely due to the latches and lapses of the corporation. More over lakhs and lakhs of rupees has to be paid to our Bankers, creditors suppliers, workers, truck owners etc. etc. Under\", \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:plain:0008\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"plain\", \"score\": 0.03083, \"source_end\": 15600, \"source_start\": 13600, \"source_version\": \"rag_plain\", \"text\": \"aterials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\\\"\\n\\n8) In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:- 10 \\\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed. If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agre",
+   "status": "ok",
+   "latency_ms": 12.7,
+   "started_at": 1798149494.037129
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": \"limits\", \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-efbf193a24e75f12\", \"sc-7d10951f74793108\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-efbf193a24e75f12\", 12883], [\"sc-45e5c37cca63743f\", 58079], [\"sc-7d10951f74793108\", 75562], [\"sc-45e5c37cca63743f\", 65939], [\"sc-7d10951f74793108\", 58769], [\"sc-f779aac6b4d00d4a\", 44034], [\"sc-ab2a746e4d3deaf9\", 16850], [\"sc-f779aac6b4d00d4a\", 34602], [\"sc-f779aac6b4d00d4a\", 11996], [\"sc-ab2a746e4d3deaf9\", 30904], [\"sc-ab2a746e4d3deaf9\", 50334], [\"sc-ab2a746e4d3deaf9\", 57821], [\"sc-d49d61fc4803b680\", 18841], [\"sc-d49d61fc4803b680\", 5156], [\"sc-d49d61fc4803b680\", 8680]], \"k\": 3, \"query\": \"A no-dues certificate  ends any further payment claim.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 52411, \"matter_id\": null, \"quote\": \"true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.9585, \"sentence_id\": 306, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 52000, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"1991 AIR 772\", \"document_id\": \"sc-7d10951f74793108\", \"end\": 44642, \"matter_id\": null, \"quote\": \"Secondly, the attempt of the State to read a further condition into the notification excluding \\\"traditional industries\\\" from the exemption is based on the words which require that the Director of Industries should grant a certificate (a) that the dealer is entitled to claim the exemption and (b) that he has not opted for the scheme of deferring the payment of tax under the rules framed for the purpose.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.2646, \"sentence_id\": 255, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 44237, \"title\": \"State Of Madhya Pradesh And Anr vs G.S. Dall And Flour Mills\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 45830, \"matter_id\": null, \"quote\": \"This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 3.04, \"sentence_id\": 265, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 45420, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 17.7,
+   "started_at": 1798149494.0500436
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"plain\", \"query\": \"A no-dues certificate  ends any further payment claim.\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:plain:0027\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"plain\", \"score\": 0.03333, \"source_end\": 47900, \"source_start\": 45900, \"source_version\": \"rag_plain\", \"text\": \"payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable. Jayesh Engineering Works did not refer to Kishorilal Gupta, Nav Bharat Builders, P.K. Ramaiah or Nathani Steels..\\n\\n23.4) In Reshmi Constructions, the employer prepared a final bill and forwarded the same along with a `No-Demand Certificate' in printed format confirming that it had no claims. The contractor signed the no-demand certificate and submitted it. But on the same day, the contractor also wrote a letter to the employer stating that it had issued the said certificate in view of a threat that until the said document was executed, payment of the bill will not be released. In those circumstances, after considering P. K. Ramaiah and Nathani Steels, this Court held : \\\"26. .. The conduct of the parties as evidenced in their letters, as noticed hereinbefore, clearly goes to show that not only the final bill submitted by the respondent was rejected but another final bill was prepared with a printed format that a \\\"No-Demand Certificate\\\"\\n\\nhas been executed as otherwise the final bill would not be paid. The respondent herein, as noticed hereinbefore, categorically stated in its letter dated 20.12.1990 as to under what circumstances they were compelled to sign the said printed letter. It appears from the appendix appended to the judgment of the learned trial Judge that the said letter was filed even before the trial court. It is, therefore, not a case whether the respondent's assertion of \\\"under influence or coercion\\\" can be said to have been taken by way of an afterthought.\\n\\n27. Even when rights and obligations of the parties are worked out, the contract does not come to an end inter alia for the purpose of determination of the disputes arising thereunder, and, thus, the\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:plain:0001\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"plain\", \"score\": 0.03279, \"source_end\": 3700, \"source_start\": 1700, \"source_version\": \"rag_plain\", \"text\": \"ERTIFICATE Name of package : Earth filling in Temporary Township Part \\u0016 II Letter of award : LOA No. KYM/CS/89/022/NIT- 005/LOA-065 dated 19.3.90 Name of the Contractor : Reshmi Construction, T.C. 4/1298, Keston Road, Kowdiar, P.O. Trivandrum \\u0016 3 1. This is to certify that we have received all payment in full and final settlement of the supplied and services rendered and/ or all work performed by us in respect of the above referred LOA/ Contract and we have no other claims whatsoever final or otherwise outstanding against NTPC. We further confirm that we shall have no claim/ demands in future in respect of this contract of whatsoever nature, final or otherwise.\\\" 2. We would now request you to please release our security deposit/ contract performance Guarantee.\\\"\\n\\nHowever, on the same day a letter dated 20-12-1990 was written by the respondent to the appellant stating: \\\"We have completed the aforementioned work in the Kayamkulam Super Thermal Power Project's temporary township area at Nangiarkulangara by the end of November 1990 itself. We had submitted a pre-final bill in November itself but the authorities denied the bill and insisted final bill. But when the alleged final bill was prepared the authorities insisted that a \\\"No Demand Certificate\\\" should be executed by us in favour of the Corporation. They served us with a printed specimen of the document and insisted that it should be typed in our own letterhead and submitted to the N.T.P.C. We refused to submit such a document. But the authorities of N.T.P.C. threatened that unless and until we execute the said document in favour of the Corporation, the N.T.P.C. would not effect payment of our bill. More than six lakhs of Rupees is pending for payment vide the alleged final bill. We have incurred huge losses in the execution of the work purely due to the latches and lapses of the corporation. More over lakhs and lakhs of rupees has to be paid to our Bankers, creditors suppliers, workers, truck owners etc. etc. Under\", \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:plain:0008\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"plain\", \"score\": 0.03083, \"source_end\": 15600, \"source_start\": 13600, \"source_version\": \"rag_plain\", \"text\": \"aterials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\\\"\\n\\n8) In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:- 10 \\\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed. If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agre",
+   "status": "ok",
+   "latency_ms": 12.5,
+   "started_at": 1798149494.0679042
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": \"holds\", \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-efbf193a24e75f12\", \"sc-7d10951f74793108\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-efbf193a24e75f12\", 12883], [\"sc-45e5c37cca63743f\", 58079], [\"sc-7d10951f74793108\", 75562], [\"sc-45e5c37cca63743f\", 65939], [\"sc-7d10951f74793108\", 58769], [\"sc-f779aac6b4d00d4a\", 44034], [\"sc-ab2a746e4d3deaf9\", 16850], [\"sc-f779aac6b4d00d4a\", 34602], [\"sc-f779aac6b4d00d4a\", 11996], [\"sc-ab2a746e4d3deaf9\", 30904], [\"sc-ab2a746e4d3deaf9\", 50334], [\"sc-ab2a746e4d3deaf9\", 57821], [\"sc-d49d61fc4803b680\", 18841], [\"sc-d49d61fc4803b680\", 5156], [\"sc-d49d61fc4803b680\", 8680], [\"sc-ab2a746e4d3deaf9\", 52000], [\"sc-7d10951f74793108\", 44237], [\"sc-ab2a746e4d3deaf9\", 45420]], \"k\": 3, \"query\": \"A no-dues certificate  ends any further payment claim.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 41643, \"matter_id\": null, \"quote\": \"In P. K. Ramaiah, the Court was satisfied that there was a voluntary acceptance of the measurements and full and final payment of the amount found due, resulting in discharge of the contract, leaving no outstanding claim or pending dispute.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 8.1457, \"sentence_id\": 243, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 41403, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 61623, \"matter_id\": null, \"quote\": \"(iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 2.9092, \"sentence_id\": 368, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 61511, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 17.7,
+   "started_at": 1798149494.0806105
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A no-dues certificate always ends any further payment claim.\", \"evidence\": [\"E24\", \"E4\", \"E5\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.14, \"drops_condition\": true, \"evidence_has_exception\": true, \"model_verdict\": \"not_called\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.67, \"spans_exact\": true, \"status\": \"contradicted\", \"universal_claim\": true, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798149513.2574093
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A no-dues certificate does not always end further payment claims; genuine claims may still exist.\", \"evidence\": [\"E4\", \"E5\", \"E1\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": true, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.67, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798149516.9258227
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"plain\", \"query\": \"A no-dues certificate  ends any further payment claim.\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:plain:0027\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"plain\", \"score\": 0.03333, \"source_end\": 47900, \"source_start\": 45900, \"source_version\": \"rag_plain\", \"text\": \"payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable. Jayesh Engineering Works did not refer to Kishorilal Gupta, Nav Bharat Builders, P.K. Ramaiah or Nathani Steels..\\n\\n23.4) In Reshmi Constructions, the employer prepared a final bill and forwarded the same along with a `No-Demand Certificate' in printed format confirming that it had no claims. The contractor signed the no-demand certificate and submitted it. But on the same day, the contractor also wrote a letter to the employer stating that it had issued the said certificate in view of a threat that until the said document was executed, payment of the bill will not be released. In those circumstances, after considering P. K. Ramaiah and Nathani Steels, this Court held : \\\"26. .. The conduct of the parties as evidenced in their letters, as noticed hereinbefore, clearly goes to show that not only the final bill submitted by the respondent was rejected but another final bill was prepared with a printed format that a \\\"No-Demand Certificate\\\"\\n\\nhas been executed as otherwise the final bill would not be paid. The respondent herein, as noticed hereinbefore, categorically stated in its letter dated 20.12.1990 as to under what circumstances they were compelled to sign the said printed letter. It appears from the appendix appended to the judgment of the learned trial Judge that the said letter was filed even before the trial court. It is, therefore, not a case whether the respondent's assertion of \\\"under influence or coercion\\\" can be said to have been taken by way of an afterthought.\\n\\n27. Even when rights and obligations of the parties are worked out, the contract does not come to an end inter alia for the purpose of determination of the disputes arising thereunder, and, thus, the\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:plain:0001\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"plain\", \"score\": 0.03279, \"source_end\": 3700, \"source_start\": 1700, \"source_version\": \"rag_plain\", \"text\": \"ERTIFICATE Name of package : Earth filling in Temporary Township Part \\u0016 II Letter of award : LOA No. KYM/CS/89/022/NIT- 005/LOA-065 dated 19.3.90 Name of the Contractor : Reshmi Construction, T.C. 4/1298, Keston Road, Kowdiar, P.O. Trivandrum \\u0016 3 1. This is to certify that we have received all payment in full and final settlement of the supplied and services rendered and/ or all work performed by us in respect of the above referred LOA/ Contract and we have no other claims whatsoever final or otherwise outstanding against NTPC. We further confirm that we shall have no claim/ demands in future in respect of this contract of whatsoever nature, final or otherwise.\\\" 2. We would now request you to please release our security deposit/ contract performance Guarantee.\\\"\\n\\nHowever, on the same day a letter dated 20-12-1990 was written by the respondent to the appellant stating: \\\"We have completed the aforementioned work in the Kayamkulam Super Thermal Power Project's temporary township area at Nangiarkulangara by the end of November 1990 itself. We had submitted a pre-final bill in November itself but the authorities denied the bill and insisted final bill. But when the alleged final bill was prepared the authorities insisted that a \\\"No Demand Certificate\\\" should be executed by us in favour of the Corporation. They served us with a printed specimen of the document and insisted that it should be typed in our own letterhead and submitted to the N.T.P.C. We refused to submit such a document. But the authorities of N.T.P.C. threatened that unless and until we execute the said document in favour of the Corporation, the N.T.P.C. would not effect payment of our bill. More than six lakhs of Rupees is pending for payment vide the alleged final bill. We have incurred huge losses in the execution of the work purely due to the latches and lapses of the corporation. More over lakhs and lakhs of rupees has to be paid to our Bankers, creditors suppliers, workers, truck owners etc. etc. Under\", \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\"}, {\"chunk_id\": \"sc-efbf193a24e75f12:plain:0008\", \"decision_date\": \"2011-01-14\", \"document_id\": \"sc-efbf193a24e75f12\", \"profile\": \"plain\", \"score\": 0.03083, \"source_end\": 15600, \"source_start\": 13600, \"source_version\": \"rag_plain\", \"text\": \"aterials on record that in the instant case the appellant also has a genuine claim which was considered in great detail by the arbitrator who was none other than the counsel of the respondent Railways.\\\"\\n\\n8) In National Insurance Company Limited vs. Boghara Polyfab Private Ltd., (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration. The following conclusion in para 26 is relevant:- 10 \\\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed. If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agre",
+   "status": "ok",
+   "latency_ms": 21.9,
+   "started_at": 1798149516.9259272
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": \"holds\", \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-efbf193a24e75f12\", \"sc-7d10951f74793108\"], \"exclude\": [[\"sc-efbf193a24e75f12\", 14966], [\"sc-efbf193a24e75f12\", 9098], [\"sc-efbf193a24e75f12\", 14374], [\"sc-efbf193a24e75f12\", 14633], [\"sc-ab2a746e4d3deaf9\", 49278], [\"sc-efbf193a24e75f12\", 12883], [\"sc-45e5c37cca63743f\", 58079], [\"sc-7d10951f74793108\", 75562], [\"sc-45e5c37cca63743f\", 65939], [\"sc-7d10951f74793108\", 58769], [\"sc-f779aac6b4d00d4a\", 44034], [\"sc-ab2a746e4d3deaf9\", 16850], [\"sc-f779aac6b4d00d4a\", 34602], [\"sc-f779aac6b4d00d4a\", 11996], [\"sc-ab2a746e4d3deaf9\", 30904], [\"sc-ab2a746e4d3deaf9\", 50334], [\"sc-ab2a746e4d3deaf9\", 57821], [\"sc-d49d61fc4803b680\", 18841], [\"sc-d49d61fc4803b680\", 5156], [\"sc-d49d61fc4803b680\", 8680], [\"sc-ab2a746e4d3deaf9\", 52000], [\"sc-7d10951f74793108\", 44237], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 41403], [\"sc-ab2a746e4d3deaf9\", 61511]], \"k\": 4, \"query\": \"A no-dues certificate  ends any further payment claim.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 45173, \"matter_id\": null, \"quote\": \"It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment gets weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable.\\\"\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.6121, \"sentence_id\": 262, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 44898, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 57117, \"matter_id\": null, \"quote\": \"26. Obtaining of undated receipts-in-advance in regard to regular/routine payments by government departments and corporate sector is an accepted practice which has come to stay due to administrative exigencies and accounting necessities.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 2.5545, \"sentence_id\": 336, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 56880, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 65677, \"matter_id\": null, \"quote\": \"Therefore, at the time of signing the voucher by the respondent and at the time of delivery of voucher by the respondent to the appellant, the contents of the voucher that the said amount had been received, that such amount had been received in full and final settlement of all claims, and that in consideration of such payment, the company was absolved from any further liability, are all false and not supported by consideration.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 2.5076, \"sentence_id\": 401, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 65246, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 19411, \"matter_id\": null, \"quote\": \"[Emphasis supplied] This aspect of the matter has also been considered in Jayesh Engineerng Works (supra) wherein following L.K. Ahuja (supra) it was held: \\\"Whether any amount is due to be paid and how far the claim made by the appellant is tenable are matters to be considered by the arbitrator.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.456, \"sentence_id\": 111, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 19115, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 15.2,
+   "started_at": 1798149516.947966
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A no-dues certificate ends any further payment claim if issued by a party confirming full payment and no outstanding claims.\", \"evidence\": [\"E15\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": false, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.82, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798149531.668902
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A no-dues certificate does not automatically end claims if the State interprets it in its own favour.\", \"evidence\": [\"E10\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": false, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.56, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798149533.3519316
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "investigation_done",
+   "input_json": "{\"question\": \"Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute.\", \"strategy\": \"adversarial\"}",
+   "output_json": "{\"published\": 3, \"reopened\": [{\"findings_after\": 3, \"findings_before\": 1, \"new_passages\": 4, \"why\": \"nothing yet shows when the proposition holds\"}], \"stop\": \"reopened once; both directions examined\", \"withheld\": 1}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798149533.3523695
+  }
+ ],
+ "llm_log": [
+  {
+   "purpose": "issue_planner",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 124,
+   "output_tokens": 111,
+   "latency_ms": 12474.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "You are a legal researcher. Break the question into at most 3 distinct issues to search in a judgment library. Include one issue that looks for the strongest contrary position. Each query is 5 to 12 legal keywords, no names of the parties. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster’s dispute."
+    }
+   ],
+   "output": "{\"issues\": [\n  {\"issue\": \"no-dues certificate absolute bar future claims\", \"query\": \"no dues certificate absolute bar future claims termination obligation duty owed\", \"contrary\": false},\n  {\"issue\": \"no-dues certificate conditional or limited in scope\", \"query\": \"no dues certificate conditional limitation scope interpretation ambiguity\", \"contrary\": true},\n  {\"issue\": \"evidence of disputed performance or breach in Aster dispute\", \"query\": \"performance breach evidence dispute interpretation contract obligation\", \"contrary\": false}\n]}"
+  },
+  {
+   "purpose": "finding_writer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 788,
+   "output_tokens": 91,
+   "latency_ms": 19157.5,
+   "input": [
+    {
+     "role": "system",
+     "content": "You write research findings from numbered passages only. Each finding is one careful sentence under 30 words, says what the court held or what was argued, keeps conditions such as 'if established', and lists the passage ids that support it. stance compares the finding with the proposition: supports (says the same), opposes (says it is wrong) or qualifies (true only under a condition). Cover both sides if the passages do. Do not use outside knowledge. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Proposition: A no-dues certificate always ends any further payment claim.\n\nPassages:\n[E24] (National Insurance Co. Ltd, court's reasoning) In P. K. Ramaiah, the Court was satisfied that there was a voluntary acceptance of the measurements and full and final payment of the amount found due, resulting in discharge of the contract, leaving no outstanding claim or pending dispute.\n[E4] (R.L. Kalathia & Co, court's reasoning) (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".\n[E11] (Khardah Company Ltd, court's reasoning) What has to be seen is whether it could be held on a reasonable interpretation of the contract, aided by such considerations as can legitimately be taken into account that the agreement of the parties was that it was not to be transferred.\n[E22] (State Of Madhya Pradesh And Anr, court's reasoning) Secondly, the attempt of the State to read a further condition into the notification excluding \"traditional industries\" from the exemption is based on the words which require that the Director of Industries should grant a certificate (a) that the dealer is entitled to claim the exemption and (b) that he has not opted for the scheme of ...\n[E18] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable.\n[E7] (Competition Commission Of India, court's reasoning) Recently, again Supreme Court in [Grasim Industries Ltd. v. Collector of Customs, Bombay], (2002) 4 SCC 297 has followed the same principle and observed: \"Where the words are clear and there is no obscurity, and there is no ambiguity and the intention of the legislature is clearly conveyed, there is no scope for Court to take upon itself ...\n[E5] (National Insurance Co. Ltd, earlier case relied on) Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.\n[E1] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by ...\n[E13] (Khardah Company Ltd, court's reasoning) There is in law a clear distinction between assignment of rights under a contract by a party who has performed his obligations thereunder, and assignment of a claim for compensation which one party has against the other for breach of contract."
+    }
+   ],
+   "output": "{\"findings\": [{\"claim\": \"A no-dues certificate always ends any further payment claim\", \"ids\": [\"E24\", \"E4\", \"E5\"], \"stance\": \"opposes\"}, {\"claim\": \"A no-dues certificate does not always end further payment claims; genuine claims may still exist\", \"ids\": [\"E4\", \"E5\", \"E1\"], \"stance\": \"supports\"}]}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 281,
+   "output_tokens": 8,
+   "latency_ms": 3667.9,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E4] (R.L. Kalathia & Co, court's reasoning) (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".\n[E5] (National Insurance Co. Ltd, earlier case relied on) Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.\n[E1] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.\n\nClaim: A no-dues certificate does not always end further payment claims; genuine claims may still exist."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "finding_writer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 270,
+   "output_tokens": 89,
+   "latency_ms": 12286.1,
+   "input": [
+    {
+     "role": "system",
+     "content": "You write research findings from numbered passages only. Each finding is one careful sentence under 30 words, says what the court held or what was argued, keeps conditions such as 'if established', and lists the passage ids that support it. stance compares the finding with the proposition: supports (says the same), opposes (says it is wrong) or qualifies (true only under a condition). Cover both sides if the passages do. Do not use outside knowledge. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Proposition: A no-dues certificate always ends any further payment claim. Focus: under what conditions is this true?\n\nPassages:\n[E15] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the ...\n[E10] (State Of Madhya Pradesh And Anr, court's reasoning) The doctrine can be applied to limit the State to its own narrower interpretation in favour of the subject but not to claim its interpretation in its own favour as conclusive."
+    }
+   ],
+   "output": "{\"findings\": [{\"claim\": \"A no-dues certificate ends any further payment claim if issued by a party confirming full payment and no outstanding claims.\", \"ids\": [\"E15\"], \"stance\": \"supports\"}, {\"claim\": \"A no-dues certificate does not automatically end claims if the State interprets it in its own favour.\", \"ids\": [\"E10\"], \"stance\": \"opposes\"}]}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 163,
+   "output_tokens": 8,
+   "latency_ms": 2418.1,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E15] (National Insurance Co. Ltd, court's reasoning) Similarly, where one of the parties to the contract issues a full and final discharge voucher (or no due certificate as the case may be) confirming that he has received the payment in full and final satisfaction of all claims, and he has no outstanding claim, that amounts to discharge of the contract by acceptance of performance and the party issuing the discharge voucher/certificate cannot thereafter make any fresh claim or revive any settled claim.\n\nClaim: A no-dues certificate ends any further payment claim if issued by a party confirming full payment and no outstanding claims."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 113,
+   "output_tokens": 8,
+   "latency_ms": 1682.5,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E10] (State Of Madhya Pradesh And Anr, court's reasoning) The doctrine can be applied to limit the State to its own narrower interpretation in favour of the subject but not to claim its interpretation in its own favour as conclusive.\n\nClaim: A no-dues certificate does not automatically end claims if the State interprets it in its own favour."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  }
+ ]
+}

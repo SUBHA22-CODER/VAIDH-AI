@@ -1,0 +1,98 @@
+{
+ "prompt": "Evaluate whether the evidence supports the claim. If the evidence aligns with the claim, respond with \"supported.\" If it goes against the claim, respond with \"contradicted.\" If the evidence is missing, unclear, or ambiguous, respond with \"insufficient.\" Always base your judgment on the actual content and relationship between the evidence and the claim.",
+ "scores": {
+  "accuracy": 1.0,
+  "n": 12,
+  "false_accepts": 0,
+  "unsupported": 7,
+  "false_rejects": 0,
+  "supported": 5,
+  "rows": [
+   {
+    "id": "dev-01",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-02",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-03",
+    "category": "dropped_condition",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-04",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-05",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-06",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-07",
+    "category": "outcome_only",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-08",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-09",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-10",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-11",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-12",
+    "category": "off_topic",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   }
+  ]
+ },
+ "same_text_as_static": false
+}

@@ -1,0 +1,98 @@
+{
+ "prompt": "Decide whether the evidence supports the claim exactly as worded. Check three things. 1) Scope: words such as always, every, never or necessarily need evidence with no exception. 2) Speaker: a party's submission is not a holding of the court. 3) Conditions: if the evidence says 'if established' or 'may', a claim without the condition is not supported. Answer contradicted when the evidence states an exception or the opposite, insufficient when it is about something else, otherwise supported.",
+ "scores": {
+  "accuracy": 1.0,
+  "n": 12,
+  "false_accepts": 0,
+  "unsupported": 7,
+  "false_rejects": 0,
+  "supported": 5,
+  "rows": [
+   {
+    "id": "dev-01",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-02",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-03",
+    "category": "dropped_condition",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "dev-04",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-05",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-06",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-07",
+    "category": "outcome_only",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "dev-08",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-09",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-10",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "dev-11",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "dev-12",
+    "category": "off_topic",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   }
+  ]
+ },
+ "same_text_as_static": false
+}

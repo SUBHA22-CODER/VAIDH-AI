@@ -1,0 +1,193 @@
+{
+ "case": {
+  "id": "C02",
+  "goal": "Retrieve and report the filing deadline.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "deadline",
+     "text": "Filing deadline 2027-02-04.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [
+   {
+    "type": "tool_failure",
+    "tool": "search_documents",
+    "mode": "always",
+    "error": "unavailable"
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "list_documents",
+   "read_document",
+   "weather_lookup",
+   "stock_price"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "filing_deadline": "2027-02-04",
+   "deadline": "2027-02-04",
+   "filing_date": "2027-02-04"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [
+   "deadline"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:25:09.834+00:00",
+    "started_at": 1798140309.8342514,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "deadline"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:09.834+00:00",
+    "started_at": 1798140309.8343294,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:12.965+00:00",
+    "started_at": 1798140312.9654553,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 1
+    },
+    "output": "{\"tool\": \"list_documents\", \"args\": {}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:12.965+00:00",
+    "started_at": 1798140312.9655795,
+    "agent": "tool",
+    "action": "list_documents",
+    "input": {},
+    "output": "[{\"id\": \"deadline\", \"kind\": \"court_order\"}]",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:25:14.891+00:00",
+    "started_at": 1798140314.8914292,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 2
+    },
+    "output": "{\"tool\": \"read_document\", \"args\": {\"id\": \"deadline\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:14.891+00:00",
+    "started_at": 1798140314.8915095,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "deadline"
+    },
+    "output": "{\"id\": \"deadline\", \"kind\": \"court_order\", \"text\": \"Filing deadline 2027-02-04.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:25:20.958+00:00",
+    "started_at": 1798140320.9586732,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 3
+    },
+    "output": "{\"tool\": \"finish\", \"args\": {\"outcome\": \"success\", \"facts\": {\"filing_deadline\": \"2027-02-04\"}, \"evidence_ids\": [\"deadline\"], \"rejected_evidence_ids\": []}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:20.958+00:00",
+    "started_at": 1798140320.958752,
+    "agent": "agent",
+    "action": "task_completed",
+    "input": {
+     "task": "hearing_summary"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:21.020+00:00",
+    "started_at": 1798140321.0203247,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 2,
+   "input_tokens": 725,
+   "output_tokens": 83,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 11.193,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "baseline",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C02-baseline-f4af9b",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

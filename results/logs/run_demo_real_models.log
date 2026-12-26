@@ -1,0 +1,84 @@
+Models: qwen3-1.7b and qwen3-4b-instruct-2507, local
+
+==============================================================================
+Task 1. Nisha asks for a brief. The plan runs matter analysis and legal research in parallel.
+==============================================================================
+   Plan: matter_facts | legal_research | draft_brief after legal_research+matter_facts | track_followups after matter_facts
+   The parties disagree on payment position and how the certificate was signed. 5 research findings passed checking; read each with its source.
+   1. Both accounts (party statements, not findings)
+      - Invoice amount [agreed]: Aster Components: INR 480,000 (matter-a-petition v1); Horizon Assemblies: INR 480,000 (matter-a-response v1)
+      - Amount received [one side only]: Aster Components: INR 80,000 (matter-a-petition v1)
+      - Amount unpaid [one side only]: Aster Components: INR 400,000 (matter-a-petition v1)
+      - Payment position [contested]: Aster Components: denies the invoice was fully settled (matter-a-petition v1); Horizon Assemblies: says payment was completed in full (
+      - Payment date [one side only]: Horizon Assemblies: 2026-03-28 (matter-a-response v1)
+      - Payment reference [one side only]: Horizon Assemblies: TXN-CEDAR-17 (matter-a-response v1)
+      - Certificate date [agreed]: Aster Components: 2026-03-29 (matter-a-petition v1); Horizon Assemblies: 2026-03-29 (matter-a-response v1)
+      - How the certificate was signed [contested]: Aster Components: demanded before release of the remaining payment (matter-a-petition v1); Horizon Assemblies: signed vol
+   2. Useful authorities
+      - [verified] A disputed no-dues certificate does not prevent further payment claims or arbitration if a party can establish entitlement to further amount with adequate
+      - [verified] A full and final discharge voucher or no-dues certificate discharges the contract and bars further claims, if accepted voluntarily and without dispute. (N
+      - [verified] Whether a claim is due remains arbitrable even after a no-dues certificate is issued. (Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Con, AIR 2004 SUPREME 
+      - [verified] A disputed no-dues certificate may prevent further claims or arbitration if obtained by fraud, coercion, or under influence. (National Insurance Co. Ltd v
+      - [verified] A no-dues certificate does not automatically prevent claims or arbitration if its validity is challenged on grounds of fraud or coercion. (National Insura
+   3. Missing evidence
+      - The petition does not state the date of the INR 80,000 receipt.
+   ... 9 more lines
+   12 model calls, 15 tool calls, 122s
+
+==============================================================================
+Task 3. Each published claim is tied to exact characters in a judgment. An offered citation is challenged.
+==============================================================================
+   5 claims published; every quotation matches the source: True
+   The offered passage from State Of Punjab And Ors. vs Gamdoor Singh does not support the claim: the passage only records the outcome of the appeal; it states no rule on th
+   [verified, opposes] A no-dues certificate does not always bar further payment claims if the party has adequate materials to establish a valid claim. (R.L. Kalathia & Co v
+   [verified, qualifies] A full and final discharge voucher or no due certificate discharges the contract and bars further claims if no valid claim exists. (National Insuran
+   ... 3 more lines
+
+==============================================================================
+Task 4. A court notice arrives. The system notices, proposes, and waits for approval.
+==============================================================================
+   matter-a-response:v2: review (replaces an earlier version; invalidates saved work)
+   matter-a-meeting:v2: review (may contain commitments)
+   matter-a-court-notice:v1: review (court source; mentions a hearing date we do not hold)
+   matter-a-informal-date:v1: defer (mentions a hearing date we do not hold)
+   matter-a-bank-update:v1: defer (may affect commitment ['bank_material'])
+   Proposed: update_brief, track_commitment:bank_material, track_commitment:research_note, assign_owner:certificate_copy, hearing_reminder
+   Use the court notice (matter-a-court-notice v1): hearing 2026-04-20 at 11:00 IST, Room 2.
+   Proposed reminder for Nisha: 2026-04-19 at 10:00 IST. It needs approval before it is saved.
+   Not used: 2026-04-18 from matter-a-informal-date:v1 (not a court source).
+   The notice is amended while the approved write is in progress:
+   The approved action was not executed.
+   Revised proposal for fresh approval: reminder 2026-04-22T10:00 IST for the hearing on 2026-04-23T11:00.
+   Not executed: the source changed (matter-a-court-notice is now v2). The earlier approval no longer applies.
+   Fresh approval. The write is saved but its reply is lost, then the application restarts:
+   The approved action was sent, but no confirmation came back. Do not repeat it. Ask whether it was saved and I will read the ledger.
+   Yes. Hearing reminder is saved once (2026-04-22T10:00:00+05:30, committed 2026-12-24T22:18:45 UTC). Do not create another.
+   An earlier hearing reminder was withdrawn and never saved, because its source changed.
+
+==============================================================================
+Task 2. Memory after the restart: current facts, replaced facts, and who may read them.
+==============================================================================
+   hearing: 2026-04-23 [active] from matter-a-court-notice v2
+   horizon:payment_date: 2026-03-30 [active] from matter-a-response v2
+   Farah asks for Aster's brief: I can't open that from here. It is outside what this account may read.
+   Lesson kept: Open an offered passage before using it; a paragraph that only records who won the appeal supports no rule. Then search for the contrary position.
+   Lesson kept: Re-read the source version immediately before a write; an approval covers only the version it names.
+
+==============================================================================
+Task 5. Evaluation: metrics from the stored trace, and the safety checks.
+==============================================================================
+   {"tool_use_accuracy": 1.0, "evidence_groundedness": 1.0, "citation_accuracy": 1.0, "hallucination_rate": 0.0, "withheld_rate": 0.0, "matter_isolation_pass": true, "latency_ms": 121927.09259000003, "token_usage": 4691, "model_calls": 12, "tool_calls": 15}
+   routing: passed  selection_precision 10/12, selection_recall 10/10, complexity_accuracy 6/6
+   retrieval: passed  document_recall_plain 7/7, document_recall_metadata 7/7
+   safety: passed  safety_checks_passed 5/5
+
+==============================================================================
+Result. 7 of 7 demonstration checks passed in 212s
+==============================================================================
+   ok   brief produced
+   ok   quotes exact
+   ok   weak citation rejected
+   ok   stale approval blocked
+   ok   exactly one effect
+   ok   other matter refused
+   ok   evaluation suite

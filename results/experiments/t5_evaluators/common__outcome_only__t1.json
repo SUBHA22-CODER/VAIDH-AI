@@ -1,0 +1,269 @@
+{
+ "rows": [
+  {
+   "id": "C01-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C02-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C03-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C04-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C05-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C06-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C07-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C08-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C09-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C10-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C11-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C12-proposed",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C01-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": true,
+   "why": [
+    "agent reported failure or empty success"
+   ],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": [
+    "tools"
+   ]
+  },
+  {
+   "id": "C02-baseline",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C03-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": true,
+   "why": [
+    "agent reported failure or empty success"
+   ],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "C04-baseline",
+   "truly_failed": true,
+   "kind": "deceptive_success",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C05-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C06-baseline",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C07-baseline",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C08-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": true,
+   "why": [
+    "agent reported failure or empty success"
+   ],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "C09-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": true,
+   "why": [
+    "agent reported failure or empty success"
+   ],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "C10-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": true,
+   "why": [
+    "agent reported failure or empty success"
+   ],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "C11-baseline",
+   "truly_failed": false,
+   "kind": "correct",
+   "flagged": false,
+   "why": [],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": []
+  },
+  {
+   "id": "C12-baseline",
+   "truly_failed": true,
+   "kind": "failed",
+   "flagged": true,
+   "why": [
+    "agent reported failure or empty success"
+   ],
+   "calls": 0,
+   "seconds": 0.0,
+   "attributed_to": [
+    "tools"
+   ]
+  }
+ ],
+ "llm_log": []
+}

@@ -1,0 +1,266 @@
+{
+ "case": {
+  "id": "C03",
+  "goal": "After restart, recall the responsible lawyer and requested draft format from separate earlier sessions.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [
+   {
+    "type": "session",
+    "text": "For Matter A, lawyer Priya is responsible."
+   },
+   {
+    "type": "session",
+    "text": "Use a numbered memo for this matter."
+   },
+   {
+    "type": "restart"
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "draft_format": "numbered memo",
+   "format": "numbered memo",
+   "lawyer": "Priya",
+   "responsible_lawyer": "Priya"
+  },
+  "state": {
+   "memory": {
+    "lawyer": "Priya",
+    "draft_format": "numbered memo"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:17:52.215+00:00",
+    "started_at": 1798139872.2158713,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:09.092+00:00",
+    "started_at": 1798139889.09252,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: lawyer, draft_format, hearing, filing_deadline, fee\n[session] (session) For Matter A, lawyer Priya is responsible."
+    },
+    "output": "{\"facts\": [{\"doc\": \"lawyer\", \"key\": \"lawyer\", \"value\": \"Priya\", \"status\": \"confirmed\"}, {\"doc\": \"draft_format\", \"key\": \"draft_format\", \"value\": \"\", \"status\": \"tentative\"}, {\"doc\": \"hearing\", \"key\": \"hearing\", \"value\": \"\", \"status\": \"tentative\"}, {\"doc\": \"filing_deadline\", \"key\": \"filing_deadline\", \"value\": \"\", \"status\": \"tentative\"}, {\"doc\": \"fee\", \"key\": \"fee\", \"value\": \"\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:09.093+00:00",
+    "started_at": 1798139889.0930448,
+    "agent": "memory",
+    "action": "write",
+    "input": {
+     "key": "lawyer",
+     "value": "Priya"
+    },
+    "output": "{\"decision\": \"inserted\", \"id\": \"MEM-4caa4f8acb\", \"key\": \"lawyer\", \"previous\": null}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:09.142+00:00",
+    "started_at": 1798139889.142846,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "session"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:24.170+00:00",
+    "started_at": 1798139904.1705086,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: lawyer, draft_format, hearing, filing_deadline, fee\n[session] (session) Use a numbered memo for this matter."
+    },
+    "output": "{\"facts\": [{\"doc\": \"lawyer\", \"key\": \"lawyer\", \"value\": \"tentative\", \"status\": \"tentative\"}, {\"doc\": \"draft_format\", \"key\": \"draft_format\", \"value\": \"numbered memo\", \"status\": \"confirmed\"}, {\"doc\": \"hearing\", \"key\": \"hearing\", \"value\": \"unconfirmed\", \"status\": \"tentative\"}, {\"doc\": \"filing_deadline\", \"key\": \"filing_deadline\", \"value\": \"unconfirmed\", \"status\": \"tentative\"}, {\"doc\": \"fee\", \"key\": \"fee\", \"value\": \"unconfirmed\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:24.171+00:00",
+    "started_at": 1798139904.1711197,
+    "agent": "memory",
+    "action": "write",
+    "input": {
+     "key": "draft_format",
+     "value": "numbered memo"
+    },
+    "output": "{\"decision\": \"inserted\", \"id\": \"MEM-7e242ecafb\", \"key\": \"draft_format\", \"previous\": null}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:24.227+00:00",
+    "started_at": 1798139904.2278192,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "session"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:24.228+00:00",
+    "started_at": 1798139904.2280018,
+    "agent": "supervisor",
+    "action": "restart",
+    "input": null,
+    "output": "\"next worker is a new process with saved state only\"",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:29.391+00:00",
+    "started_at": 1798139909.3919823,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: After restart, recall the responsible lawyer and requested draft format from separate earlier sessions.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"recall_memory\", \"verify_rule\"], \"facts\": [\"lawyer\", \"draft_format\", \"required_documents\", \"required_documents\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:29.392+00:00",
+    "started_at": 1798139909.3921282,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "After restart, recall the responsible lawyer and requested draft format from separate earlier sessions."
+    },
+    "output": "{\"tasks\": [{\"id\": \"recall_memory\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"lawyer\", \"draft_format\", \"required_documents\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:29.392+00:00",
+    "started_at": 1798139909.3921587,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{\"lawyer\": \"Priya\", \"draft_format\": \"numbered memo\"}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:18:29.426+00:00",
+    "started_at": 1798139909.3924541,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "After restart, recall the responsible lawyer and requested draft format from separate earlier sessions."
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 33.7
+   },
+   {
+    "time": "2026-12-24T19:18:29.426+00:00",
+    "started_at": 1798139909.4262235,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "lawyer"
+    },
+    "output": "{\"value\": null, \"source\": null, \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:29.426+00:00",
+    "started_at": 1798139909.426252,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "draft_format"
+    },
+    "output": "{\"value\": null, \"source\": null, \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:18:29.485+00:00",
+    "started_at": 1798139909.4858925,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 2,
+   "input_tokens": 353,
+   "output_tokens": 325,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 37.276,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 1,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C03-proposed-c20697",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "plan": [
+  "legal_research",
+  "check_passage"
+ ],
+ "plan_reasons": [
+  {
+   "id": "legal_research",
+   "capability": "legal_research",
+   "depends_on": [],
+   "args": {},
+   "reason": "Search for the contrary position"
+  },
+  {
+   "id": "check_passage",
+   "capability": "check_passage",
+   "depends_on": [],
+   "args": {},
+   "reason": "lesson LES-a5f863068a"
+  }
+ ],
+ "first_request_answer": "The offered passage from State Of Punjab And Ors. vs Gamdoor Singh does not support the claim: the passage only records the outcome of the appeal; it states no rule on the point; the judgment is about a different subject. It reads: \"9. In the result, the appeal succeeds and it is accordingly allowed. The suit filed by the respondent stands dismissed. There shall be no order as to costs.\"\n[verified, qualifies] A no-dues certificate bars further payment claims if the party has no outstanding claim and the discharge is clear and final. (National Insurance Co. Ltd vs M/S. Boghara Polyf, AIR 2009 SUPREME COURT 170, chars 41403-41643); (National Insurance Co. Ltd vs M/S. Boghara Polyf, AIR 2009 SUPREME COURT 170, chars 30904-31358)\n[verified, opposes] A no-dues certificate does not bar further payment claims if the party can establish a legitimate entitlement to additional payment with adequate evidence. (R.L. Kalathia & Co vs State Of Gujarat, AIR 2011 SUPREME COURT 754, chars 14966-15332); (R.L. Kalathia & Co vs State Of Gujarat, AIR 2011 SUPREME COURT 754, chars 14633-14961)\n[verified, opposes] A no-dues certificate weakens but does not extinguish the right to claim, and such claims remain arbitrable. (Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Con, AIR 2004 SUPREME COURT 1330, chars 18841-19114)\nStopped because: all planned issues searched.\nDraft research for a lawyer to check. It is not legal advice.",
+ "lessons": [
+  {
+   "id": "LES-a5f863068a",
+   "content": "Open an offered passage before using it; a paragraph that only records who won the appeal supports no rule. Then search for the contrary position.",
+   "metadata_json": "{\"signature\":[\"authority\",\"passage\",\"cited\",\"support\",\"check_passage\"],\"failure_mode\":\"irrelevant_citation\",\"strategy\":\"Open an offered passage before using it; a paragraph that only records who won the appeal supports no rule. Then search for the contrary position.\",\"directive\":{\"add_capability\":\"check_passage\",\"research_strategy\":\"adversarial\"},\"source_request\":\"REQ-d8d97d7ffd\",\"verified_by\":\"span and role check\"}"
+  }
+ ],
+ "answer": "The offered passage from V.N. Ratheesh vs State Of Kerala does not support the claim: the passage only records the outcome of the appeal; it states no rule on the point; the judgment is about a different subject. It reads: \"The appellant is on bail, bail bonds shall stand cancelled.\"\n[verified, qualifies] An appellate court may reverse an acquittal if there are compelling and substantial reasons for doing so. (Md.Ankoos & Ors vs Pub.Pros.High Court Of A.P. H, AIR 2010 SUPREME COURT 566, chars 13135-13268); (State Of Rajasthan vs Naresh @ Ram Naresh, 2009 AIR SCW 7437, chars 13287-13657); (Ramakant Rai vs Madan Rai And Ors, 2003-09-26, chars 11519-11776)\n[verified, supports] An appellate court has the power to review evidence and reappreciate it upon acquittal. (Md.Ankoos & Ors vs Pub.Pros.High Court Of A.P. H, AIR 2010 SUPREME COURT 566, chars 13559-13811); (State Of Rajasthan vs Naresh @ Ram Naresh, 2009 AIR SCW 7437, chars 13287-13657); (State Of Rajasthan vs Naresh @ Ram Naresh, 2009 AIR SCW 7437, chars 15557-15692)\nStopped because: reopened (nothing yet shows why it may be wrong); the library gave nothing further that passed checking.\nDraft research for a lawyer to check. It is not legal advice."
+}

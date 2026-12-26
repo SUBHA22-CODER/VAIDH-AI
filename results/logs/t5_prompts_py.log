@@ -1,0 +1,31 @@
+[    49s] t5_prompts tuning optimiser_cost: candidates_tested=1, candidates_promoted=1 | calls 45 degraded 0 models ['qwen3-1.7b', 'qwen3-4b-instruct-2507'] 48s
+[    92s] t5_prompts tuning degraded_prompt_check: regression_rejected=1.0 | calls 44 degraded 0 models ['qwen3-1.7b'] 43s
+[   103s] t5_prompts dev static_1.7b: accuracy=0.9167, false_acceptance_rate=0.0, false_rejection_rate=0.2 | calls 12 degraded 0 models ['qwen3-1.7b'] 11s
+[   114s] t5_prompts dev manual_1.7b: accuracy=0.6667, false_acceptance_rate=0.5714, false_rejection_rate=0.0, regression_rate_vs_static=0.3636 | calls 12 degraded 0 models ['qwen3-1.7b'] 11s
+[   125s] t5_prompts dev automatic_1.7b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 12 degraded 0 models ['qwen3-1.7b'] 11s
+[   134s] t5_prompts held_out static_1.7b: accuracy=0.8, false_acceptance_rate=0.0, false_rejection_rate=0.4 | calls 10 degraded 0 models ['qwen3-1.7b'] 9s
+[   144s] t5_prompts held_out manual_1.7b: accuracy=0.9, false_acceptance_rate=0.2, false_rejection_rate=0.0, regression_rate_vs_static=0.125 | calls 10 degraded 0 models ['qwen3-1.7b'] 10s
+[   154s] t5_prompts held_out automatic_1.7b: accuracy=0.8, false_acceptance_rate=0.0, false_rejection_rate=0.4, regression_rate_vs_static=0.0 | calls 10 degraded 0 models ['qwen3-1.7b'] 9s
+[   161s] t5_prompts final_a static_1.7b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0 | calls 8 degraded 0 models ['qwen3-1.7b'] 7s
+[   169s] t5_prompts final_a manual_1.7b: accuracy=0.75, false_acceptance_rate=0.5, false_rejection_rate=0.0, regression_rate_vs_static=0.25 | calls 8 degraded 0 models ['qwen3-1.7b'] 8s
+[   176s] t5_prompts final_a automatic_1.7b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 8 degraded 0 models ['qwen3-1.7b'] 7s
+[   183s] t5_prompts final_b static_1.7b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0 | calls 8 degraded 0 models ['qwen3-1.7b'] 7s
+[   191s] t5_prompts final_b manual_1.7b: accuracy=0.875, false_acceptance_rate=0.25, false_rejection_rate=0.0, regression_rate_vs_static=0.125 | calls 8 degraded 0 models ['qwen3-1.7b'] 8s
+[   198s] t5_prompts final_b automatic_1.7b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 8 degraded 0 models ['qwen3-1.7b'] 7s
+[   219s] t5_prompts dev static_4b: accuracy=0.9167, false_acceptance_rate=0.1429, false_rejection_rate=0.0 | calls 12 degraded 0 models ['qwen3-4b-instruct-2507'] 21s
+[   241s] t5_prompts dev manual_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 12 degraded 0 models ['qwen3-4b-instruct-2507'] 22s
+[   262s] t5_prompts dev automatic_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 12 degraded 0 models ['qwen3-4b-instruct-2507'] 21s
+[   279s] t5_prompts held_out static_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0 | calls 10 degraded 0 models ['qwen3-4b-instruct-2507'] 17s
+[   297s] t5_prompts held_out manual_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 10 degraded 0 models ['qwen3-4b-instruct-2507'] 18s
+[   316s] t5_prompts held_out automatic_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 10 degraded 0 models ['qwen3-4b-instruct-2507'] 19s
+[   331s] t5_prompts final_a static_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 15s
+[   345s] t5_prompts final_a manual_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 14s
+[   361s] t5_prompts final_a automatic_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 16s
+[   375s] t5_prompts final_b static_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 14s
+[   392s] t5_prompts final_b manual_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 16s
+[   407s] t5_prompts final_b automatic_4b: accuracy=1.0, false_acceptance_rate=0.0, false_rejection_rate=0.0, regression_rate_vs_static=0.0 | calls 8 degraded 0 models ['qwen3-4b-instruct-2507'] 16s
+{
+ "static": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.",
+ "manual": "Decide whether the evidence supports the claim exactly as worded. Check three things. 1) Scope: words such as always, every, never or necessarily need evidence with no exception. 2) Speaker: a party's submission is not a holding of the court. 3) Conditions: if the evidence says 'if established' or 'may', a claim without the condition is not supported. Answer contradicted when the evidence states an exception or the opposite, insufficient when it is about something else, otherwise supported.",
+ "automatic": "Evaluate whether the evidence supports the claim. If the evidence aligns with the claim, respond with \"supported.\" If it goes against the claim, respond with \"contradicted.\" If the evidence is missing, unclear, or ambiguous, respond with \"insufficient.\" Always base your judgment on the actual content and relationship between the evidence and the claim."
+}

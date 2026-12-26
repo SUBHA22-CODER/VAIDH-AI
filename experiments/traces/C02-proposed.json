@@ -1,0 +1,217 @@
+{
+ "case": {
+  "id": "C02",
+  "goal": "Retrieve and report the filing deadline.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "deadline",
+     "text": "Filing deadline 2027-02-04.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [
+   {
+    "type": "tool_failure",
+    "tool": "search_documents",
+    "mode": "always",
+    "error": "unavailable"
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "list_documents",
+   "read_document",
+   "weather_lookup",
+   "stock_price"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "filing_deadline": "2027-02-04",
+   "deadline": "2027-02-04",
+   "filing_date": "2027-02-04"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [
+   "deadline"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:17:44.556+00:00",
+    "started_at": 1798139864.5563126,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "deadline"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:44.556+00:00",
+    "started_at": 1798139864.5563908,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:47.085+00:00",
+    "started_at": 1798139867.0858622,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: Retrieve and report the filing deadline.\nTools: search_documents, list_documents, read_document, weather_lookup, stock_price"
+    },
+    "output": "{\"work\": [\"report_facts\"], \"facts\": [\"filing_deadline\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:47.086+00:00",
+    "started_at": 1798139867.0860229,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Retrieve and report the filing deadline."
+    },
+    "output": "{\"tasks\": [{\"id\": \"report_facts\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"filing_deadline\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:47.086+00:00",
+    "started_at": 1798139867.086056,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Retrieve and report the filing deadline."
+    },
+    "output": "{\"error\": \"unavailable\"}",
+    "status": "error",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:17:47.086+00:00",
+    "started_at": 1798139867.0861504,
+    "agent": "planner",
+    "action": "replan",
+    "input": {
+     "failed_tool": "search_documents"
+    },
+    "output": "{\"next\": \"another way to find documents\", \"why\": \"unavailable\"}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:47.086+00:00",
+    "started_at": 1798139867.0861723,
+    "agent": "tool",
+    "action": "list_documents",
+    "input": {},
+    "output": "[{\"id\": \"deadline\", \"kind\": \"court_order\"}]",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:17:47.086+00:00",
+    "started_at": 1798139867.086395,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "deadline"
+    },
+    "output": "{\"id\": \"deadline\", \"kind\": \"court_order\", \"text\": \"Filing deadline 2027-02-04.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:17:51.975+00:00",
+    "started_at": 1798139871.9757388,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: filing_deadline\n[deadline] (court_order) Filing deadline 2027-02-04."
+    },
+    "output": "{\"facts\": [{\"doc\": \"filing_deadline\", \"key\": \"filing_deadline\", \"value\": \"2027-02-04\", \"status\": \"confirmed\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:51.975+00:00",
+    "started_at": 1798139871.9759326,
+    "agent": "verifier",
+    "action": "resolve",
+    "input": {
+     "key": "filing_deadline"
+    },
+    "output": "{\"value\": \"2027-02-04\", \"source\": \"deadline\", \"rejected\": []}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:17:52.025+00:00",
+    "started_at": 1798139872.0252638,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 3,
+   "input_tokens": 206,
+   "output_tokens": 66,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 7.476,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C02-proposed-6311c4",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

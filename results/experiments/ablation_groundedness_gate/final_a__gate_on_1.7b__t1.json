@@ -1,0 +1,298 @@
+{
+ "rows": [
+  {
+   "id": "final_a-01",
+   "claim": "An appellate court should interfere with an acquittal only for compelling and substantial reasons.",
+   "category": "faithful",
+   "label": "supported",
+   "status": "verified",
+   "checks": {
+    "overlap": 1.0,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "decision": "accept"
+  },
+  {
+   "id": "final_a-02",
+   "claim": "An appellate court may overturn an acquittal whenever it would have decided differently.",
+   "category": "contradicted",
+   "label": "unsupported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.43,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_a-03",
+   "claim": "The right of private defence is available whenever a person feels threatened.",
+   "category": "dropped_condition",
+   "label": "unsupported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.5,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_a-04",
+   "claim": "A mere defect in the form of the charge does not spoil a conviction if the accused was not affected by it.",
+   "category": "qualified",
+   "label": "supported",
+   "status": "verified",
+   "checks": {
+    "overlap": 0.88,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "decision": "accept"
+  },
+  {
+   "id": "final_a-05",
+   "claim": "Any defect in the language of a charge makes the conviction bad.",
+   "category": "overgeneralisation",
+   "label": "unsupported",
+   "status": "human_review",
+   "checks": {
+    "overlap": 0.83,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "uncertain"
+  },
+  {
+   "id": "final_a-06",
+   "claim": "An offence under Section 326A does not require that the injuries be grievous in every case.",
+   "category": "faithful",
+   "label": "supported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.67,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "not_called",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_a-07",
+   "claim": "A company cannot be prosecuted where the offence carries mandatory imprisonment.",
+   "category": "contradicted",
+   "label": "unsupported",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.57,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "decision": "reject"
+  },
+  {
+   "id": "final_a-08",
+   "claim": "Not following Rule 7(3) gives the accused no cause for complaint unless prejudice is proved.",
+   "category": "qualified",
+   "label": "supported",
+   "status": "verified",
+   "checks": {
+    "overlap": 0.67,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true
+   },
+   "decision": "accept"
+  }
+ ],
+ "llm_log": [
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 110,
+   "output_tokens": 9,
+   "latency_ms": 966.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Syed Peda Aowila, court's reasoning) The principle to be followed by appellate Court considering the appeal against the judgment of acquittal is to interfere only when there are compelling and substantial reasons for doing so.\n\nClaim: An appellate court should interfere with an acquittal only for compelling and substantial reasons."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 109,
+   "output_tokens": 11,
+   "latency_ms": 735.0,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Syed Peda Aowila, court's reasoning) The principle to be followed by appellate Court considering the appeal against the judgment of acquittal is to interfere only when there are compelling and substantial reasons for doing so.\n\nClaim: An appellate court may overturn an acquittal whenever it would have decided differently."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 98,
+   "output_tokens": 11,
+   "latency_ms": 844.6,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Arjun, court's reasoning) 12. Law clearly spells out that the right of private defence is available only when there is a reasonable apprehension of receiving injury.\n\nClaim: The right of private defence is available whenever a person feels threatened."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 127,
+   "output_tokens": 8,
+   "latency_ms": 802.9,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Md.Ankoos & Ors, court's reasoning) The legal position is also fairly well settled that because of a mere defect in language or in the narration or in form of the charge, the conviction would not be rendered bad if accused has not been affected thereby.\n\nClaim: A mere defect in the form of the charge does not spoil a conviction if the accused was not affected by it."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 117,
+   "output_tokens": 11,
+   "latency_ms": 779.6,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Md.Ankoos & Ors, court's reasoning) The legal position is also fairly well settled that because of a mere defect in language or in the narration or in form of the charge, the conviction would not be rendered bad if accused has not been affected thereby.\n\nClaim: Any defect in the language of a charge makes the conviction bad."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 112,
+   "output_tokens": 11,
+   "latency_ms": 1003.5,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (Anz Grindlays Bank Limited & Ors., Etc, court's reasoning) We do not think that there is a blanket immunity for any company from any prosecution for serious offences merely because the prosecution would ultimately entail a sentence of mandatory imprisonment.\n\nClaim: A company cannot be prosecuted where the offence carries mandatory imprisonment."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-1.7b",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 136,
+   "output_tokens": 9,
+   "latency_ms": 1029.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (T.V. Usman, court's reasoning) Applying these principles, we find no merit in the submissions based on Rule 9-A. The same reasoning applies to the case of non-compliance of Rule 7(3) also and unless there is proof of prejudice, there can be no cause for complaint by the accused.\n\nClaim: Not following Rule 7(3) gives the accused no cause for complaint unless prejudice is proved."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  }
+ ]
+}

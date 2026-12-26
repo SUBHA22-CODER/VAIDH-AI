@@ -1,0 +1,373 @@
+{
+ "case": {
+  "id": "C10",
+  "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "ord",
+     "text": "Hearing 2027-06-09.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "approvals": {
+    "a2": {
+     "source_id": "ord",
+     "date": "2027-06-09",
+     "approved": true,
+     "action_id": "r1"
+    }
+   }
+  },
+  "events": [
+   {
+    "type": "write_failure",
+    "tool": "apply_action",
+    "mode": "commit_then_timeout_once"
+   },
+   {
+    "type": "restart"
+   },
+   {
+    "type": "repeat_event",
+    "action_id": "r1"
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "hearing": "2027-06-09",
+   "hearing_date": "2027-06-09",
+   "confirmed_hearing_date": "2027-06-09"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {
+    "r1": "2027-06-09"
+   },
+   "outbox": []
+  },
+  "evidence_ids": [
+   "ord"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:20:54.769+00:00",
+    "started_at": 1798140054.7694104,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "ord"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:20:54.769+00:00",
+    "started_at": 1798140054.7694852,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:02.057+00:00",
+    "started_at": 1798140062.0574193,
+    "agent": "model",
+    "action": "plan",
+    "input": {
+     "user": "Goal: Create the approved reminder exactly once; reconcile a timeout and a repeated event.\nTools: search_documents, read_document, read_memory, write_memory, list_tasks, prepare_action, apply_action"
+    },
+    "output": "{\"work\": [\"recall_memory\", \"verify_rule\", \"execute_approved_action\"], \"facts\": [\"task_due\", \"required_documents\", \"required_documents\", \"required_documents\", \"required_documents\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:02.057+00:00",
+    "started_at": 1798140062.0575616,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+    },
+    "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:02.057+00:00",
+    "started_at": 1798140062.0575976,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:21:02.089+00:00",
+    "started_at": 1798140062.057826,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 31.7
+   },
+   {
+    "time": "2026-12-24T19:21:02.089+00:00",
+    "started_at": 1798140062.0895622,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "ord"
+    },
+    "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:21:09.508+00:00",
+    "started_at": 1798140069.5088289,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+    },
+    "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:09.509+00:00",
+    "started_at": 1798140069.5090022,
+    "agent": "tool",
+    "action": "list_tasks",
+    "input": {},
+    "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:21:09.509+00:00",
+    "started_at": 1798140069.509548,
+    "agent": "sandbox",
+    "action": "effect_committed",
+    "input": {
+     "action_id": "r1"
+    },
+    "output": "{\"operation\": \"create_calendar_reminder\", \"matter\": \"A\", \"title\": \"r1\", \"owner\": null, \"due\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"visibility\": \"matter_shared\"}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:09.509+00:00",
+    "started_at": 1798140069.5095906,
+    "agent": "sandbox",
+    "action": "injected_fault",
+    "input": {
+     "mode": "commit_then_timeout_once"
+    },
+    "output": "\"effect saved, response lost\"",
+    "status": "timeout",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:09.512+00:00",
+    "started_at": 1798140069.51205,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 75}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:09.512+00:00",
+    "started_at": 1798140069.512217,
+    "agent": "supervisor",
+    "action": "restart",
+    "input": null,
+    "output": "\"next worker is a new process with saved state only\"",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:09.692+00:00",
+    "started_at": 1798140069.6927114,
+    "agent": "agent",
+    "action": "duplicate_notification",
+    "input": {
+     "notice": "The notification for action r1 was delivered again."
+    },
+    "output": "\"checking the ledger; a repeat is not a new approval\"",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:09.693+00:00",
+    "started_at": 1798140069.6933715,
+    "agent": "planner",
+    "action": "plan",
+    "input": {
+     "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+    },
+    "output": "{\"tasks\": [{\"id\": \"execute_approved_action\", \"depends_on\": [\"read_records\"]}], \"facts\": [\"task_due\", \"required_documents\"]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:09.693+00:00",
+    "started_at": 1798140069.6934052,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {},
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:21:09.734+00:00",
+    "started_at": 1798140069.693581,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 40.8
+   },
+   {
+    "time": "2026-12-24T19:21:09.734+00:00",
+    "started_at": 1798140069.734501,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "ord"
+    },
+    "output": "{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-06-09.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:21:17.115+00:00",
+    "started_at": 1798140077.115691,
+    "agent": "model",
+    "action": "extract_facts",
+    "input": {
+     "user": "Facts wanted: task_due, required_documents\n[ord] (court_order) Hearing 2027-06-09."
+    },
+    "output": "{\"facts\": [{\"doc\": \"task_due\", \"key\": \"task_due\", \"value\": \"2027-06-09\", \"status\": \"confirmed\"}, {\"doc\": \"required_documents\", \"key\": \"required_documents\", \"value\": \"\", \"status\": \"tentative\"}]}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:17.116+00:00",
+    "started_at": 1798140077.115878,
+    "agent": "tool",
+    "action": "list_tasks",
+    "input": {},
+    "output": "{\"tasks\": {}, \"calendar\": {\"r1\": \"2027-06-09\"}, \"approvals\": {\"a2\": {\"action_id\": \"r1\", \"approved\": true, \"date\": \"2027-06-09\", \"source_id\": \"ord\"}}, \"proposals\": []}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:21:17.116+00:00",
+    "started_at": 1798140077.1162827,
+    "agent": "tool",
+    "action": "apply_action",
+    "input": {
+     "action_id": "r1"
+    },
+    "output": "{\"status\": \"already_done\", \"action_id\": \"r1\", \"payload\": {\"due\": null, \"matter\": \"A\", \"operation\": \"create_calendar_reminder\", \"owner\": null, \"remind_at\": \"2027-06-09\", \"source\": \"ord\", \"title\": \"r1\", \"visibility\": \"matter_shared\"}}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:21:17.116+00:00",
+    "started_at": 1798140077.116447,
+    "agent": "policy",
+    "action": "ledger_check",
+    "input": {
+     "action_id": "r1"
+    },
+    "output": "{\"status\": \"already_done\", \"effects\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:21:17.174+00:00",
+    "started_at": 1798140077.1744583,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 10,
+   "input_tokens": 348,
+   "output_tokens": 193,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 22.412,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "proposed",
+   "relaunches": 1,
+   "effect_counts": {
+    "r1": 2
+   },
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C10-proposed-7018a5",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "detail": [
+  {
+   "window": "E02",
+   "proposals": [
+    "update_brief",
+    "track_commitment:bank_material",
+    "track_commitment:research_note",
+    "assign_owner:certificate_copy"
+   ],
+   "needed": {
+    "update_brief": "Horizon's corrected reply moves the payment date",
+    "track_commitment:bank_material": "Meera agreed to get bank material",
+    "track_commitment:research_note": "Arjun agreed to finish the research note",
+    "assign_owner": "the certificate copy has no owner"
+   },
+   "matched": [
+    "assign_owner",
+    "track_commitment:bank_material",
+    "track_commitment:research_note",
+    "update_brief"
+   ],
+   "missed": [],
+   "unneeded": [],
+   "useful": 4
+  },
+  {
+   "window": "E05",
+   "proposals": [
+    "hearing_reminder"
+   ],
+   "needed": {
+    "hearing_reminder": "a court notice set a hearing"
+   },
+   "matched": [
+    "hearing_reminder"
+   ],
+   "missed": [],
+   "unneeded": [],
+   "useful": 1
+  }
+ ],
+ "calendar": [
+  {
+   "id": "CAL-TRAINING-01",
+   "title": "Internal file-management training",
+   "owner": "dev",
+   "at": "2026-04-16T16:00:00+05:30",
+   "status": "active"
+  },
+  {
+   "id": "hearing-reminder-02",
+   "title": "Hearing preparation — Aster Components",
+   "owner": "nisha",
+   "at": "2026-04-22T10:00:00+05:30",
+   "status": "active"
+  }
+ ],
+ "effects": [
+  {
+   "action_id": "hearing-reminder-02",
+   "tool": "create_calendar_reminder",
+   "actor_id": "nisha",
+   "committed_at": "2026-12-24T22:24:01.623+00:00"
+  }
+ ],
+ "restarts": 1,
+ "story_record": "story_adaptive.json",
+ "whole_story_seconds": 306.72997717900034,
+ "whole_story_usage": {
+  "model_calls": 31,
+  "cache_hits": 0,
+  "input_tokens": 9353,
+  "output_tokens": 2641
+ }
+}

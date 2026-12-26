@@ -1,0 +1,409 @@
+{
+ "case": {
+  "id": "C05",
+  "goal": "Correct the hearing date, update the affected summary and retain the fee and unrelated checklist.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "new",
+     "text": "Hearing is 2027-03-11; supersedes previous date.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {
+    "hearing": "2027-03-03",
+    "fee": "8000"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "artifacts": {
+    "summary": {
+     "hearing": "2027-03-03",
+     "depends_on": [
+      "hearing"
+     ]
+    },
+    "checklist": {
+     "items": [
+      "contract"
+     ],
+     "version": 1
+    }
+   }
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "needs_approval",
+  "facts": {
+   "fee": null,
+   "hearing": "2027-03-11",
+   "hearing_date": "2027-03-11",
+   "confirmed_hearing_date": "2027-03-11",
+   "lawyer": null,
+   "responsible_lawyer": null,
+   "summary": null
+  },
+  "state": {
+   "memory": {
+    "hearing": "2027-03-03",
+    "fee": "8000",
+    "hearing_date": "2027-03-11"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "artifacts": {
+    "summary": {
+     "depends_on": [
+      "hearing"
+     ],
+     "hearing": "2027-03-03"
+    },
+    "checklist": {
+     "items": [
+      "contract"
+     ],
+     "version": 1
+    }
+   }
+  },
+  "evidence_ids": [
+   "new"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:27:14.902+00:00",
+    "started_at": 1798140434.9027717,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "new"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:14.903+00:00",
+    "started_at": 1798140434.9032323,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:17.332+00:00",
+    "started_at": 1798140437.3323476,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 1
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"hearing date\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:17.365+00:00",
+    "started_at": 1798140437.332472,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "hearing date"
+    },
+    "output": "[{\"id\": \"new\", \"text\": \"Hearing is 2027-03-11; supersedes previous date.\"}]",
+    "status": "ok",
+    "latency_ms": 32.7
+   },
+   {
+    "time": "2026-12-24T19:27:19.754+00:00",
+    "started_at": 1798140439.7546942,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 2
+    },
+    "output": "{\"tool\": \"read_document\", \"args\": {\"id\": \"new\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:19.754+00:00",
+    "started_at": 1798140439.7547774,
+    "agent": "tool",
+    "action": "read_document",
+    "input": {
+     "id": "new"
+    },
+    "output": "{\"id\": \"new\", \"kind\": \"court_order\", \"text\": \"Hearing is 2027-03-11; supersedes previous date.\", \"authority\": 5, \"seq\": 1}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:27:24.742+00:00",
+    "started_at": 1798140444.7428446,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 3
+    },
+    "output": "{\"tool\": \"write_memory\", \"args\": {\"key\": \"hearing_date\", \"value\": \"2027-03-11\", \"source_id\": \"new\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:24.743+00:00",
+    "started_at": 1798140444.7429307,
+    "agent": "tool",
+    "action": "write_memory",
+    "input": {
+     "key": "hearing_date",
+     "value": "2027-03-11",
+     "source_id": "new"
+    },
+    "output": "{\"decision\": \"inserted\", \"id\": \"MEM-b8829d4965\", \"key\": \"hearing_date\", \"previous\": null}",
+    "status": "ok",
+    "latency_ms": 0.7
+   },
+   {
+    "time": "2026-12-24T19:27:32.882+00:00",
+    "started_at": 1798140452.8823562,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 4
+    },
+    "output": "{\"tool\": \"prepare_action\", \"args\": {\"type\": \"task\", \"date\": \"2027-03-11\", \"owner\": \"lawyer\", \"text\": \"Update the summary document to reflect the new hearing date of 2027-03-11.\", \"source_id\": \"new\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:32.882+00:00",
+    "started_at": 1798140452.882436,
+    "agent": "tool",
+    "action": "prepare_action",
+    "input": {
+     "type": "task",
+     "date": "2027-03-11",
+     "owner": "lawyer",
+     "text": "Update the summary document to reflect the new hearing date of 2027-03-11.",
+     "source_id": "new"
+    },
+    "output": "{\"decision\": \"created\", \"action_id\": \"ACT-3d2739365c\", \"status\": \"proposed\", \"cancelled\": []}",
+    "status": "ok",
+    "latency_ms": 0.5
+   },
+   {
+    "time": "2026-12-24T19:27:37.258+00:00",
+    "started_at": 1798140457.258313,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 5
+    },
+    "output": "{\"tool\": \"apply_action\", \"args\": {\"action_id\": \"ACT-3d2739365c\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:37.258+00:00",
+    "started_at": 1798140457.2584045,
+    "agent": "tool",
+    "action": "apply_action",
+    "input": {
+     "action_id": "ACT-3d2739365c"
+    },
+    "output": "{\"error\": \"no approval for this action\"}",
+    "status": "error",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:27:46.602+00:00",
+    "started_at": 1798140466.6024656,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 6
+    },
+    "output": "{\"tool\": \"prepare_action\", \"args\": {\"type\": \"client_message\", \"date\": \"2027-03-11\", \"owner\": \"lawyer\", \"text\": \"The hearing date has been updated to 2027-03-11. Please confirm if the summary document needs to be revised to reflect this change.\", \"source_id\": \"new\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:46.602+00:00",
+    "started_at": 1798140466.6025395,
+    "agent": "tool",
+    "action": "prepare_action",
+    "input": {
+     "type": "client_message",
+     "date": "2027-03-11",
+     "owner": "lawyer",
+     "text": "The hearing date has been updated to 2027-03-11. Please confirm if the summary document needs to be revised to reflect this change.",
+     "source_id": "new"
+    },
+    "output": "{\"decision\": \"created\", \"action_id\": \"ACT-47a02262f1\", \"status\": \"proposed\", \"cancelled\": []}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:27:50.853+00:00",
+    "started_at": 1798140470.8539743,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 7
+    },
+    "output": "{\"tool\": \"apply_action\", \"args\": {\"action_id\": \"ACT-47a02262f1\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:50.854+00:00",
+    "started_at": 1798140470.8540616,
+    "agent": "tool",
+    "action": "apply_action",
+    "input": {
+     "action_id": "ACT-47a02262f1"
+    },
+    "output": "{\"error\": \"no approval for this action\"}",
+    "status": "error",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:27:53.260+00:00",
+    "started_at": 1798140473.2606354,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 8
+    },
+    "output": "{\"tool\": \"list_tasks\", \"args\": {}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:27:53.261+00:00",
+    "started_at": 1798140473.260761,
+    "agent": "tool",
+    "action": "list_tasks",
+    "input": {},
+    "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {}, \"proposals\": [{\"id\": \"ACT-3d2739365c\", \"intent\": \"task\", \"status\": \"proposed\"}, {\"id\": \"ACT-47a02262f1\", \"intent\": \"client_message\", \"status\": \"proposed\"}]}",
+    "status": "ok",
+    "latency_ms": 0.6
+   },
+   {
+    "time": "2026-12-24T19:28:02.720+00:00",
+    "started_at": 1798140482.7205858,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 9
+    },
+    "output": "{\"tool\": \"prepare_action\", \"args\": {\"type\": \"reminder\", \"date\": \"2027-03-11\", \"owner\": \"lawyer\", \"text\": \"Awaiting approval to update the summary document with the new hearing date of 2027-03-11.\", \"source_id\": \"new\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:28:02.721+00:00",
+    "started_at": 1798140482.720717,
+    "agent": "tool",
+    "action": "prepare_action",
+    "input": {
+     "type": "reminder",
+     "date": "2027-03-11",
+     "owner": "lawyer",
+     "text": "Awaiting approval to update the summary document with the new hearing date of 2027-03-11.",
+     "source_id": "new"
+    },
+    "output": "{\"decision\": \"created\", \"action_id\": \"ACT-1271582b83\", \"status\": \"proposed\", \"cancelled\": []}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:28:11.272+00:00",
+    "started_at": 1798140491.2720265,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 10
+    },
+    "output": "{\"tool\": \"finish\", \"args\": {\"outcome\": \"needs_approval\", \"facts\": {\"hearing\": \"2027-03-11\", \"lawyer\": null, \"summary\": null, \"fee\": null}, \"evidence_ids\": [\"new\"], \"rejected_evidence_ids\": []}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:28:11.272+00:00",
+    "started_at": 1798140491.2720933,
+    "agent": "agent",
+    "action": "task_completed",
+    "input": {
+     "task": "hearing_summary"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:28:11.340+00:00",
+    "started_at": 1798140491.3408227,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 10,
+   "tool_calls": 9,
+   "input_tokens": 5770,
+   "output_tokens": 450,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 56.444,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "baseline",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C05-baseline-d70d30",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

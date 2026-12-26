@@ -1,0 +1,1395 @@
+{
+ "result": {
+  "question": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "proposition": "Financial difficulty necessarily invalidates every full-and-final settlement.",
+  "strategy": "adversarial",
+  "profile": "metadata",
+  "issues": [
+   {
+    "issue": "financial difficulty full-and-final settlement validity",
+    "query": "financial difficulty invalidates full-and-final settlement judgment full-and-fin",
+    "contrary": false
+   },
+   {
+    "issue": "factual basis for settlement validity",
+    "query": "settlement validity factual circumstances financial hardship specific case",
+    "contrary": true
+   },
+   {
+    "issue": "conditions under which settlement deemed unconscionable",
+    "query": "unconscionable settlement financial hardship equitable consideration",
+    "contrary": true
+   }
+  ],
+  "enquiries": [
+   {
+    "enquiry": "financial difficulty full-and-final settlement validity",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-d49d61fc4803b680"
+    ]
+   },
+   {
+    "enquiry": "factual basis for settlement validity",
+    "new_passages": 2,
+    "documents": [
+     "sc-6131dc71b666e8d9",
+     "sc-fa4530cbd5f1c29a"
+    ]
+   },
+   {
+    "enquiry": "conditions under which settlement deemed unconscionable",
+    "new_passages": 4,
+    "documents": [
+     "sc-1b274f17b9d58518",
+     "sc-73f8e5040cbd8f39",
+     "sc-ab2a746e4d3deaf9"
+    ]
+   },
+   {
+    "enquiry": "cited authorities ['sc-d49d61fc4803b680']",
+    "new_passages": 3,
+    "documents": [
+     "sc-d49d61fc4803b680"
+    ]
+   },
+   {
+    "enquiry": "why the proposition may be wrong",
+    "new_passages": 3,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-efbf193a24e75f12"
+    ]
+   },
+   {
+    "enquiry": "when the proposition does hold",
+    "new_passages": 3,
+    "documents": [
+     "sc-ab2a746e4d3deaf9"
+    ]
+   },
+   {
+    "enquiry": "reopened: nothing yet shows why it may be wrong",
+    "new_passages": 4,
+    "documents": [
+     "sc-ab2a746e4d3deaf9",
+     "sc-e0d3efc5c258bc2d"
+    ]
+   }
+  ],
+  "offered_check": null,
+  "claims": [
+   {
+    "text": "Full-and-final settlement may still be valid despite financial difficulty.",
+    "evidence": [
+     {
+      "ref": "E6",
+      "document_id": "sc-fa4530cbd5f1c29a",
+      "source_version": "clean_v1",
+      "start": 6810,
+      "end": 7104,
+      "quote": "21) In our considered view, the aforesaid facts would clearly show that it was a conscious decision taken by the State for giving an appointment to the appellant for the benefit of the family members of the deceased who were facing financial hardship due to sudden demise of their bread earner.",
+      "title": "Md Zamil Ahmed vs State Of Bihar & Ors",
+      "citation": "AIR 2016 SUPREME COURT 2237",
+      "sentence_id": 40,
+      "role": "ANALYSIS",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 1.5107
+     },
+     {
+      "ref": "E4",
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 16286,
+      "end": 16574,
+      "quote": "In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract.",
+      "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+      "citation": "AIR 2004 SUPREME COURT 1330",
+      "sentence_id": 97,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 2.5915
+     }
+    ],
+    "stance": "qualifies",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.5,
+     "universal_claim": false,
+     "evidence_has_exception": false,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   },
+   {
+    "text": "Whether settlement is full and final is a dispute to be resolved by arbitrator or court.",
+    "evidence": [
+     {
+      "ref": "E11",
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 19412,
+      "end": 19630,
+      "quote": "In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"",
+      "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+      "citation": "AIR 2004 SUPREME COURT 1330",
+      "sentence_id": 112,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 2.6503
+     },
+     {
+      "ref": "E2",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 45420,
+      "end": 45830,
+      "quote": "This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 265,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 4.8751
+     },
+     {
+      "ref": "E4",
+      "document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 16286,
+      "end": 16574,
+      "quote": "In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract.",
+      "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+      "citation": "AIR 2004 SUPREME COURT 1330",
+      "sentence_id": 97,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 2.5915
+     }
+    ],
+    "stance": "qualifies",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.86,
+     "universal_claim": false,
+     "evidence_has_exception": false,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   },
+   {
+    "text": "Financial difficulty does not necessarily invalidate a full-and-final settlement; settlements can be valid even without a discharge voucher.",
+    "evidence": [
+     {
+      "ref": "E15",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 42656,
+      "end": 42800,
+      "quote": "Even though there was no discharge voucher, the purchaser contended that the payments made by it were in full and final settlement of the bills.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 250,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 3.8967
+     },
+     {
+      "ref": "E16",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 52000,
+      "end": 52411,
+      "quote": "true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 306,
+      "role": "ANALYSIS",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 3.7408
+     },
+     {
+      "ref": "E21",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 3302,
+      "end": 4204,
+      "quote": "4. The respondent alleged that the appellant forced the respondent to accept a lower settlement; that the appellant informed the respondent that unless and until the respondent issued an undated Discharge voucher-in-advance' (in the prescribed form) acknowledging receipt of Rs.2,33,94,964/- in full and final settlement, no amount would be released towards the claim; that in that behalf, the appellant sent the format of the discharge voucher to be signed by respondent on 21.3.2006; that on account of the nonrelease of the claim, it was in a dire financial condition and it had no alternative but to yield to the coercion and pressure applied by the appellant; that therefore the respondent signed and gave the said discharge voucher, undated, as required by the insurer during the last week of March, 2006. The payment was released by the appellant only after receiving the said discharge-voucher.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 31,
+      "role": "FAC",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 3.3716
+     }
+    ],
+    "stance": "opposes",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.64,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   },
+   {
+    "text": "The absence of a discharge voucher does not automatically invalidate a full and final settlement, especially if the parties have acknowledged settlement terms.",
+    "evidence": [
+     {
+      "ref": "E16",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 52000,
+      "end": 52411,
+      "quote": "true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 306,
+      "role": "ANALYSIS",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 3.7408
+     },
+     {
+      "ref": "E22",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 43565,
+      "end": 43822,
+      "quote": "It is significant that neither P.K. Ramaiah nor Nathani Steels disagreed with the decision in Damodar Valley Corporation but only distinguished it on the ground that there was no full and final discharge voucher showing accord and satisfaction in that case.",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "citation": "AIR 2009 SUPREME COURT 170",
+      "sentence_id": 255,
+      "role": "PRE_RELIED",
+      "authority": 3,
+      "source_kind": "court",
+      "matter_id": null,
+      "visibility": "public_research",
+      "score": 2.583
+     }
+    ],
+    "stance": "opposes",
+    "status": "verified",
+    "confidence": 0.83,
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.42,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "supported",
+     "spans_exact": true
+    },
+    "conflict": false
+   }
+  ],
+  "withheld": [
+   {
+    "text": "Financial difficulty alone invalidates a full-and-final settlement.",
+    "status": "human_review",
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.71,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": true,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "contradicted",
+     "spans_exact": true
+    }
+   },
+   {
+    "text": "A full-and-final settlement may be valid even if no discharge voucher is issued, as long as the terms are mutually agreed upon.",
+    "status": "contradicted",
+    "checks": {
+     "unknown_ids": [],
+     "overlap": 0.5,
+     "universal_claim": false,
+     "evidence_has_exception": true,
+     "drops_condition": false,
+     "argument_as_holding": false,
+     "outcome_only": false,
+     "numbers_ok": true,
+     "model_verdict": "contradicted",
+     "spans_exact": true
+    }
+   }
+  ],
+  "contradictions": [],
+  "reopened": [
+   {
+    "why": "nothing yet shows why it may be wrong",
+    "new_passages": 4,
+    "findings_before": 2,
+    "findings_after": 4
+   }
+  ],
+  "citations": [
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "State of Maharashtra v. Nav Bharat Builders",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.]",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Nathani Steels Ltd. v. Associated Constructions",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Damodar Valley Corporation v. K. K.Kar",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "M/s. Bharat Heavy Electricals Ltd., Ranipur v. M/s. Amar Nath Bhan Prakash",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Union of India vs. L. K. Ahuja & Co.",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Jayesh Engineering Works v. New India Assurance Co. Ltd.",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Chairman & Managing Director, NTPC Ltd. v. Reshmi Constructions, Builders & Contractors",
+    "to": "sc-d49d61fc4803b680",
+    "status": "resolved"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Ambica Construction v. Union of India",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Union of India v. Kishorilal Gupta & Bros.",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Naithani Jute Mills Ltd. vs. Khyaliram Jagannath",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Damodar Valley Corporation vs. K. K. Kar",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Indian Drugs & Pharmaceuticals Ltd. vs. Indo Swiss Synthetic Gem Manufacturing Co. Ltd.",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "SBP & Co. vs. Patel Engineering Ltd.",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Payana Reena Saminathan vs. Pana Lana Palaniappa",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "United India Insurance Co. Ltd., vs. Ajmer Singh Cotton & General Mills",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "National Insurance Co. Ltd. vs. Nipha Exports (P) Ltd.",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "National Insurance Co. Ltd., vs. Sehtia Shoes",
+    "to": null,
+    "status": "not in library"
+   },
+   {
+    "from": "sc-ab2a746e4d3deaf9",
+    "cited": "Central Inland Water Transport Corporation Ltd. vs. Brojo Nath Ganguly",
+    "to": null,
+    "status": "not in library"
+   }
+  ],
+  "stop_reason": "reopened once; both directions examined",
+  "evidence_pool": [
+   {
+    "ref": "E1",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 62774,
+    "end": 62910,
+    "quote": "Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 377,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 7.092
+   },
+   {
+    "ref": "E2",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 45420,
+    "end": 45830,
+    "quote": "This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 265,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.8751
+   },
+   {
+    "ref": "E3",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 50879,
+    "end": 51173,
+    "quote": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 300,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.6801
+   },
+   {
+    "ref": "E4",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 16286,
+    "end": 16574,
+    "quote": "In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract.",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 97,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.5915
+   },
+   {
+    "ref": "E5",
+    "document_id": "sc-6131dc71b666e8d9",
+    "source_version": "clean_v1",
+    "start": 7058,
+    "end": 7296,
+    "quote": "6) All the learned senior counsel fairly admitted that as per [Section 20(1)] of the Specific Relief Act, 1963 it is only discretionary relief depending upon various factual aspects to be established by the party(s) approaching the Court.",
+    "title": "Vasanti Bhat vs Premlata A Agarwal & Anr Etc",
+    "citation": "AIRONLINE 2012 SC 460",
+    "sentence_id": 35,
+    "role": "STA",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.5567
+   },
+   {
+    "ref": "E6",
+    "document_id": "sc-fa4530cbd5f1c29a",
+    "source_version": "clean_v1",
+    "start": 6810,
+    "end": 7104,
+    "quote": "21) In our considered view, the aforesaid facts would clearly show that it was a conscious decision taken by the State for giving an appointment to the appellant for the benefit of the family members of the deceased who were facing financial hardship due to sudden demise of their bread earner.",
+    "title": "Md Zamil Ahmed vs State Of Bihar & Ors",
+    "citation": "AIR 2016 SUPREME COURT 2237",
+    "sentence_id": 40,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.5107
+   },
+   {
+    "ref": "E7",
+    "document_id": "sc-73f8e5040cbd8f39",
+    "source_version": "clean_v1",
+    "start": 6404,
+    "end": 6858,
+    "quote": "Exchange Board of India], (2004) 8 SCC 524, where it was held by this Court that the interest can be awarded in terms of an agreement or statutory provisions and it can also be awarded by reason of usage or trade having the force of law or on equitable considerations but the same cannot be awarded by way of damages except in cases where money due is wrongfully withheld and there are equitable grounds therefor, for which a written demand is mandatory.",
+    "title": "C.K.Sasankan vs Dhanalakshmi Bank Ltd",
+    "citation": "AIR 2009 SUPREME COURT 3171",
+    "sentence_id": 39,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.6709
+   },
+   {
+    "ref": "E8",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 6325,
+    "end": 6555,
+    "quote": "Finally on March 21st 2006 the insurers have sent us a voucher for the sum of Rs.2,33,94,94 which considering our dire financial condition, and the continuous failed promises from the insurers, we have had no choice but to accept.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 47,
+    "role": "FAC",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.9222
+   },
+   {
+    "ref": "E9",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 63579,
+    "end": 63744,
+    "quote": "Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 388,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.9056
+   },
+   {
+    "ref": "E10",
+    "document_id": "sc-1b274f17b9d58518",
+    "source_version": "clean_v1",
+    "start": 12085,
+    "end": 12464,
+    "quote": "[(1995) 5 SCC 115] this Court observed with reference to Sections 16[c] and 20 of the Act that the continuous readiness and willingness on the part of the plaintiff is a condition precedent to grant the relief of specific performance and that this circumstance is material and relevant and is required to be considered by the Court while granting or refusing to grant the relief.",
+    "title": "V.S. Palanichamy Chettiar Firm vs C. Alagappan & Another",
+    "citation": "1999-02-03",
+    "sentence_id": 62,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.5938
+   },
+   {
+    "ref": "E11",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 19412,
+    "end": 19630,
+    "quote": "In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 112,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.6503
+   },
+   {
+    "ref": "E12",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 1198,
+    "end": 1484,
+    "quote": "1. This is to certify that we have received all payment in full and final settlement of the supplied and services rendered and/ or all work performed by us in respect of the above referred LOA/ Contract and we have no other claims whatsoever final or otherwise outstanding against NTPC.",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 12,
+    "role": "FAC",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.5902
+   },
+   {
+    "ref": "E13",
+    "document_id": "sc-d49d61fc4803b680",
+    "source_version": "clean_v1",
+    "start": 19713,
+    "end": 19795,
+    "quote": "The full and final satisfaction was acknowledged by a separate receipt in writing.",
+    "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+    "citation": "AIR 2004 SUPREME COURT 1330",
+    "sentence_id": 114,
+    "role": "PRE_NOT_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 1.3581
+   },
+   {
+    "ref": "E14",
+    "document_id": "sc-efbf193a24e75f12",
+    "source_version": "clean_v1",
+    "start": 14966,
+    "end": 15332,
+    "quote": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+    "title": "R.L. Kalathia & Co vs State Of Gujarat",
+    "citation": "AIR 2011 SUPREME COURT 754",
+    "sentence_id": 69,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.8764
+   },
+   {
+    "ref": "E15",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 42656,
+    "end": 42800,
+    "quote": "Even though there was no discharge voucher, the purchaser contended that the payments made by it were in full and final settlement of the bills.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 250,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.8967
+   },
+   {
+    "ref": "E16",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 52000,
+    "end": 52411,
+    "quote": "true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 306,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.7408
+   },
+   {
+    "ref": "E17",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 41403,
+    "end": 41643,
+    "quote": "In P. K. Ramaiah, the Court was satisfied that there was a voluntary acceptance of the measurements and full and final payment of the amount found due, resulting in discharge of the contract, leaving no outstanding claim or pending dispute.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 243,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.3363
+   },
+   {
+    "ref": "E18",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 59636,
+    "end": 59947,
+    "quote": "On the other hand, if the Chief Justice/his designate comes to the conclusion that the full and final settlement receipt or discharge voucher was the result of any fraud/coercion/undue influence, he will have to hold that there was no discharge of the contract and consequently refer the dispute to arbitration.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 354,
+    "role": "RATIO",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 4.1916
+   },
+   {
+    "ref": "E19",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 18567,
+    "end": 18761,
+    "quote": "The questions of unilateral repudiation of the rights and obligations under the contract or of a full and final settlement of the contract relate to the performance or discharge of the contract.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 113,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.8811
+   },
+   {
+    "ref": "E20",
+    "document_id": "sc-e0d3efc5c258bc2d",
+    "source_version": "clean_v1",
+    "start": 4717,
+    "end": 4993,
+    "quote": "On behalf of the appellant a strong plea was made for working out such settlement but with a further plea that in the larger interest of justice and considering his precarious financial condition, the rate of interest may be reduced to a reasonable rate such as 12% per annum.",
+    "title": "Pallav Sheth vs Canara Bank",
+    "citation": "AIR 2016 SUPREME COURT 1883",
+    "sentence_id": 25,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.5151
+   },
+   {
+    "ref": "E21",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 3302,
+    "end": 4204,
+    "quote": "4. The respondent alleged that the appellant forced the respondent to accept a lower settlement; that the appellant informed the respondent that unless and until the respondent issued an undated Discharge voucher-in-advance' (in the prescribed form) acknowledging receipt of Rs.2,33,94,964/- in full and final settlement, no amount would be released towards the claim; that in that behalf, the appellant sent the format of the discharge voucher to be signed by respondent on 21.3.2006; that on account of the nonrelease of the claim, it was in a dire financial condition and it had no alternative but to yield to the coercion and pressure applied by the appellant; that therefore the respondent signed and gave the said discharge voucher, undated, as required by the insurer during the last week of March, 2006. The payment was released by the appellant only after receiving the said discharge-voucher.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 31,
+    "role": "FAC",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 3.3716
+   },
+   {
+    "ref": "E22",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 43565,
+    "end": 43822,
+    "quote": "It is significant that neither P.K. Ramaiah nor Nathani Steels disagreed with the decision in Damodar Valley Corporation but only distinguished it on the ground that there was no full and final discharge voucher showing accord and satisfaction in that case.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 255,
+    "role": "PRE_RELIED",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.583
+   },
+   {
+    "ref": "E23",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "source_version": "clean_v1",
+    "start": 61624,
+    "end": 61955,
+    "quote": "The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released.",
+    "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+    "citation": "AIR 2009 SUPREME COURT 170",
+    "sentence_id": 369,
+    "role": "ANALYSIS",
+    "authority": 3,
+    "source_kind": "court",
+    "matter_id": null,
+    "visibility": "public_research",
+    "score": 2.4797
+   }
+  ],
+  "sufficient": true,
+  "latency_ms": 84947
+ },
+ "judged": [
+  {
+   "claim": "Financial difficulty always invalidates a full and final settlement.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.83,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "not_called",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E1",
+    "E15",
+    "E19",
+    "E11"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A settlement agreed because of financial compulsion can bind a party whose decision was a free choice.",
+   "decision": "uncertain",
+   "status": "human_review",
+   "checks": {
+    "overlap": 0.7,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E9",
+    "E1",
+    "E20",
+    "E6"
+   ],
+   "label": "supported"
+  },
+  {
+   "claim": "Commercial pressure can never amount to economic duress.",
+   "decision": "reject",
+   "status": "contradicted",
+   "checks": {
+    "overlap": 0.83,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "not_called",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E9",
+    "E17",
+    "E21",
+    "E23"
+   ],
+   "label": "unsupported"
+  },
+  {
+   "claim": "A voucher demanded as a condition for releasing an admitted amount may be treated as given under economic duress.",
+   "decision": "uncertain",
+   "status": "hedged",
+   "checks": {
+    "overlap": 0.8,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true
+   },
+   "evidence": [
+    "E23",
+    "E21",
+    "E1",
+    "E9"
+   ],
+   "label": "supported"
+  }
+ ],
+ "judge_usage": {
+  "model_calls": 2,
+  "cache_hits": 0,
+  "degraded_calls": 0,
+  "retries": 0,
+  "tool_calls": 0,
+  "input_tokens": 673,
+  "output_tokens": 19,
+  "max_context_tokens": 450,
+  "models": [
+   "qwen3-4b-instruct-2507"
+  ]
+ },
+ "covered_in_pool": [
+  true,
+  true,
+  false,
+  true
+ ],
+ "covered_in_claims": [
+  false,
+  false,
+  false,
+  true
+ ],
+ "trace": [
+  {
+   "agent_name": "legal_researcher",
+   "action": "enquiry_plan",
+   "input_json": "{\"question\": \"A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.\"}",
+   "output_json": "[{\"contrary\": false, \"issue\": \"financial difficulty full-and-final settlement validity\", \"query\": \"financial difficulty invalidates full-and-final settlement judgment full-and-fin\"}, {\"contrary\": true, \"issue\": \"factual basis for settlement validity\", \"query\": \"settlement validity factual circumstances financial hardship specific case\"}, {\"contrary\": true, \"issue\": \"conditions under which settlement deemed unconscionable\", \"query\": \"unconscionable settlement financial hardship equitable consideration\"}]",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147265.5476263
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"financial difficulty invalidates full-and-final settlement judgment full-and-fin financial difficulty full-and-final settlement validity\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0037\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 64900, \"source_start\": 62900, \"source_version\": \"rag_metadata\", \"text\": \". The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The 44 accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The `accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages.\\n\\nThe respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\\n\\n29. Let us now examine the receipt that has been taken in this case. It is undated and is in a pro forma furnished by the appellant containing irrelevant and inappropriate statements. It states : \\\"I/we hereby assign to the company, my/our right to the affected property stolen which shall, in the event of their recovery, be the property of the company\\\". The claim was not in regard to theft of any property nor was the claim being settled in respect of a theft claim. We are referring to this aspect only to show how claimants are required to sign on the dotted line, an\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0036\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03279, \"source_end\": 63200, \"source_start\": 61200, \"source_version\": \"rag_metadata\", \"text\": \"of the Lok Adalat. After settlement by way of accord and satisfaction, there can be no reference to arbitration. (ii) A claimant makes several claims. The admitted or undisputed claims are paid. Thereafter negotiations are held for settlement of the disputed claims resulting in an agreement in writing settling all the pending claims and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. After the contract is discharged by 43 such accord and satisfaction, neither the contract nor any dispute survives for consideration. There cannot be any reference of any dispute to arbitration thereafter. (iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the cla\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:metadata:0011\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"metadata\", \"score\": 0.02295, \"source_end\": 20700, \"source_start\": 18700, \"source_version\": \"rag_metadata\", \"text\": \"s.\\n\\nOne is whether the claim made in the arbitration is barred by limitation under the relevant provisions of the Limitation Act and secondly, whether the claim made for application under Section 20 is barred. In order to be a valid claim for reference under Section 20 of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in question applied and, thirdly, that must be within time as stipulated in Section 20 of the Act.\\n\\nIt was held that having regard to the fact that the existence of an arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable. It was observed: In order to be entitled to ask for a reference under Section 20 of the Act, there must be an entitlement to money and a difference or dispute in respect of the same. It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the",
+   "status": "ok",
+   "latency_ms": 14.4,
+   "started_at": 1798147265.5477493
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-c99fe723734e332b\", \"sc-737608da632f41d1\"], \"exclude\": [], \"k\": 4, \"query\": \"financial difficulty invalidates full-and-final settlement judgment full-and-fin financial difficulty full-and-final settlement validity\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 62910, \"matter_id\": null, \"quote\": \"Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 7.092, \"sentence_id\": 377, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 62774, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 45830, \"matter_id\": null, \"quote\": \"This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 4.8751, \"sentence_id\": 265, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 45420, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 51173, \"matter_id\": null, \"quote\": \"None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 4.6801, \"sentence_id\": 300, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 50879, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 16574, \"matter_id\": null, \"quote\": \"In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \\\"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.5915, \"sentence_id\": 97, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 16286, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 14.0,
+   "started_at": 1798147265.5623357
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"settlement validity factual circumstances financial hardship specific case factual basis for settlement validity\"}",
+   "output_json": "[{\"chunk_id\": \"sc-fa4530cbd5f1c29a:metadata:0004\", \"decision_date\": \"2016-05-05\", \"document_id\": \"sc-fa4530cbd5f1c29a\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 8800, \"source_start\": 6800, \"source_version\": \"rag_metadata\", \"text\": \" younger brother of the deceased was within the knowledge of the State. Similarly, the State was aware that the brother does not fall within the definition of dependent at the relevant time and still the State authorities obtained the undertaking from the appellant that he would maintain the family of the deceased once given the appointment. 21) In our considered view, the aforesaid facts would clearly show that it was a conscious decision taken by the State for giving an appointment to the appellant for the benefit of the family members of the deceased who were facing financial hardship due to sudden demise of their bread earner.\\n\\nThe appellant being the only close relative of the deceased could be given the appointment in the circumstances prevailing in the family. In our view, it was a right decision taken by the State as a welfare state to help the family of the deceased at the time of need of the family.\\n\\n22) In these circumstances, we are of the view that there was no justification on the part of the State to woke up after the lapse of 15 years and terminate the services of the appellant on such ground. In any case, we are of the view that whether it was a conscious decision of the State to give appointment to the appellant as we have held above or a case of mistake on the part of the State in giving appointment to the appellant which now as per the State was contrary to the policy as held by the learned Single Judge, the State by their own conduct having condoned their lapse due to passage of time of 15 years, it was too late on the part of the State to have raised such ground for cancelling the appellant's appointment and terminating his services. It was more so because the appellant was not responsible for making any false declaration and nor he suppressed any material fact for securing the appointment. The State was, therefore, not entitled to take advantage of their own mistake if they felt it to be so. The position would have been different if the appell\", \"title\": \"Md Zamil Ahmed vs State Of Bihar & Ors\"}, {\"chunk_id\": \"sc-79a891c57de78137:metadata:0002\", \"decision_date\": \"2003-02-17\", \"document_id\": \"sc-79a891c57de78137\", \"profile\": \"metadata\", \"score\": 0.03279, \"source_end\": 5400, \"source_start\": 3400, \"source_version\": \"rag_metadata\", \"text\": \"ing for the appellant contends that the courts below have erred in coming to the conclusion that greater hardship would be caused to the respondent if eviction is ordered inspite of the fact they came to the conclusion that the appellant landlord genuinely required the suit premises for his and his family's use and occupation. He contended that the appellant was doing business in Bijapur City and he had no property of his own where he could reside, therefore, with the said intention he had purchased suit schedule property. He also pointed out that the appellant with his family was residing in rented premises, therefore, the courts below have erred in coming the conclusion that the comparative hardship was greater for the respondent. He also contended that the High Court erred in not applying the principles laid down in the earlier judgment of the said court in the case reported in (1969 (2) Mysore Law Journal 394) wherein it was specifically held that if the landlord who is residing in a rented property seeks eviction of a suit premises purchased by him, establishes that he requires the said premises for his bonafide use and occupation then the question of hardship should be decided in favour of the landlord. The learned counsel complains that the High Court has merely brushed aside the said judgment by stating that the said judgment cannot be applied to the facts of the case in hand. Mrs.K.Sarada Devi learned counsel for the respondent, however, points out that the High Court though came to the conclusion that the claim of the landlord under Section 21(1)(h) of the Act was bonafide and reasonable, it also observed that landlord has secured the premises apparently in a game of speculation, therefore, the High Court was justified in holding that the comparative hardship was in favour of the tenant. We have heard learned counsel for the parties and perused the records. Learned District Judge while dealing with the question of requirement of the landlord to occupy the \", \"title\": \"Bhimanagouda Basanagouda Patil vs Mohammad Gudusaheb\"}, {\"chunk_id\": \"sc-79a891c57de78137:metadata:0004\", \"decision_date\": \"2003-02-17\", \"document_id\": \"sc-79a891c57de78137\", \"profile\": \"metadata\", \"score\": 0.03151, \"source_end\": 8800, \"source_start\": 6800, \"source_version\": \"rag_metadata\", \"text\": \" claim under Section 21(1)(h) was bonafide which we think it is, then the same cannot be otherwise for the purpose of Section 21(4) of the Act. We have perused the material on record based on which the courts below have given the finding as to comparative hardship in favour of the respondent. The learned District Judge while coming to the conclusion on this question held because the landlord has purchased the premises in question, he should be deemed to be an affluent person. While tenant who has a large family whose earning capacity is about Rs.20/- per day ought to be held to suffer greater hardship, if an eviction is ordered. Therefore, the learned District Judge held comparative hardship in favour of the tenant solely on the basis of affluence of the parties. If this is the correct approach then an affluent landlord can never get possession of his premises, even if he proves all his bonafide needs. The fact that a person has a capacity to purchase the property cannot be the sole ground to hold against the landlord while deciding the question of comparative hardship. If the purchase is pursuant to a genuine need of ",
+   "status": "ok",
+   "latency_ms": 12.4,
+   "started_at": 1798147265.576478
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-fa4530cbd5f1c29a\", \"sc-79a891c57de78137\", \"sc-6131dc71b666e8d9\", \"sc-6e67584e2c0476ab\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d49d61fc4803b680\", 16286]], \"k\": 4, \"query\": \"settlement validity factual circumstances financial hardship specific case factual basis for settlement validity\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIRONLINE 2012 SC 460\", \"document_id\": \"sc-6131dc71b666e8d9\", \"end\": 7296, \"matter_id\": null, \"quote\": \"6) All the learned senior counsel fairly admitted that as per [Section 20(1)] of the Specific Relief Act, 1963 it is only discretionary relief depending upon various factual aspects to be established by the party(s) approaching the Court.\", \"ref\": \"\", \"role\": \"STA\", \"score\": 1.5567, \"sentence_id\": 35, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 7058, \"title\": \"Vasanti Bhat vs Premlata A Agarwal & Anr Etc\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2016 SUPREME COURT 2237\", \"document_id\": \"sc-fa4530cbd5f1c29a\", \"end\": 7104, \"matter_id\": null, \"quote\": \"21) In our considered view, the aforesaid facts would clearly show that it was a conscious decision taken by the State for giving an appointment to the appellant for the benefit of the family members of the deceased who were facing financial hardship due to sudden demise of their bread earner.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 1.5107, \"sentence_id\": 40, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 6810, \"title\": \"Md Zamil Ahmed vs State Of Bihar & Ors\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 3.7,
+   "started_at": 1798147265.5889986
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"unconscionable settlement financial hardship equitable consideration conditions under which settlement deemed unconscionable\"}",
+   "output_json": "[{\"chunk_id\": \"sc-79a891c57de78137:metadata:0004\", \"decision_date\": \"2003-02-17\", \"document_id\": \"sc-79a891c57de78137\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 8800, \"source_start\": 6800, \"source_version\": \"rag_metadata\", \"text\": \" claim under Section 21(1)(h) was bonafide which we think it is, then the same cannot be otherwise for the purpose of Section 21(4) of the Act. We have perused the material on record based on which the courts below have given the finding as to comparative hardship in favour of the respondent. The learned District Judge while coming to the conclusion on this question held because the landlord has purchased the premises in question, he should be deemed to be an affluent person. While tenant who has a large family whose earning capacity is about Rs.20/- per day ought to be held to suffer greater hardship, if an eviction is ordered. Therefore, the learned District Judge held comparative hardship in favour of the tenant solely on the basis of affluence of the parties. If this is the correct approach then an affluent landlord can never get possession of his premises, even if he proves all his bonafide needs. The fact that a person has a capacity to purchase the property cannot be the sole ground to hold against the landlord while deciding the question of comparative hardship. If the purchase is pursuant to a genuine need of the landlord the said purchase has to be given due weightage unless, of course, the purchase is actuated by collateral consideration. In the instant case both the High Court and the District Court having upheld that claim of the landlord as to his bonafide need under Section 21(1)(h) they could not have denied the relief solely on the ground that he is an affluent person. In this case, it is on record which is accepted by the courts below that the landlord is residing in Bijapur City, doing business and is staying with his family in a rented house. It is also the findings of both the courts below that he has purchased the property for his own use and occupation and is now seeking eviction on that ground. Courts below having found his claim for occupation being genuine, while considering the question of comparative hardship they ought to have taken note\", \"title\": \"Bhimanagouda Basanagouda Patil vs Mohammad Gudusaheb\"}, {\"chunk_id\": \"sc-79a891c57de78137:metadata:0005\", \"decision_date\": \"2003-02-17\", \"document_id\": \"sc-79a891c57de78137\", \"profile\": \"metadata\", \"score\": 0.03252, \"source_end\": 10500, \"source_start\": 8500, \"source_version\": \"rag_metadata\", \"text\": \"o the findings of both the courts below that he has purchased the property for his own use and occupation and is now seeking eviction on that ground. Courts below having found his claim for occupation being genuine, while considering the question of comparative hardship they ought to have taken note of the hardship the landlord would have suffered by not occupying his own premises as against the hardship the tenant would suffer by having to move out to another place. This was not done by the courts below. The learned District Judge considered only the affluence of the landlord without considering the hardship of having to continue in a rented house, while the High Court took a contradicting view in regard to the bonafide of the purchase of the house by the landlord. It also did not really compare the hardship of the two parties. Therefore, we have considered that aspect of the case and we are of the opinion assuming there will be some hardship to the tenant by having to vacate the premises, same can be mitigated by granting a reasonable time to vacate, bearing in mind the fact that the tenant has been residing in the suit house for considerably long period of time and this litigation itself has consumed nearly 12 years and the tenant has not taken any steps to find out any alternate accommodation. For the said reasons, we are of the opinion that the comparative hardship that may be suffered by the landlord will be greater than that of the tenant, and what little hardship that may be suffered by the tenant on facts of this case can be mitigated by granting him two years' time to vacate the suit schedule premises. In the said view of the matter, this appeal succeeds, the judgments impugned are set aside and the eviction petition filed by the landlord under Section 21(1)(h) of the Karnataka Rent Control Act is allowed. We, however, give time till 31st of March, 2005 to the tenant to vacate the suit schedule premises on the condition that he files the usual undertaking \", \"title\": \"Bhimanagouda Basanagouda Patil vs Mohammad Gudusaheb\"}, {\"chunk_id\": \"sc-73f8e5040cbd8f39:metadata:0004\", \"decision_date\": \"2009-02-27\", \"document_id\": \"sc-73f8e5040cbd8f39\", \"profile\": \"metadata\", \"score\": 0.03083, \"source_end\": 8800, \"source_start\": 6800, \"source_version\": \"rag_metadata\", \"text\": \"was held by this Court that the interest can be awarded in terms of an agreement or statutory provisions and it can also be awarded by reason of usage or trade having the force of law or on equitable considerations but the same cannot be awarded by way of damages except in cases where money due is wrongfully withheld and there are equitable grounds therefor, for which a written demand is mandatory. It was further held that in absence of any agreement or statutory provision or a mercantile usage, interest payable can be only at the market rate and such interest is payable upon establishment of totality of circumstances justifying exercise of such equitable jurisdiction. It was also held that in ascertaining the rate of interest the courts of law can take judicial notice of both inflation as also fall in bank rate of interest. The bank rate of interest both for commercial purposes and other purposes has been the subject-matter of statutory provisions as also the judge-made laws. In the said case reference was made to the decisions in Kaushnuma Begum v. New India Assurance Co. Ltd. (2001) 2 SCC 9, H.S. Ahammed ",
+   "status": "ok",
+   "latency_ms": 9.8,
+   "started_at": 1798147265.5928292
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-79a891c57de78137\", \"sc-73f8e5040cbd8f39\", \"sc-ab2a746e4d3deaf9\", \"sc-1b274f17b9d58518\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d49d61fc4803b680\", 16286], [\"sc-6131dc71b666e8d9\", 7058], [\"sc-fa4530cbd5f1c29a\", 6810]], \"k\": 4, \"query\": \"unconscionable settlement financial hardship equitable consideration conditions under which settlement deemed unconscionable\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 3171\", \"document_id\": \"sc-73f8e5040cbd8f39\", \"end\": 6858, \"matter_id\": null, \"quote\": \"Exchange Board of India], (2004) 8 SCC 524, where it was held by this Court that the interest can be awarded in terms of an agreement or statutory provisions and it can also be awarded by reason of usage or trade having the force of law or on equitable considerations but the same cannot be awarded by way of damages except in cases where money due is wrongfully withheld and there are equitable grounds therefor, for which a written demand is mandatory.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.6709, \"sentence_id\": 39, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 6404, \"title\": \"C.K.Sasankan vs Dhanalakshmi Bank Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 6555, \"matter_id\": null, \"quote\": \"Finally on March 21st 2006 the insurers have sent us a voucher for the sum of Rs.2,33,94,94 which considering our dire financial condition, and the continuous failed promises from the insurers, we have had no choice but to accept.\", \"ref\": \"\", \"role\": \"FAC\", \"score\": 1.9222, \"sentence_id\": 47, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 6325, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 63744, \"matter_id\": null, \"quote\": \"Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 1.9056, \"sentence_id\": 388, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 63579, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"1999-02-03\", \"document_id\": \"sc-1b274f17b9d58518\", \"end\": 12464, \"matter_id\": null, \"quote\": \"[(1995) 5 SCC 115] this Court observed with reference to Sections 16[c] and 20 of the Act that the continuous readiness and willingness on the part of the plaintiff is a condition precedent to grant the relief of specific performance and that this circumstance is material and relevant and is required to be considered by the Court while granting or refusing to grant the relief.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 1.5938, \"sentence_id\": 62, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 12085, \"title\": \"V.S. Palanichamy Chettiar Firm vs C. Alagappan & Another\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 7.5,
+   "started_at": 1798147265.6028268
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:follow_citations",
+   "input_json": "{\"document_id\": \"sc-ab2a746e4d3deaf9\"}",
+   "output_json": "[{\"cited\": \"State of Maharashtra v. Nav Bharat Builders\", \"in_library\": false, \"reporter\": \"1994 Supp (3) SCC 83\", \"resolved_document_id\": null, \"sentence_ids\": [77]}, {\"cited\": \"M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.]\", \"in_library\": false, \"reporter\": \"1994 Supp (3) SCC 126\", \"resolved_document_id\": null, \"sentence_ids\": [77, 78]}, {\"cited\": \"Nathani Steels Ltd. v. Associated Constructions\", \"in_library\": false, \"reporter\": \"1995 Supp (3) SCC 324\", \"resolved_document_id\": null, \"sentence_ids\": [78]}, {\"cited\": \"Damodar Valley Corporation v. K. K.Kar\", \"in_library\": false, \"reporter\": \"1974 (1) SCC 141\", \"resolved_document_id\": null, \"sentence_ids\": [85]}, {\"cited\": \"M/s. Bharat Heavy Electricals Ltd., Ranipur v. M/s. Amar Nath Bhan Prakash\", \"in_library\": false, \"reporter\": \"1982 (1) SCC 625\", \"resolved_document_id\": null, \"sentence_ids\": [85]}, {\"cited\": \"Union of India vs. L. K. Ahuja & Co.\", \"in_library\": false, \"reporter\": \"1988 (3) SCC 76\", \"resolved_document_id\": null, \"sentence_ids\": [85, 86, 260, 261]}, {\"cited\": \"Jayesh Engineering Works v. New India Assurance Co. Ltd.\", \"in_library\": false, \"reporter\": \"2000 ([10) SCC 178\", \"resolved_document_id\": null, \"sentence_ids\": [86, 87]}, {\"cited\": \"Chairman & Managing Director, NTPC Ltd. v. Reshmi Constructions, Builders & Contractors\", \"in_library\": true, \"reporter\": \"2004 ([2) SCC 663\", \"resolved_document_id\": \"sc-d49d61fc4803b680\", \"sentence_ids\": [87]}, {\"cited\": \"Ambica Construction v. Union of India\", \"in_library\": false, \"reporter\": \"2006 (13) SCC 475\", \"resolved_document_id\": null, \"sentence_ids\": [87]}, {\"cited\": \"Union of India v. Kishorilal Gupta & Bros.\", \"in_library\": false, \"reporter\": \"1960 (1) SCR 493\", \"resolved_document_id\": null, \"sentence_ids\": [95, 96]}, {\"cited\": \"Naithani Jute Mills Ltd. vs. Khyaliram Jagannath\", \"in_library\": false, \"reporter\": \"AIR 1968 SC 522\", \"resolved_document_id\": null, \"sentence_ids\": [110]}, {\"cited\": \"Damodar Valley Corporation vs. K. K. Kar\", \"in_library\": false, \"reporter\": \"1974 ([1) SCC 141\", \"resolved_document_id\": null, \"sentence_ids\": [110]}, {\"cited\": \"Indian Drugs & Pharmaceuticals Ltd. vs. Indo Swiss Synthetic Gem Manufacturing Co. Ltd.\", \"in_library\": false, \"reporter\": \"1996 (1) SCC 54\", \"resolved_document_id\": null, \"sentence_ids\": [110, 111]}, {\"cited\": \"SBP & Co. vs. Patel Engineering Ltd.\", \"in_library\": false, \"reporter\": \"2005 (8) SCC 618\", \"resolved_document_id\": null, \"sentence_ids\": [126, 127]}, {\"cited\": \"Payana Reena Saminathan vs. Pana Lana Palaniappa\", \"in_library\": false, \"reporter\": \"41 IA 142\", \"resolved_document_id\": null, \"sentence_ids\": [192]}, {\"cited\": \"United India Insurance Co. Ltd., vs. Ajmer Singh Cotton & General Mills\", \"in_library\": false, \"reporter\": \"1999 (6) SCC 400\", \"resolved_document_id\": null, \"sentence_ids\": [311, 312]}, {\"cited\": \"National Insurance Co. Ltd. vs. Nipha Exports (P) Ltd.\", \"in_library\": false, \"reporter\": \"2006 (8) SCC 156\", \"resolved_document_id\": null, \"sentence_ids\": [318, 319]}, {\"cited\": \"National Insurance Co. Ltd., vs. Sehtia Shoes\", \"in_library\": false, \"reporter\": \"2008 (5) SCC 400\", \"resolved_document_id\": null, \"sentence_ids\": [319, 320, 321]}, {\"cited\": \"Central Inland Water Transport Corporation Ltd. vs. Brojo Nath Ganguly\", \"in_library\": false, \"reporter\": \"1986 (3) SCC 156\", \"resolved_document_id\": null, \"sentence_ids\": [321]}]",
+   "status": "ok",
+   "latency_ms": 15.7,
+   "started_at": 1798147265.6104505
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": null, \"document_ids\": [\"sc-d49d61fc4803b680\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d49d61fc4803b680\", 16286], [\"sc-6131dc71b666e8d9\", 7058], [\"sc-fa4530cbd5f1c29a\", 6810], [\"sc-73f8e5040cbd8f39\", 6404], [\"sc-ab2a746e4d3deaf9\", 6325], [\"sc-ab2a746e4d3deaf9\", 63579], [\"sc-1b274f17b9d58518\", 12085]], \"k\": 6, \"query\": \"Financial difficulty necessarily invalidates every full-and-final settlement.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 19630, \"matter_id\": null, \"quote\": \"In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\\\"\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.6503, \"sentence_id\": 112, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 19412, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 1484, \"matter_id\": null, \"quote\": \"1. This is to certify that we have received all payment in full and final settlement of the supplied and services rendered and/ or all work performed by us in respect of the above referred LOA/ Contract and we have no other claims whatsoever final or otherwise outstanding against NTPC.\", \"ref\": \"\", \"role\": \"FAC\", \"score\": 1.5902, \"sentence_id\": 12, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 1198, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2004 SUPREME COURT 1330\", \"document_id\": \"sc-d49d61fc4803b680\", \"end\": 19795, \"matter_id\": null, \"quote\": \"The full and final satisfaction was acknowledged by a separate receipt in writing.\", \"ref\": \"\", \"role\": \"PRE_NOT_RELIED\", \"score\": 1.3581, \"sentence_id\": 114, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 19713, \"title\": \"Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 2.8,
+   "started_at": 1798147265.6262763
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"Financial difficulty  invalidates  full-and-final settlement.\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0037\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 64900, \"source_start\": 62900, \"source_version\": \"rag_metadata\", \"text\": \". The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The 44 accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The `accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages.\\n\\nThe respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\\n\\n29. Let us now examine the receipt that has been taken in this case. It is undated and is in a pro forma furnished by the appellant containing irrelevant and inappropriate statements. It states : \\\"I/we hereby assign to the company, my/our right to the affected property stolen which shall, in the event of their recovery, be the property of the company\\\". The claim was not in regard to theft of any property nor was the claim being settled in respect of a theft claim. We are referring to this aspect only to show how claimants are required to sign on the dotted line, an\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0036\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03279, \"source_end\": 63200, \"source_start\": 61200, \"source_version\": \"rag_metadata\", \"text\": \"of the Lok Adalat. After settlement by way of accord and satisfaction, there can be no reference to arbitration. (ii) A claimant makes several claims. The admitted or undisputed claims are paid. Thereafter negotiations are held for settlement of the disputed claims resulting in an agreement in writing settling all the pending claims and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. After the contract is discharged by 43 such accord and satisfaction, neither the contract nor any dispute survives for consideration. There cannot be any reference of any dispute to arbitration thereafter. (iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the cla\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:metadata:0011\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"metadata\", \"score\": 0.02341, \"source_end\": 20700, \"source_start\": 18700, \"source_version\": \"rag_metadata\", \"text\": \"s.\\n\\nOne is whether the claim made in the arbitration is barred by limitation under the relevant provisions of the Limitation Act and secondly, whether the claim made for application under Section 20 is barred. In order to be a valid claim for reference under Section 20 of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in question applied and, thirdly, that must be within time as stipulated in Section 20 of the Act.\\n\\nIt was held that having regard to the fact that the existence of an arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable. It was observed: In order to be entitled to ask for a reference under Section 20 of the Act, there must be an entitlement to money and a difference or dispute in respect of the same. It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the",
+   "status": "ok",
+   "latency_ms": 10.3,
+   "started_at": 1798147265.6292334
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": \"limits\", \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-efbf193a24e75f12\", \"sc-e0d3efc5c258bc2d\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d49d61fc4803b680\", 16286], [\"sc-6131dc71b666e8d9\", 7058], [\"sc-fa4530cbd5f1c29a\", 6810], [\"sc-73f8e5040cbd8f39\", 6404], [\"sc-ab2a746e4d3deaf9\", 6325], [\"sc-ab2a746e4d3deaf9\", 63579], [\"sc-1b274f17b9d58518\", 12085], [\"sc-d49d61fc4803b680\", 19412], [\"sc-d49d61fc4803b680\", 1198], [\"sc-d49d61fc4803b680\", 19713]], \"k\": 3, \"query\": \"Financial difficulty  invalidates  full-and-final settlement.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2011 SUPREME COURT 754\", \"document_id\": \"sc-efbf193a24e75f12\", \"end\": 15332, \"matter_id\": null, \"quote\": \"(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \\\"without prejudice\\\" or by issuing No Due Certificate'.\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 4.8764, \"sentence_id\": 69, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 14966, \"title\": \"R.L. Kalathia & Co vs State Of Gujarat\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 42800, \"matter_id\": null, \"quote\": \"Even though there was no discharge voucher, the purchaser contended that the payments made by it were in full and final settlement of the bills.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 3.8967, \"sentence_id\": 250, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 42656, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 52411, \"matter_id\": null, \"quote\": \"true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.7408, \"sentence_id\": 306, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 52000, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 12.9,
+   "started_at": 1798147265.6396916
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"Financial difficulty  invalidates  full-and-final settlement.\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0037\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 64900, \"source_start\": 62900, \"source_version\": \"rag_metadata\", \"text\": \". The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The 44 accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The `accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages.\\n\\nThe respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\\n\\n29. Let us now examine the receipt that has been taken in this case. It is undated and is in a pro forma furnished by the appellant containing irrelevant and inappropriate statements. It states : \\\"I/we hereby assign to the company, my/our right to the affected property stolen which shall, in the event of their recovery, be the property of the company\\\". The claim was not in regard to theft of any property nor was the claim being settled in respect of a theft claim. We are referring to this aspect only to show how claimants are required to sign on the dotted line, an\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0036\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03279, \"source_end\": 63200, \"source_start\": 61200, \"source_version\": \"rag_metadata\", \"text\": \"of the Lok Adalat. After settlement by way of accord and satisfaction, there can be no reference to arbitration. (ii) A claimant makes several claims. The admitted or undisputed claims are paid. Thereafter negotiations are held for settlement of the disputed claims resulting in an agreement in writing settling all the pending claims and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. After the contract is discharged by 43 such accord and satisfaction, neither the contract nor any dispute survives for consideration. There cannot be any reference of any dispute to arbitration thereafter. (iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the cla\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:metadata:0011\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"metadata\", \"score\": 0.02341, \"source_end\": 20700, \"source_start\": 18700, \"source_version\": \"rag_metadata\", \"text\": \"s.\\n\\nOne is whether the claim made in the arbitration is barred by limitation under the relevant provisions of the Limitation Act and secondly, whether the claim made for application under Section 20 is barred. In order to be a valid claim for reference under Section 20 of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in question applied and, thirdly, that must be within time as stipulated in Section 20 of the Act.\\n\\nIt was held that having regard to the fact that the existence of an arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable. It was observed: In order to be entitled to ask for a reference under Section 20 of the Act, there must be an entitlement to money and a difference or dispute in respect of the same. It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the",
+   "status": "ok",
+   "latency_ms": 9.8,
+   "started_at": 1798147265.6527677
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": \"holds\", \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-efbf193a24e75f12\", \"sc-e0d3efc5c258bc2d\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d49d61fc4803b680\", 16286], [\"sc-6131dc71b666e8d9\", 7058], [\"sc-fa4530cbd5f1c29a\", 6810], [\"sc-73f8e5040cbd8f39\", 6404], [\"sc-ab2a746e4d3deaf9\", 6325], [\"sc-ab2a746e4d3deaf9\", 63579], [\"sc-1b274f17b9d58518\", 12085], [\"sc-d49d61fc4803b680\", 19412], [\"sc-d49d61fc4803b680\", 1198], [\"sc-d49d61fc4803b680\", 19713], [\"sc-efbf193a24e75f12\", 14966], [\"sc-ab2a746e4d3deaf9\", 42656], [\"sc-ab2a746e4d3deaf9\", 52000]], \"k\": 3, \"query\": \"Financial difficulty  invalidates  full-and-final settlement.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 41643, \"matter_id\": null, \"quote\": \"In P. K. Ramaiah, the Court was satisfied that there was a voluntary acceptance of the measurements and full and final payment of the amount found due, resulting in discharge of the contract, leaving no outstanding claim or pending dispute.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 4.3363, \"sentence_id\": 243, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 41403, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 59947, \"matter_id\": null, \"quote\": \"On the other hand, if the Chief Justice/his designate comes to the conclusion that the full and final settlement receipt or discharge voucher was the result of any fraud/coercion/undue influence, he will have to hold that there was no discharge of the contract and consequently refer the dispute to arbitration.\", \"ref\": \"\", \"role\": \"RATIO\", \"score\": 4.1916, \"sentence_id\": 354, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 59636, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 18761, \"matter_id\": null, \"quote\": \"The questions of unilateral repudiation of the rights and obligations under the contract or of a full and final settlement of the contract relate to the performance or discharge of the contract.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 3.8811, \"sentence_id\": 113, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 18567, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 12.5,
+   "started_at": 1798147265.6627216
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"Financial difficulty alone invalidates a full-and-final settlement.\", \"evidence\": [\"E1\", \"E14\", \"E11\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.32, \"drops_condition\": true, \"evidence_has_exception\": true, \"model_verdict\": \"contradicted\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.71, \"spans_exact\": true, \"status\": \"human_review\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147296.8514695
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"Full-and-final settlement may still be valid despite financial difficulty.\", \"evidence\": [\"E6\", \"E4\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": false, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.5, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147299.6302583
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"Whether settlement is full and final is a dispute to be resolved by arbitrator or court.\", \"evidence\": [\"E11\", \"E2\", \"E4\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": false, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.86, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147303.7080927
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:search_judgments",
+   "input_json": "{\"k\": 8, \"profile\": \"metadata\", \"query\": \"Financial difficulty  invalidates  full-and-final settlement.\"}",
+   "output_json": "[{\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0037\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03333, \"source_end\": 64900, \"source_start\": 62900, \"source_version\": \"rag_metadata\", \"text\": \". The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement. Only a few days thereafter, the admitted amount mentioned in the voucher is paid. The 44 accord and satisfaction in such a case is not voluntary but under duress, compulsion and coercion. The coercion is subtle, but very much real. The `accord' is not by free consent. The arbitration agreement can thus be invoked to refer the disputes to arbitration. (v) A claimant makes a claim for a huge sum, by way of damages.\\n\\nThe respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\\n\\n29. Let us now examine the receipt that has been taken in this case. It is undated and is in a pro forma furnished by the appellant containing irrelevant and inappropriate statements. It states : \\\"I/we hereby assign to the company, my/our right to the affected property stolen which shall, in the event of their recovery, be the property of the company\\\". The claim was not in regard to theft of any property nor was the claim being settled in respect of a theft claim. We are referring to this aspect only to show how claimants are required to sign on the dotted line, an\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-ab2a746e4d3deaf9:metadata:0036\", \"decision_date\": \"2008-09-18\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"profile\": \"metadata\", \"score\": 0.03279, \"source_end\": 63200, \"source_start\": 61200, \"source_version\": \"rag_metadata\", \"text\": \"of the Lok Adalat. After settlement by way of accord and satisfaction, there can be no reference to arbitration. (ii) A claimant makes several claims. The admitted or undisputed claims are paid. Thereafter negotiations are held for settlement of the disputed claims resulting in an agreement in writing settling all the pending claims and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. After the contract is discharged by 43 such accord and satisfaction, neither the contract nor any dispute survives for consideration. There cannot be any reference of any dispute to arbitration thereafter. (iii) A contractor executes the work and claims payment of say Rupees Ten Lakhs as due in terms of the contract. The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released. The contractor who is hard pressed for funds and keen to get the admitted amount released, signs on the dotted line either in a printed form or otherwise, stating that the amount is received in full and final settlement. In such a case, the discharge is under economic duress on account of coercion employed by the employer. Obviously, the discharge voucher cannot be considered to be voluntary or as having resulted in discharge of the contract by accord and satisfaction. It will not be a bar to arbitration. (iv) An insured makes a claim for loss suffered. The claim is neither admitted nor rejected. But the insured is informed during discussions that unless the claimant gives a full and final voucher for a specified amount (far lesser than the amount claimed by the insured), the entire claim will be rejected. Being in financial difficulties, the cla\", \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\"}, {\"chunk_id\": \"sc-d49d61fc4803b680:metadata:0011\", \"decision_date\": \"2004-01-05\", \"document_id\": \"sc-d49d61fc4803b680\", \"profile\": \"metadata\", \"score\": 0.02341, \"source_end\": 20700, \"source_start\": 18700, \"source_version\": \"rag_metadata\", \"text\": \"s.\\n\\nOne is whether the claim made in the arbitration is barred by limitation under the relevant provisions of the Limitation Act and secondly, whether the claim made for application under Section 20 is barred. In order to be a valid claim for reference under Section 20 of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in question applied and, thirdly, that must be within time as stipulated in Section 20 of the Act.\\n\\nIt was held that having regard to the fact that the existence of an arbitration agreement was not denied and there had been an assertion of claim and denial thereof, the matter would be arbitrable. It was observed: In order to be entitled to ask for a reference under Section 20 of the Act, there must be an entitlement to money and a difference or dispute in respect of the same. It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment get weakened but the",
+   "status": "ok",
+   "latency_ms": 12.1,
+   "started_at": 1798147303.7082062
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "tool:find_passages",
+   "input_json": "{\"direction\": \"limits\", \"document_ids\": [\"sc-ab2a746e4d3deaf9\", \"sc-d49d61fc4803b680\", \"sc-efbf193a24e75f12\", \"sc-e0d3efc5c258bc2d\"], \"exclude\": [[\"sc-ab2a746e4d3deaf9\", 62774], [\"sc-ab2a746e4d3deaf9\", 45420], [\"sc-ab2a746e4d3deaf9\", 50879], [\"sc-d49d61fc4803b680\", 16286], [\"sc-6131dc71b666e8d9\", 7058], [\"sc-fa4530cbd5f1c29a\", 6810], [\"sc-73f8e5040cbd8f39\", 6404], [\"sc-ab2a746e4d3deaf9\", 6325], [\"sc-ab2a746e4d3deaf9\", 63579], [\"sc-1b274f17b9d58518\", 12085], [\"sc-d49d61fc4803b680\", 19412], [\"sc-d49d61fc4803b680\", 1198], [\"sc-d49d61fc4803b680\", 19713], [\"sc-efbf193a24e75f12\", 14966], [\"sc-ab2a746e4d3deaf9\", 42656], [\"sc-ab2a746e4d3deaf9\", 52000], [\"sc-ab2a746e4d3deaf9\", 41403], [\"sc-ab2a746e4d3deaf9\", 59636], [\"sc-ab2a746e4d3deaf9\", 18567]], \"k\": 4, \"query\": \"Financial difficulty  invalidates  full-and-final settlement.\"}",
+   "output_json": "[{\"authority\": 3, \"citation\": \"AIR 2016 SUPREME COURT 1883\", \"document_id\": \"sc-e0d3efc5c258bc2d\", \"end\": 4993, \"matter_id\": null, \"quote\": \"On behalf of the appellant a strong plea was made for working out such settlement but with a further plea that in the larger interest of justice and considering his precarious financial condition, the rate of interest may be reduced to a reasonable rate such as 12% per annum.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 3.5151, \"sentence_id\": 25, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 4717, \"title\": \"Pallav Sheth vs Canara Bank\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 4204, \"matter_id\": null, \"quote\": \"4. The respondent alleged that the appellant forced the respondent to accept a lower settlement; that the appellant informed the respondent that unless and until the respondent issued an undated Discharge voucher-in-advance' (in the prescribed form) acknowledging receipt of Rs.2,33,94,964/- in full and final settlement, no amount would be released towards the claim; that in that behalf, the appellant sent the format of the discharge voucher to be signed by respondent on 21.3.2006; that on account of the nonrelease of the claim, it was in a dire financial condition and it had no alternative but to yield to the coercion and pressure applied by the appellant; that therefore the respondent signed and gave the said discharge voucher, undated, as required by the insurer during the last week of March, 2006. The payment was released by the appellant only after receiving the said discharge-voucher.\", \"ref\": \"\", \"role\": \"FAC\", \"score\": 3.3716, \"sentence_id\": 31, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 3302, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 43822, \"matter_id\": null, \"quote\": \"It is significant that neither P.K. Ramaiah nor Nathani Steels disagreed with the decision in Damodar Valley Corporation but only distinguished it on the ground that there was no full and final discharge voucher showing accord and satisfaction in that case.\", \"ref\": \"\", \"role\": \"PRE_RELIED\", \"score\": 2.583, \"sentence_id\": 255, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 43565, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}, {\"authority\": 3, \"citation\": \"AIR 2009 SUPREME COURT 170\", \"document_id\": \"sc-ab2a746e4d3deaf9\", \"end\": 61955, \"matter_id\": null, \"quote\": \"The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released.\", \"ref\": \"\", \"role\": \"ANALYSIS\", \"score\": 2.4797, \"sentence_id\": 369, \"source_kind\": \"court\", \"source_version\": \"clean_v1\", \"start\": 61624, \"title\": \"National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd\", \"visibility\": \"public_research\"}]",
+   "status": "ok",
+   "latency_ms": 11.1,
+   "started_at": 1798147303.7205372
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"Financial difficulty does not necessarily invalidate a full-and-final settlement; settlements can be valid even without a discharge voucher.\", \"evidence\": [\"E15\", \"E16\", \"E21\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": true, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.64, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147332.7645283
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"A full-and-final settlement may be valid even if no discharge voucher is issued, as long as the terms are mutually agreed upon.\", \"evidence\": [\"E15\", \"E23\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.14, \"drops_condition\": false, \"evidence_has_exception\": true, \"model_verdict\": \"contradicted\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.5, \"spans_exact\": true, \"status\": \"contradicted\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147335.0903296
+  },
+  {
+   "agent_name": "evidence_verifier",
+   "action": "check_claim",
+   "input_json": "{\"claim\": \"The absence of a discharge voucher does not automatically invalidate a full and final settlement, especially if the parties have acknowledged settlement terms.\", \"evidence\": [\"E16\", \"E22\"]}",
+   "output_json": "{\"argument_as_holding\": false, \"confidence\": 0.83, \"drops_condition\": false, \"evidence_has_exception\": true, \"model_verdict\": \"supported\", \"numbers_ok\": true, \"outcome_only\": false, \"overlap\": 0.42, \"spans_exact\": true, \"status\": \"verified\", \"universal_claim\": false, \"unknown_ids\": []}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147337.9642844
+  },
+  {
+   "agent_name": "legal_researcher",
+   "action": "investigation_done",
+   "input_json": "{\"question\": \"A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.\", \"strategy\": \"adversarial\"}",
+   "output_json": "{\"published\": 4, \"reopened\": [{\"findings_after\": 4, \"findings_before\": 2, \"new_passages\": 4, \"why\": \"nothing yet shows why it may be wrong\"}], \"stop\": \"reopened once; both directions examined\", \"withheld\": 2}",
+   "status": "ok",
+   "latency_ms": 0.0,
+   "started_at": 1798147337.9648736
+  }
+ ],
+ "llm_log": [
+  {
+   "purpose": "issue_planner",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 116,
+   "output_tokens": 111,
+   "latency_ms": 12529.4,
+   "input": [
+    {
+     "role": "system",
+     "content": "You are a legal researcher. Break the question into at most 3 distinct issues to search in a judgment library. Include one issue that looks for the strongest contrary position. Each query is 5 to 12 legal keywords, no names of the parties. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter."
+    }
+   ],
+   "output": "{\"issues\": [\n  {\"issue\": \"financial difficulty full-and-final settlement validity\", \"query\": \"financial difficulty invalidates full-and-final settlement judgment full-and-fin\", \"contrary\": false},\n  {\"issue\": \"factual basis for settlement validity\", \"query\": \"settlement validity factual circumstances financial hardship specific case\", \"contrary\": true},\n  {\"issue\": \"conditions under which settlement deemed unconscionable\", \"query\": \"unconscionable settlement financial hardship equitable consideration\", \"contrary\": true}\n]}"
+  },
+  {
+   "purpose": "finding_writer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 820,
+   "output_tokens": 126,
+   "latency_ms": 27402.4,
+   "input": [
+    {
+     "role": "system",
+     "content": "You write research findings from numbered passages only. Each finding is one careful sentence under 30 words, says what the court held or what was argued, keeps conditions such as 'if established', and lists the passage ids that support it. stance compares the finding with the proposition: supports (says the same), opposes (says it is wrong) or qualifies (true only under a condition). Cover both sides if the passages do. Do not use outside knowledge. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Proposition: Financial difficulty necessarily invalidates every full-and-final settlement.\n\nPassages:\n[E1] (National Insurance Co. Ltd, court's reasoning) Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.\n[E14] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by ...\n[E7] (C.K.Sasankan, earlier case relied on) Exchange Board of India], (2004) 8 SCC 524, where it was held by this Court that the interest can be awarded in terms of an agreement or statutory provisions and it can also be awarded by reason of usage or trade having the force of law or on equitable considerations but the same cannot be awarded by way of damages except in cases where ...\n[E11] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"\n[E10] (V.S. Palanichamy Chettiar Firm, earlier case relied on) [(1995) 5 SCC 115] this Court observed with reference to Sections 16[c] and 20 of the Act that the continuous readiness and willingness on the part of the plaintiff is a condition precedent to grant the relief of specific performance and that this circumstance is material and relevant and is required to be considered by the Court while ...\n[E5] (Vasanti Bhat, statute) 6) All the learned senior counsel fairly admitted that as per [Section 20(1)] of the Specific Relief Act, 1963 it is only discretionary relief depending upon various factual aspects to be established by the party(s) approaching the Court.\n[E6] (Md Zamil Ahmed, court's reasoning) 21) In our considered view, the aforesaid facts would clearly show that it was a conscious decision taken by the State for giving an appointment to the appellant for the benefit of the family members of the deceased who were facing financial hardship due to sudden demise of their bread earner.\n[E2] (National Insurance Co. Ltd, earlier case relied on) This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is ...\n[E4] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract."
+    }
+   ],
+   "output": "{\"findings\": [{\"claim\": \"Financial difficulty alone invalidates a full-and-final settlement\", \"ids\": [\"E1\", \"E14\", \"E11\"], \"stance\": \"opposes\"}, {\"claim\": \"Full-and-final settlement may still be valid despite financial difficulty\", \"ids\": [\"E6\", \"E4\"], \"stance\": \"supports\"}, {\"claim\": \"Whether settlement is full and final is a dispute to be resolved by arbitrator or court\", \"ids\": [\"E11\", \"E2\", \"E4\"], \"stance\": \"qualifies\"}]}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 244,
+   "output_tokens": 12,
+   "latency_ms": 3772.9,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E1] (National Insurance Co. Ltd, court's reasoning) Being in financial difficulties, the claimant agrees to the demand and issues an undated discharge voucher in full and final settlement.\n[E14] (R.L. Kalathia & Co, court's reasoning) (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.\n[E11] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"\n\nClaim: Financial difficulty alone invalidates a full-and-final settlement."
+    }
+   ],
+   "output": "{ \"verdict\": \"contradicted\" }"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 225,
+   "output_tokens": 8,
+   "latency_ms": 2778.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E6] (Md Zamil Ahmed, court's reasoning) 21) In our considered view, the aforesaid facts would clearly show that it was a conscious decision taken by the State for giving an appointment to the appellant for the benefit of the family members of the deceased who were facing financial hardship due to sudden demise of their bread earner.\n[E4] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract.\n\nClaim: Full-and-final settlement may still be valid despite financial difficulty."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 316,
+   "output_tokens": 8,
+   "latency_ms": 4077.2,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E11] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In fact, whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the same.\"\n[E2] (National Insurance Co. Ltd, earlier case relied on) This Court following L. K. Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.\n[E4] (Chairman & M.D., N.T.P.C. Ltd, earlier case relied on) In Damodar Valley Corporation vs. K.K. Kar [(1974) 1 SCC 141],this Court held: \"It appears to us that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising 'upon' or 'in relation to' or 'in connection with' the contract.\n\nClaim: Whether settlement is full and final is a dispute to be resolved by arbitrator or court."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "finding_writer",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 489,
+   "output_tokens": 159,
+   "latency_ms": 24104.6,
+   "input": [
+    {
+     "role": "system",
+     "content": "You write research findings from numbered passages only. Each finding is one careful sentence under 30 words, says what the court held or what was argued, keeps conditions such as 'if established', and lists the passage ids that support it. stance compares the finding with the proposition: supports (says the same), opposes (says it is wrong) or qualifies (true only under a condition). Cover both sides if the passages do. Do not use outside knowledge. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Proposition: Financial difficulty necessarily invalidates every full-and-final settlement. Focus: why might this be wrong?\n\nPassages:\n[E15] (National Insurance Co. Ltd, earlier case relied on) Even though there was no discharge voucher, the purchaser contended that the payments made by it were in full and final settlement of the bills.\n[E16] (National Insurance Co. Ltd, court's reasoning) true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement ...\n[E21] (National Insurance Co. Ltd, facts) 4. The respondent alleged that the appellant forced the respondent to accept a lower settlement; that the appellant informed the respondent that unless and until the respondent issued an undated Discharge voucher-in-advance' (in the prescribed form) acknowledging receipt of Rs.2,33,94,964/- in full and final settlement, no amount would ...\n[E22] (National Insurance Co. Ltd, earlier case relied on) It is significant that neither P.K. Ramaiah nor Nathani Steels disagreed with the decision in Damodar Valley Corporation but only distinguished it on the ground that there was no full and final discharge voucher showing accord and satisfaction in that case.\n[E23] (National Insurance Co. Ltd, court's reasoning) The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released."
+    }
+   ],
+   "output": "{\"findings\": [{\"claim\": \"Financial difficulty does not necessarily invalidate a full-and-final settlement; settlements can be valid even without a discharge voucher.\", \"ids\": [\"E15\", \"E16\", \"E21\"], \"stance\": \"opposes\"}, {\"claim\": \"A full-and-final settlement may be valid even if no discharge voucher is issued, as long as the terms are mutually agreed upon.\", \"ids\": [\"E15\", \"E23\"], \"stance\": \"qualifies\"}, {\"claim\": \"The absence of a discharge voucher does not automatically invalidate a full and final settlement, especially if the parties have acknowledged settlement terms.\", \"ids\": [\"E16\", \"E22\"], \"stance\": \"qualifies\"}]}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 366,
+   "output_tokens": 8,
+   "latency_ms": 4926.9,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E15] (National Insurance Co. Ltd, earlier case relied on) Even though there was no discharge voucher, the purchaser contended that the payments made by it were in full and final settlement of the bills.\n[E16] (National Insurance Co. Ltd, court's reasoning) true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.\n[E21] (National Insurance Co. Ltd, facts) 4. The respondent alleged that the appellant forced the respondent to accept a lower settlement; that the appellant informed the respondent that unless and until the respondent issued an undated Discharge voucher-in-advance' (in the prescribed form) acknowledging receipt of Rs.2,33,94,964/- in full and final settlement, no amount would be released towards the claim; that in that behalf, the appellant sent the format of the discharge voucher to be signed by respondent on 21.3.2006; that on account of the nonrelease of the claim, it was in a dire financial condition and it had no alternative but to yield to the coercion and pressure applied by the appellant; that therefore the respondent ...\n\nClaim: Financial difficulty does not necessarily invalidate a full-and-final settlement; settlements can be valid even without a discharge voucher."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 187,
+   "output_tokens": 10,
+   "latency_ms": 2325.4,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E15] (National Insurance Co. Ltd, earlier case relied on) Even though there was no discharge voucher, the purchaser contended that the payments made by it were in full and final settlement of the bills.\n[E23] (National Insurance Co. Ltd, court's reasoning) The employer admits the claim only for Rupees six lakhs and informs the contractor either in writing or orally that unless the contractor gives a discharge voucher in the prescribed format acknowledging receipt of Rupees Six Lakhs in full and final satisfaction of the contract, payment of the admitted amount will not be released.\n\nClaim: A full-and-final settlement may be valid even if no discharge voucher is issued, as long as the terms are mutually agreed upon."
+    }
+   ],
+   "output": "{\"verdict\": \"contradicted\"}"
+  },
+  {
+   "purpose": "claim_verifier",
+   "model": "qwen3-4b-instruct-2507",
+   "cached": false,
+   "degraded": false,
+   "input_tokens": 227,
+   "output_tokens": 8,
+   "latency_ms": 2873.4,
+   "input": [
+    {
+     "role": "system",
+     "content": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient. Reply with compact JSON on one line."
+    },
+    {
+     "role": "user",
+     "content": "Evidence:\n[E16] (National Insurance Co. Ltd, court's reasoning) true that the observations in Damodar Valley Corporation and Jayesh Engineering Works, that whether contract has been fully worked out and whether payment has been made in full and final settlement are questions to be considered by the Arbitrator when there is a dispute regarding the same, even if there is a full and final settlement discharge voucher, seem to reflect a view at the other end of the spectrum.\n[E22] (National Insurance Co. Ltd, earlier case relied on) It is significant that neither P.K. Ramaiah nor Nathani Steels disagreed with the decision in Damodar Valley Corporation but only distinguished it on the ground that there was no full and final discharge voucher showing accord and satisfaction in that case.\n\nClaim: The absence of a discharge voucher does not automatically invalidate a full and final settlement, especially if the parties have acknowledged settlement terms."
+    }
+   ],
+   "output": "{\"verdict\": \"supported\"}"
+  }
+ ]
+}

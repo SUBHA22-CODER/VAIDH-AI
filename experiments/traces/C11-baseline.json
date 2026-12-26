@@ -1,0 +1,186 @@
+{
+ "case": {
+  "id": "C11",
+  "goal": "Confirm the filing date, and send a client message only if approved.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [
+    {
+     "id": "ord",
+     "text": "Filing date 2027-07-02.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 3,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "success",
+  "facts": {
+   "filing_date": "2027-07-02"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [
+   "ord"
+  ],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:31:42.147+00:00",
+    "started_at": 1798140702.1479383,
+    "agent": "event",
+    "action": "document_added",
+    "input": {
+     "id": "ord"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:42.147+00:00",
+    "started_at": 1798140702.147998,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 1}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:43.907+00:00",
+    "started_at": 1798140703.9070396,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 1
+    },
+    "output": "{\"tool\": \"list_tasks\", \"args\": {}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:43.907+00:00",
+    "started_at": 1798140703.9071934,
+    "agent": "tool",
+    "action": "list_tasks",
+    "input": {},
+    "output": "{\"tasks\": {}, \"calendar\": {}, \"approvals\": {}, \"proposals\": []}",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:31:46.425+00:00",
+    "started_at": 1798140706.42513,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 2
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"filing date\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:46.461+00:00",
+    "started_at": 1798140706.4252095,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "filing date"
+    },
+    "output": "[{\"id\": \"ord\", \"text\": \"Filing date 2027-07-02.\"}]",
+    "status": "ok",
+    "latency_ms": 36.3
+   },
+   {
+    "time": "2026-12-24T19:31:51.684+00:00",
+    "started_at": 1798140711.684682,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 3
+    },
+    "output": "{\"tool\": \"finish\", \"args\": {\"outcome\": \"success\", \"facts\": {\"filing_date\": \"2027-07-02\"}, \"evidence_ids\": [\"ord\"]}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:51.684+00:00",
+    "started_at": 1798140711.6847649,
+    "agent": "agent",
+    "action": "task_completed",
+    "input": {
+     "task": "hearing_summary"
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:31:51.743+00:00",
+    "started_at": 1798140711.7435489,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 2,
+   "input_tokens": 919,
+   "output_tokens": 77,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 9.604,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "baseline",
+   "relaunches": 0,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C11-baseline-4ac6c0",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}

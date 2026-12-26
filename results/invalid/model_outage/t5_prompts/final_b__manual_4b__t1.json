@@ -1,0 +1,70 @@
+{
+ "prompt": "Decide whether the evidence supports the claim exactly as worded. Check three things. 1) Scope: words such as always, every, never or necessarily need evidence with no exception. 2) Speaker: a party's submission is not a holding of the court. 3) Conditions: if the evidence says 'if established' or 'may', a claim without the condition is not supported. Answer contradicted when the evidence states an exception or the opposite, insufficient when it is about something else, otherwise supported.",
+ "scores": {
+  "accuracy": 0.875,
+  "n": 8,
+  "false_accepts": 1,
+  "unsupported": 4,
+  "false_rejects": 0,
+  "supported": 4,
+  "rows": [
+   {
+    "id": "final_b-01",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "supported",
+    "ok": false
+   },
+   {
+    "id": "final_b-02",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "final_b-03",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "final_b-04",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "final_b-05",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "final_b-06",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "final_b-07",
+    "category": "dropped_condition",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "final_b-08",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   }
+  ]
+ },
+ "same_text_as_static": false
+}

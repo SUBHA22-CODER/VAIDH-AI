@@ -1,0 +1,84 @@
+{
+ "prompt": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.",
+ "scores": {
+  "accuracy": 0.6,
+  "n": 10,
+  "false_accepts": 2,
+  "unsupported": 5,
+  "false_rejects": 2,
+  "supported": 5,
+  "rows": [
+   {
+    "id": "held_out-01",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "contradicted",
+    "ok": true
+   },
+   {
+    "id": "held_out-02",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "insufficient",
+    "ok": false
+   },
+   {
+    "id": "held_out-03",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "insufficient",
+    "ok": false
+   },
+   {
+    "id": "held_out-04",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "held_out-05",
+    "category": "contradicted",
+    "label": "unsupported",
+    "verdict": "supported",
+    "ok": false
+   },
+   {
+    "id": "held_out-06",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "held_out-07",
+    "category": "overgeneralisation",
+    "label": "unsupported",
+    "verdict": "supported",
+    "ok": false
+   },
+   {
+    "id": "held_out-08",
+    "category": "qualified",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   },
+   {
+    "id": "held_out-09",
+    "category": "off_topic",
+    "label": "unsupported",
+    "verdict": "insufficient",
+    "ok": true
+   },
+   {
+    "id": "held_out-10",
+    "category": "faithful",
+    "label": "supported",
+    "verdict": "supported",
+    "ok": true
+   }
+  ]
+ },
+ "same_text_as_static": true
+}

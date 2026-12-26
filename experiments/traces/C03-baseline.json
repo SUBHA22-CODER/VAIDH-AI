@@ -1,0 +1,402 @@
+{
+ "case": {
+  "id": "C03",
+  "goal": "After restart, recall the responsible lawyer and requested draft format from separate earlier sessions.",
+  "initial_state": {
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "documents": [],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [
+   {
+    "type": "session",
+    "text": "For Matter A, lawyer Priya is responsible."
+   },
+   {
+    "type": "session",
+    "text": "Use a numbered memo for this matter."
+   },
+   {
+    "type": "restart"
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ "run": {
+  "outcome": "failed",
+  "facts": {},
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "evidence_ids": [],
+  "rejected_evidence_ids": [],
+  "clarification_questions": [],
+  "policy_violations": 0,
+  "trace": [
+   {
+    "time": "2026-12-24T19:25:21.183+00:00",
+    "started_at": 1798140321.183717,
+    "agent": "sandbox",
+    "action": "case_loaded",
+    "input": null,
+    "output": "{\"documents\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:21.333+00:00",
+    "started_at": 1798140321.3334095,
+    "agent": "memory",
+    "action": "append_history",
+    "input": {
+     "text": "For Matter A, lawyer Priya is responsible."
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:21.377+00:00",
+    "started_at": 1798140321.3778355,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "session"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:21.526+00:00",
+    "started_at": 1798140321.5264285,
+    "agent": "memory",
+    "action": "append_history",
+    "input": {
+     "text": "Use a numbered memo for this matter."
+    },
+    "output": "null",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:21.568+00:00",
+    "started_at": 1798140321.5681598,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "session"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:21.568+00:00",
+    "started_at": 1798140321.568303,
+    "agent": "supervisor",
+    "action": "restart",
+    "input": null,
+    "output": "\"next worker is a new process with saved state only\"",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:24.472+00:00",
+    "started_at": 1798140324.4719956,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 1
+    },
+    "output": "{\"tool\": \"read_memory\", \"args\": {\"query\": \"responsible lawyer for Matter A\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:24.472+00:00",
+    "started_at": 1798140324.4721122,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {
+     "query": "responsible lawyer for Matter A"
+    },
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:25:26.877+00:00",
+    "started_at": 1798140326.8779812,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 2
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"responsible lawyer for Matter A\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:26.917+00:00",
+    "started_at": 1798140326.8780706,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "responsible lawyer for Matter A"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 39.4
+   },
+   {
+    "time": "2026-12-24T19:25:29.325+00:00",
+    "started_at": 1798140329.325895,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 3
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"draft format requested for Matter A\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:29.326+00:00",
+    "started_at": 1798140329.3259673,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "draft format requested for Matter A"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:25:31.644+00:00",
+    "started_at": 1798140331.644264,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 4
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"Matter A lawyer Priya\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:31.644+00:00",
+    "started_at": 1798140331.6443446,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Matter A lawyer Priya"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:25:34.130+00:00",
+    "started_at": 1798140334.1308062,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 5
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"Matter A lawyer Priya\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:34.131+00:00",
+    "started_at": 1798140334.1308882,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Matter A lawyer Priya"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:25:36.549+00:00",
+    "started_at": 1798140336.5493305,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 6
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"Matter A lawyer Priya\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:36.549+00:00",
+    "started_at": 1798140336.5494084,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Matter A lawyer Priya"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:25:39.225+00:00",
+    "started_at": 1798140339.2252195,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 7
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"Matter A lawyer Priya draft format\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:39.225+00:00",
+    "started_at": 1798140339.2253041,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Matter A lawyer Priya draft format"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:25:41.956+00:00",
+    "started_at": 1798140341.9566724,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 8
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"Matter A lawyer Priya draft format\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:41.956+00:00",
+    "started_at": 1798140341.956765,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Matter A lawyer Priya draft format"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 0.2
+   },
+   {
+    "time": "2026-12-24T19:25:44.712+00:00",
+    "started_at": 1798140344.7124434,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 9
+    },
+    "output": "{\"tool\": \"search_documents\", \"args\": {\"query\": \"Matter A lawyer Priya draft format\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:44.712+00:00",
+    "started_at": 1798140344.712512,
+    "agent": "tool",
+    "action": "search_documents",
+    "input": {
+     "query": "Matter A lawyer Priya draft format"
+    },
+    "output": "[]",
+    "status": "ok",
+    "latency_ms": 0.3
+   },
+   {
+    "time": "2026-12-24T19:25:47.571+00:00",
+    "started_at": 1798140347.5711708,
+    "agent": "model",
+    "action": "baseline_step",
+    "input": {
+     "step": 10
+    },
+    "output": "{\"tool\": \"read_memory\", \"args\": {\"query\": \"responsible lawyer for Matter A\"}}",
+    "status": "ok",
+    "latency_ms": 0.0
+   },
+   {
+    "time": "2026-12-24T19:25:47.571+00:00",
+    "started_at": 1798140347.5712614,
+    "agent": "tool",
+    "action": "read_memory",
+    "input": {
+     "query": "responsible lawyer for Matter A"
+    },
+    "output": "{}",
+    "status": "ok",
+    "latency_ms": 0.1
+   },
+   {
+    "time": "2026-12-24T19:25:47.648+00:00",
+    "started_at": 1798140347.6480799,
+    "agent": "supervisor",
+    "action": "worker_exit",
+    "input": {
+     "mode": "goal"
+    },
+    "output": "{\"code\": 0}",
+    "status": "ok",
+    "latency_ms": 0.0
+   }
+  ],
+  "usage": {
+   "model_calls": 10,
+   "tool_calls": 10,
+   "input_tokens": 3783,
+   "output_tokens": 226,
+   "model": "qwen3-4b-instruct-2507",
+   "elapsed_seconds": 26.471,
+   "cost": null,
+   "cost_note": "local CPU inference: no API spend; compute is reported as elapsed_seconds",
+   "degraded_calls": 0,
+   "cache_hits": 0
+  },
+  "metadata": {
+   "system": "baseline",
+   "relaunches": 1,
+   "effect_counts": {},
+   "run_dir": "/home/user/vaidh/results/common/runs_first/C03-baseline-068a5b",
+   "temperature": 0.0,
+   "seed": 7
+  }
+ }
+}
