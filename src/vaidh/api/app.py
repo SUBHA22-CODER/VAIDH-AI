@@ -132,7 +132,10 @@ def create_app(settings: Settings | None = None, core: Vaidh | None = None, llm_
     @asynccontextmanager
     async def lifespan(_):
         async with lock:  # finish approved work that a crash interrupted; the ledger decides what is still missing
-            await app().runner().resume_all()
+            try:
+                await app().runner().resume_all()
+            except sqlite3.Error:  # start all the same: the work stays saved and can be resumed from the page
+                log.exception("unfinished work was not resumed")
         yield
 
     api = FastAPI(title="VAIDH", version="1.0.0", lifespan=lifespan)
@@ -167,7 +170,7 @@ def create_app(settings: Settings | None = None, core: Vaidh | None = None, llm_
 
     @api.exception_handler(RequestValidationError)
     async def bad_request(_: Request, e: RequestValidationError):
-        return JSONResponse({"detail": "; ".join(f"{'.'.join(str(x) for x in d['loc'][1:]) or 'request'}: {d['msg']}" for d in e.errors()[:5])}, 422)
+        return JSONResponse({"detail": "; ".join(f"{'.'.join(str(x) for x in d['loc'][1:]) or 'request'}: {'the text is too long, the limit is ' + str(d['ctx']['max_length']) + ' characters' if d['type'] == 'string_too_long' else d['msg']}" for d in e.errors()[:5])}, 422)
 
     async def model_down(_: Request, e: Exception):
         log.warning("model server: %s", e)
@@ -291,7 +294,7 @@ def create_app(settings: Settings | None = None, core: Vaidh | None = None, llm_
     @api.get("/api/v1/approvals")
     def approvals(x_actor: str | None = Header(None)):
         w, p = gate(x_actor).sql()
-        rows = app().db.all(f"SELECT p.id,p.status,p.reviewer,p.decision_note,p.created_at,p.decided_at,a.id action_id,a.intent,a.payload_json,a.sources_json,a.reason,a.priority,a.status action_status FROM actions a LEFT JOIN approvals p ON p.action_id=a.id WHERE "
+        rows = app().db.all("SELECT p.id,p.status,p.reviewer,p.decision_note,p.created_at,p.decided_at,a.id action_id,a.intent,a.payload_json,a.sources_json,a.reason,a.priority,a.status action_status FROM actions a LEFT JOIN approvals p ON p.action_id=a.id WHERE "
                             + (w % "a.visibility").replace("org", "a.org").replace("matter_id", "a.matter_id") + " ORDER BY a.created_at DESC", p)
         return [r | {"payload": json.loads(r.pop("payload_json")), "sources": json.loads(r.pop("sources_json")), "receipt": app().actions.receipt(r["action_id"])} for r in rows]
 

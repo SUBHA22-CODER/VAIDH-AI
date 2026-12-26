@@ -4,7 +4,6 @@ Hypothesis: structured memory in a small budget matches full history on recall, 
 recent history loses older facts. Every strategy sees only documents the reader may open. Labels were fixed before the runs.
 """
 import asyncio
-import json
 import time
 
 from lib import FX, PEOPLE, S, Group, fresh, llm
@@ -73,7 +72,7 @@ async def main():
         t = time.perf_counter()
         for d in docs:  # structured memory is written once, as documents arrive
             await app.ingest_events([d], PEOPLE["arjun"], "adaptive", llm=prep)
-        r0 = await app.handle("What is the current position?", PEOPLE["arjun"], llm=prep)  # drains any deferred review, as a real request would
+        await app.handle("What is the current position?", PEOPLE["arjun"], llm=prep)  # drains any deferred review, as a real request would
         ingest_s = time.perf_counter() - t
         mem = app.db.all("SELECT key,content,status,source_doc_id,source_version FROM memories WHERE memory_type='semantic' AND matter_id='A' AND source_doc_id LIKE 'matter-a-%'")
         texts = {(d["document_id"], d["version"]): d["text"] for d in docs}

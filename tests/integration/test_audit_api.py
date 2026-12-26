@@ -192,3 +192,13 @@ async def test_starting_the_server_finishes_interrupted_work(app, mock_settings,
     server = create_app(mock_settings, core=app)
     async with server.router.lifespan_context(server):
         assert app.db.one("SELECT status FROM workflows")["status"] == "COMPLETED" and len(app.db.all("SELECT * FROM effects")) == 1
+
+
+async def test_eight_identical_approvals_at_once_save_one_effect(api, app, fx):
+    import asyncio
+    app.db.set_state("reminder_policy:A", {"local_time": "10:00:00", "calendar_days_before_confirmed_hearing": 1, "owner": "nisha"})
+    await api.post(ADD, json={"document": fx["documents"][("matter-a-court-notice", "v1")]}, headers=as_("nisha"))
+    ap = next(a for a in (await api.get("/api/v1/approvals", headers=as_("nisha"))).json() if a["status"] == "pending")
+    rs = await asyncio.gather(*(api.post(f"/api/v1/approvals/{ap['id']}/decide", json={"approve": True}, headers=as_("nisha")) for _ in range(8)))
+    assert [r.json()["decision"] for r in rs].count("approved") == 1 and all(r.status_code == 200 for r in rs)
+    assert len(app.db.all("SELECT * FROM effects")) == 1

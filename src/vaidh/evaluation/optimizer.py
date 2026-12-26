@@ -54,7 +54,10 @@ async def optimize(reg: PromptRegistry, name: str, dev: list[dict], held_out: li
     """`candidates` lets a caller test a supplied instruction (for example a deliberately degraded one) through the same gate."""
     cur = reg.active(name)
     log, best = [], cur["content"]
+    mock = llm.s.llm_provider == "mock"
+    before = llm.usage.degraded_calls
     d0, r0 = await score_prompt(best, dev, llm, tier), await score_prompt(best, held_out, llm, tier)
+    outage = not mock and llm.usage.degraded_calls > before  # rules stood in for the model, so the scores do not measure the wording
     start = {"version": cur["version"], "dev": d0, "held_out": r0}
     for i in range(len(candidates) if candidates else rounds):
         fails = failure_summary(d0["rows"])
@@ -72,7 +75,8 @@ async def optimize(reg: PromptRegistry, name: str, dev: list[dict], held_out: li
             log.append({"round": i + 1, "decision": "rejected", "content": text, "why": "failed format or leakage check"})
             continue
         d1, r1 = await score_prompt(text, dev, llm, tier), await score_prompt(text, held_out, llm, tier)
-        ok, why = gate(d0, d1, r0, r1)
+        outage = outage or (not mock and llm.usage.degraded_calls > before)
+        ok, why = (False, "the model did not answer every question, so the scores cannot be compared") if outage else gate(d0, d1, r0, r1)
         v = reg.add(name, text, origin, metrics={"dev": d1["accuracy"], "held_out": r1["accuracy"], "dev_false_accepts": d1["false_accepts"], "held_out_false_accepts": r1["false_accepts"], "decision": "promoted" if ok else "rejected", "why": why})
         reg.db.insert("eval_runs", {"id": new_id("EVAL"), "suite_name": f"prompt:{name}", "prompt_version_id": v, "metrics_json": dumps({"dev": d1, "held_out": r1}), "passed": int(ok), "created_at": now()})
         diff = list(difflib.unified_diff(re.split(r"(?<=[.])\s", best), re.split(r"(?<=[.])\s", text), "current", "candidate", lineterm="", n=0))

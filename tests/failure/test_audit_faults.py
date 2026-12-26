@@ -280,3 +280,34 @@ def test_wrong_command_line_choices_are_named(capsys):  # BUG-29
     with pytest.raises(SystemExit):
         main(["optimize-prompts", "--prompt", "planner"])
     assert "claim_verifier" in capsys.readouterr().err
+
+
+def test_many_readers_at_once_all_get_whole_rows(db):  # BUG-31
+    from concurrent.futures import ThreadPoolExecutor
+    for i in range(40):
+        db.set_state(f"k{i}", {"n": i})
+    def read(i):
+        k = f"k{i % 40}"
+        return db.get_state(k) == {"n": i % 40} and len(db.all("SELECT * FROM runtime_state WHERE key LIKE 'k%'")) == 40
+    with ThreadPoolExecutor(8) as pool:
+        assert all(pool.map(read, range(4000)))
+
+
+def test_a_full_disk_saves_nothing_and_the_action_can_run_later(bare, lead):
+    aid, ap = pending(bare, lead)
+    bare.actions.decide(lead, ap, True)
+    pages = bare.db.one("PRAGMA page_count")["page_count"]
+    big = bare.actions
+    def fill(_):
+        bare.db.run(f"PRAGMA max_page_count={pages}")
+        bare.db.run("PRAGMA cache_size=1")
+        while True:  # use the free space inside the last pages
+            bare.db.insert("audit_log", {"actor_id": "x", "event": "fill", "detail_json": "z" * 900})
+    big.before_write = fill
+    import sqlite3
+    with pytest.raises(sqlite3.OperationalError, match="full"):
+        big.execute(lead, aid)
+    big.before_write = None
+    assert not bare.db.all("SELECT * FROM effects") and not bare.actions.receipt(aid)
+    bare.db.run("PRAGMA max_page_count=1000000")
+    assert big.execute(lead, aid)["status"] == "committed" and len(bare.db.all("SELECT * FROM effects")) == 1

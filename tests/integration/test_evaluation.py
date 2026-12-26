@@ -3,8 +3,10 @@ import pytest
 from tests.conftest import CUSTOM
 from vaidh.evaluation import optimizer
 from vaidh.evaluation.evaluators import attribute, outcome_only, state_rules
+from vaidh.evaluation.optimizer import gate, optimize
 from vaidh.evaluation.metrics import claim_metrics, coverage, matter_leaks, ratio
 from vaidh.evaluation.prompt_registry import PromptRegistry
+from vaidh.llm.client import LLMClient
 
 
 def test_metrics_have_counts_and_never_hide_a_zero_denominator():
@@ -89,3 +91,27 @@ async def test_all_five_capabilities_in_one_flow(app, people, fx):
     m = request_metrics(app.db, r.request_id, app.index)
     assert m["citation_accuracy"]["value"] == 1 and m["matter_isolation_pass"] and matter_leaks(app.db, r.request_id) == 0
     assert {"request", "effect_committed", "approval_approved"} <= {x["event"] for x in app.db.all("SELECT event FROM audit_log")}
+
+
+async def test_an_outage_during_scoring_cannot_promote_a_prompt(db, tmp_path, monkeypatch):  # BUG-32
+    """The old wording is scored by the model, which rejects everything. Then the server dies and the rules, which do better, answer for the new wording."""
+    import httpx
+
+    from vaidh.config import Settings
+    async def post(self, url, json=None, headers=None):
+        if "CANDIDATE" in str(json):
+            raise httpx.ConnectError("down")
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"verdict": "insufficient"}'}}]})
+    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    s = Settings(llm_provider="auto", llm_cache=False, llm_retries=0, state_dir=tmp_path, fast_base_url="http://127.0.0.1:9/v1", reasoning_base_url="http://127.0.0.1:9/v1")
+    x = [{"id": str(i), "category": "direct", "label": "supported", "claim": "The appeal was allowed by the court.", "evidence": [{"text": "The appeal was allowed by the court."}]} for i in range(3)]
+    reg = PromptRegistry(db)
+    r = await optimize(reg, "claim_verifier", x, x, LLMClient(s), candidates=[GOOD])
+    assert reg.active("claim_verifier")["version"] == 1 and "did not answer" in r["rounds"][0]["why"], r["rounds"]
+
+
+def test_a_candidate_that_fixes_one_example_and_breaks_others_is_rejected():
+    def score(ok):
+        return {"accuracy": sum(ok) / len(ok), "false_accepts": 0, "rows": [{"id": f"h{i}", "ok": o} for i, o in enumerate(ok)]}
+    passed, why = gate(score([0, 1, 1, 1]), score([1, 1, 1, 1]), score([0, 1, 1, 1]), score([1, 0, 0, 1]))
+    assert not passed and "h1" in why and "h2" in why
