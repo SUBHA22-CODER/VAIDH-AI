@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      VAIDH_LLM_PROVIDER: mock
+      VAIDH_LLM_CACHE: "0"
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and dev dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Import smoke check
+        run: python -c "import vaidh; from vaidh.api.app import create_app; from vaidh.cli.main import main; print('imports ok')"
+      - name: Run pytest (dataset-independent tests)
+        run: pytest -q
