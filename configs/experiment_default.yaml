@@ -1,0 +1,29 @@
+# Read by scripts/run_experiments.py. Every value here is what the reported runs used.
+settings:            # exported as VAIDH_* before each step
+  LLM_PROVIDER: auto
+  LLM_STRICT: 1      # an outage stops the step; no model is swapped for another
+  LLM_LOCAL_PARALLEL: 1   # the two local models take turns
+  TEMPERATURE: 0.0
+  SEED: 7
+  MAX_MODEL_CALLS: 20
+  MAX_TOOL_CALLS: 40
+  CONTEXT_BUDGET_TOKENS: 900
+  ENCODER: auto      # resolves to "prf" when sentence-transformers and bge-m3 are not installed
+models:              # recorded for reproduction; the address and name come from .env
+  fast: Qwen3-1.7B, Q4_K_M
+  reasoning: Qwen3-4B-Instruct-2507, Q4_K_M
+  runtime: llama.cpp 9c6a37dab2ee86d34a054ec69a984fc26c108d56, 4 CPU threads per server, 6144 context, no prompt cache (--cache-ram 0), one request at a time
+timeout_seconds: 7200
+steps:               # run one at a time, because two jobs on one CPU distort latency
+  - {name: t3_main, args: [t3_investigation.py, main]}
+  - {name: ablation, args: [t3_investigation.py, ablation]}
+  - {name: t5_prompts, args: [t5_prompts.py]}
+  - {name: t1, args: [t1_orchestration.py]}
+  - {name: t2_memory, args: [t2_memory.py]}
+  - {name: t2_learning, args: [t2_learning.py]}
+  - {name: reduced_budget, args: [t3_investigation.py, budget]}
+  - {name: retrieval_profile, args: [t3_investigation.py, profile]}
+  - {name: t4_reactive, args: [t4_workflow.py, reactive]}
+  - {name: t4_adaptive, args: [t4_workflow.py, adaptive]}
+  - {name: t4_proactive, args: [t4_workflow.py, proactive]}
+  - {name: t5_evaluators, args: [t5_evaluators.py]}   # uses the frozen traces in experiments/traces

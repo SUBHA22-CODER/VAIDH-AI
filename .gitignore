@@ -1,0 +1,63 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Runtime state, local databases, and downloaded/assigned data
+var/
+data/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite*
+
+# Evaluation-only files (never commit)
+expected.json
+reference_evidence.json
+**/common/expected.json
+**/research/reference_evidence.json
+
+# Model weights and large binaries
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend / build / release artifacts
+node_modules/
+build/
+dist/
+release/
+
+# Local experiment scratch outputs (summary records & logs in results/ stay tracked)
+results/**/state/
+results/**/runs_*/
+results/**/custom_runs/
+
+# Editors and OS artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
