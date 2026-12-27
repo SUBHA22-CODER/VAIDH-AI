@@ -351,12 +351,12 @@ def create_app(settings: Settings | None = None, core: Vaidh | None = None, llm_
     @api.post("/api/v1/challenge")
     async def challenge_claim(c: ChallengeIn, x_actor: str | None = Header(None)):
         prompt, index, claim, ev = challenge_parts(c, x_actor)
-        return await challenge.check(make_llm(2), prompt, index, claim, ev)
+        return await challenge.check(make_llm(12), prompt, index, claim, ev)
 
     @api.post("/api/v1/challenge/attack")
     async def challenge_attack(c: ChallengeIn, x_actor: str | None = Header(None)):
         prompt, index, claim, ev = challenge_parts(c, x_actor)
-        return await challenge.attack(make_llm(12), prompt, index, claim, ev)
+        return await challenge.attack(make_llm(60), prompt, index, claim, ev)
 
     @api.get("/api/v1/prompts")
     def prompts(name: str | None = None, x_actor: str | None = Header(None)):

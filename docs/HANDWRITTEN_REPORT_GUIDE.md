@@ -535,7 +535,7 @@ Task 3 is partly complete because the bge-m3 model that turns a question into a 
 
 | Decision | Alternative | Reason | Cost |
 |---|---|---|---|
-| Local Qwen3 models | Hosted API | No payment, no client data leaves the computer, repeatable | Slow on a CPU |
+| Local Qwen3 models | Hosted API | No payment, no client data leaves the computer, repeatable | Slow on a CPU. Measured experiments used these. The app now runs on Gemini, so the text of a request goes to Google. The matters are fictional. |
 | Two model sizes | One model | The small one is enough for light work | Two programs share one CPU |
 | Rules before the model in planning | Model plans everything | A small model planned unreliably | Rules need upkeep |
 | Sentence numbers for evidence | Model writes quotations | In an early trial the model paraphrased text it presented as a quotation | It can cite only what it was shown |

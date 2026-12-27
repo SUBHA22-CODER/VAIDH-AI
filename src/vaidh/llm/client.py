@@ -126,8 +126,8 @@ class LLMClient:
                     err = f"{spec.name}: {type(e).__name__}: {e}"[:300]
                     outage = isinstance(e, (httpx.ConnectError, httpx.RemoteProtocolError)) or str(e).startswith("HTTP ")
                     self.log.append({"purpose": purpose, "model": spec.name, "error": err, "attempt": attempt})
-                    if isinstance(e, (httpx.ConnectError, MalformedOutput)):
-                        break  # server down or deterministic bad output: go straight to the other tier
+                    if isinstance(e, (httpx.ConnectError, MalformedOutput)) or "daily request limit" in str(e):
+                        break  # server down, limit used up or deterministic bad output: go straight to the other tier
                     if attempt < self.s.llm_retries:
                         self.usage.retries += 1
                         await asyncio.sleep(0.2 * 2 ** attempt)

@@ -76,3 +76,27 @@ async def test_routes(http):
     assert (await http.post("/api/v1/challenge", json={"claim": x["claim"], "evidence": [p | {"document_id": "matter-a-petition"}]})).status_code == 404  # never a way into a matter
     assert (await http.post("/api/v1/challenge", json={"claim": "short", "evidence": [p]})).status_code == 422
     assert (await http.get("/api/v1/challenge", headers={"X-Actor": "nobody"})).status_code == 401
+
+
+@pytest.mark.parametrize("message", ["Generate content requests per day limit exceeded", "busy, try again"])
+async def test_a_refusing_model_gives_no_result_not_an_error(app, tmp_path, monkeypatch, message):
+    """The page said "Something went wrong" when the daily limit was used up: the retries ran past the call limit of this route."""
+    from vaidh.api.app import create_app
+    from vaidh.config import Settings
+    calls = []
+
+    async def post(self, url, **k):
+        calls.append(url)
+        return httpx.Response(429, text=message)
+    s = Settings(llm_provider="auto", llm_cache=False, state_dir=tmp_path, fast_base_url="http://127.0.0.1:9/v1", reasoning_base_url="http://127.0.0.1:9/v1")
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(create_app(s, core=app), raise_app_exceptions=False), base_url="http://127.0.0.1", headers={"X-Actor": "nisha"}) as c:
+        x = (await c.get("/api/v1/challenge")).json()["examples"][0]
+        body = {"claim": x["claim"], "evidence": [{k: x["passage"][k] for k in ("document_id", "start", "end")}]}
+        real = httpx.AsyncClient.post
+
+        async def route(self, url, **k):
+            return await (real(self, url, **k) if str(url).startswith("/api") else post(self, url, **k))
+        monkeypatch.setattr(httpx.AsyncClient, "post", route)
+        one, many = await c.post("/api/v1/challenge", json=body), await c.post("/api/v1/challenge/attack", json=body)
+    assert calls and one.status_code == 200 and one.json()["outcome"] == "not_measured", one.text
+    assert many.status_code == 200 and many.json()["tried"] == 0 and many.json()["caught"] == 0, many.text

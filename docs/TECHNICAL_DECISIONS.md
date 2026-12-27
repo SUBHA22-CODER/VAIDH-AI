@@ -4,7 +4,7 @@ Measured results for these choices are in [RESULTS.md](RESULTS.md).
 
 | Decision | Alternative considered | Reason | Cost |
 |---|---|---|---|
-| Local Qwen3-4B for reasoning, Qwen3-1.7B for light work | Hosted models | No key, no client data leaves the machine, repeatable. | Slow on a CPU. A brief takes minutes. |
+| Local Qwen3-4B for reasoning, Qwen3-1.7B for light work | Hosted models | No key, no client data leaves the machine, repeatable. | Slow on a CPU. A brief takes minutes. Measured experiments used these. The app now runs on Gemini, so the text of a request goes to Google. The matters are fictional. |
 | Qwen3-4B, not Qwen2.5-3B | Qwen2.5-3B | In an early trial Qwen2.5-3B judged a false "always bars" claim as supported. | A larger model on the same CPU. |
 | Model returns sentence numbers | Model returns quotations | In the same trial Qwen3-4B paraphrased text it presented as a quotation. | The writer can cite only sentences it was shown. |
 | Plain Python orchestration | LangChain, CrewAI, AutoGen | Every step stays readable and testable. The brief allows a framework; my build plan excluded one. | More code to maintain. |

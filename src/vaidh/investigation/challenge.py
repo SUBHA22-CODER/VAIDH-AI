@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 from ..config import ROOT
-from ..llm.client import LLMClient
+from ..llm.client import BudgetExceeded, LLMClient, LLMError, ModelOutage
 from ..schemas.core import Tier
 from ..schemas.evidence import Claim, EvidenceSpan, Verdict
 from .index import ResearchIndex
@@ -102,7 +102,10 @@ def open_passages(index: ResearchIndex, passages: list[dict]) -> list[EvidenceSp
 
 
 async def check(llm: LLMClient, prompt: str, index: ResearchIndex, claim: str, evidence: list[EvidenceSpan]) -> dict:
-    c = await verify(llm, prompt, index, Claim(text=claim, evidence=evidence), Tier.REASONING)
+    try:
+        c = await verify(llm, prompt, index, Claim(text=claim, evidence=evidence), Tier.REASONING)
+    except (BudgetExceeded, LLMError, ModelOutage):  # no answer is a result to show, not a fault in the page
+        return {"claim": claim, "outcome": "not_measured", "status": "not_measured", "checks": {"model_silent": True}, "read_by": "rules"}
     outcome = "not_measured" if c.checks.get("model_silent") else "accepted" if c.status == Verdict.VERIFIED else "doubted" if c.status in (Verdict.HEDGED, Verdict.HUMAN_REVIEW) else "rejected"
     return {"claim": claim, "outcome": outcome, "status": c.status.value, "checks": c.checks, "read_by": "rules" if c.checks.get("read_by") == "mock-offline" else "model" if c.checks.get("read_by") else "rules"}
 
