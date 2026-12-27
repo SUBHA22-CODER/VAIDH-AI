@@ -15,6 +15,8 @@ const CHECKS = {
   drops_condition: ["No condition in the passage was left out", "The claim leaves out a condition in the passage", false],
   argument_as_holding: ["Rests on the court's words, not a party's argument", "The passage records an argument, not a holding", false],
   outcome_only: ["The passage states a rule, not only who won", "The passage only records who won", false],
+  words_found: ["The words the model relied on are in the passage", "The words the model relied on are not in the passage", true],
+  argument_as_fact: ["Does not tell a party's argument as fact", "Tells a party's argument as fact", false],
   universal_claim: ["Does not claim always or never", "Uses an absolute word such as always or never", false],
 };
 
@@ -36,9 +38,17 @@ function prose(raw) {
   return box;
 }
 
-function checkList(checks = {}) {
+const CHANGE = { condition_dropped: "a condition was left out", scope_widened: "it says more than the passage", speaker_changed: "the wrong speaker", detail_changed: "a name, number or detail differs", fact_added: "a fact was added", meaning_reversed: "the meaning is reversed", different_subject: "a different subject" };
+
+function checkList(raw = {}) {
+  const checks = { ...raw }, sound = checks.words_found && checks.change === "none";
+  // The engine lets a reading with real deciding words outrank these two word-matching guesses, so do not show them as warnings.
+  if (sound) for (const guess of ["drops_condition", "universal_claim"]) if (checks[guess]) delete checks[guess];
   const rows = Object.entries(CHECKS).filter(([k]) => typeof checks[k] === "boolean").map(([k, [yes, no, good]]) => el("li", {}, tag(checks[k] === good ? yes : no, checks[k] === good ? "good" : "warn")));
   if (checks.model_verdict) rows.push(el("li", {}, tag(`The model's own reading: ${nice(checks.model_verdict)}`, checks.model_verdict === "supported" ? "good" : "warn")));
+  if (CHANGE[checks.change]) rows.push(el("li", {}, tag(`The model found a change: ${CHANGE[checks.change]}`, "warn")));
+  if (checks.model_silent) rows.push(el("li", {}, tag("The model did not answer, so simple rules checked this claim", "warn")));
+  if (checks.words_found) rows.push(el("li", {}, "Deciding words: ", el("q", {}, checks.deciding_words)));
   if (checks.note) rows.push(el("li", {}, tag(checks.note, "warn")));
   return rows.length ? fold(`${plural(rows.length, "check")} on this claim`, el("ul", { className: "checks" }, rows)) : null;
 }

@@ -398,6 +398,8 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Six detailed diagrams following the real code |
 | [docs/ASSIGNMENT_MAPPING.md](docs/ASSIGNMENT_MAPPING.md) | Where each assignment requirement is implemented |
 | [docs/RESULTS.md](docs/RESULTS.md) | Measured experiments, including failed hypotheses and invalid runs |
+| [docs/CLAIM_CHECKER.md](docs/CLAIM_CHECKER.md) | The claim checker: before and after on 72 unseen claims |
+| [docs/CLAIM_LABEL_REVIEW.md](docs/CLAIM_LABEL_REVIEW.md) | The 108 labelled claims, for a person to check |
 | [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) | Trust boundaries, resolved vulnerabilities, and remaining risks |
 | [docs/ENGINEERING_AUDIT.md](docs/ENGINEERING_AUDIT.md) | Audit of 26 December 2026: what was tested and found |
 | [docs/BUG_REPORT.md](docs/BUG_REPORT.md) | The 33 bugs found, their causes and fixes |

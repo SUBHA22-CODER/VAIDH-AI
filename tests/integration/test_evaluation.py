@@ -115,3 +115,18 @@ def test_a_candidate_that_fixes_one_example_and_breaks_others_is_rejected():
         return {"accuracy": sum(ok) / len(ok), "false_accepts": 0, "rows": [{"id": f"h{i}", "ok": o} for i, o in enumerate(ok)]}
     passed, why = gate(score([0, 1, 1, 1]), score([1, 1, 1, 1]), score([0, 1, 1, 1]), score([1, 0, 0, 1]))
     assert not passed and "h1" in why and "h2" in why
+
+
+async def test_verifier_suite_gives_no_pass_when_rules_replaced_the_model(app, tmp_path, monkeypatch):
+    """The suite once reported a score that simple rules had partly produced."""
+    import httpx
+
+    from vaidh.config import Settings
+    from vaidh.evaluation.runner import suite_verifier
+
+    async def post(self, *a, **k):
+        raise httpx.ConnectError("down")
+    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    s = Settings(llm_provider="auto", llm_cache=False, llm_retries=0, state_dir=tmp_path, fast_base_url="http://127.0.0.1:9/v1", reasoning_base_url="http://127.0.0.1:9/v1")
+    r = await suite_verifier(app, LLMClient(s))
+    assert not r["passed"] and r["unmeasured"] > 0 and "did not answer" in r["note"]

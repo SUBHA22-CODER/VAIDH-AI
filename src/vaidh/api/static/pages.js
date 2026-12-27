@@ -240,7 +240,7 @@ const cell = (v) => (typeof v === "boolean" ? (v ? "Yes" : "No") : Array.isArray
 
 export function suiteView(result) {
   return [el("h2", {}, "Result ", verdict(result.passed)), el("p", { className: "meta" }, `Finished in ${result.seconds} s with ${plural(result.usage.model_calls, "model call")}${result.usage.degraded_calls ? `. ${plural(result.usage.degraded_calls, "answer")} came from simple rules because the model did not reply` : ""}.`),
-    Object.entries(result.parts).map(([name, part]) => el("section", {}, el("h3", {}, `${title(name)} `, verdict(part.passed)), part.metrics.map(metricRow),
+    Object.entries(result.parts).map(([name, part]) => el("section", {}, el("h3", {}, `${title(name)} `, verdict(part.passed)), part.note && el("p", { className: "meta" }, part.note), part.metrics.map(metricRow),
       part.rows?.length ? fold(`${plural(part.rows.length, "case")} behind this score`, table(`${title(name)} cases`, Object.keys(part.rows[0]).map((k) => ({ label: title(k), cell: (r) => cell(r[k]) })), part.rows)) : null))];
 }
 

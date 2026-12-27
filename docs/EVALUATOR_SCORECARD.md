@@ -10,7 +10,7 @@ The first-pass column was scored after the fixes, from the defects found in the 
 | Ease of use and navigation | 10 | 7 | 9 | Memory is a long page |
 | Core functionality | 20 | 16 | 18 | No way to create a matter |
 | Agent visibility | 10 | 9 | 9 | Model steps have no time of their own |
-| Legal research and evidence | 10 | 6 | 8 | The claim checker fails its own test |
+| Legal research and evidence | 10 | 6 | 8 | At scoring time the claim checker failed its own test. It has since been rebuilt: see `CLAIM_CHECKER.md` |
 | Memory and workflow | 10 | 9 | 9 | Timeline events can stop at 20 model calls |
 | Responsive | 10 | 8 | 9 | No real phone was used |
 | Accessibility | 5 | 3 | 4 | No screen reader test |
@@ -28,7 +28,7 @@ The first-pass column was scored after the fixes, from the defects found in the 
 
 ## Five that remain
 
-1. **The claim checker is not reliable enough.** On Gemini it accepted 1 of 5 wrong claims. A lawyer must read each passage.
+1. **The claim checker is not reliable enough.** After the rebuild it accepted 1 of 37 unseen wrong claims, and no person has reviewed the labels yet (`CLAIM_CHECKER.md`). A lawyer must read each passage.
 2. **No sign-in.** Anyone who can reach the server can choose any person.
 3. **A matter cannot be created** from the page or the API.
 4. **Timeline events can stop early** with a real model, at the default 20 calls.

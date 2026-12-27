@@ -34,14 +34,14 @@ CI does not install the `e2e` extra, so the browser tests are skipped there.
 | Approve once, reject with a note, see the audit | PASS |
 | Search and forget a fact | PARTIAL: Forget is tested. Search was not run |
 | Quick checks | PASS |
-| Test the claim checker | FAIL: see below |
+| Test the claim checker | FAIL then, PASS after the rebuild: see below |
 | Try one instruction improvement | PASS: the candidate was correctly rejected |
 | Go back one instruction version | NOT TESTED in the browser: no version was promoted |
 | Restart the server and compare data | PASS: memory, decisions and requests identical |
 | Clear the workspace | PARTIAL: the route ran before every browser test. The button was not clicked |
 | Command line `query` | PASS |
 
-**Claim checker.** The app's own test did not pass with either setup. On Gemini it judged 8 of 10 claims correctly and accepted 1 of 5 wrong claims, in 101 s. On offline rules it judged 6 of 10. This measures the checker, not the page, and it was not tuned here.
+**Claim checker.** The app's own test did not pass with either setup. On Gemini it showed 8 of 10 claims correct. That figure was not clean: simple rules had answered 4 of the calls after the model hit its daily limit. On offline rules it judged 6 of 10. This measures the checker, not the page, and it was not tuned here. The checker was then rebuilt. The same suite now gives 9 of 10 correct and 0 of 5 wrong claims accepted, all answered by the model. See `CLAIM_CHECKER.md`.
 
 ## Negative tests
 
