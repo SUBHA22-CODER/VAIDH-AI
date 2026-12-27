@@ -27,7 +27,7 @@ Wording follows the brief, *Agentic AI Developer Assignment*. Tests are in `test
 | Useful resources for an unfamiliar request | `make_plan()`, `CAPABILITIES` | Experiment `t1_orchestration.py` | VERIFIED |
 | Replan after new input | `_execute()` | `t1_orchestration.py`, common case C01 | VERIFIED |
 | Stop, defer or ask | `_do_ask_clarification()`, budgets, `Watcher.triage()` | `test_an_unanswerable_question_is_not_guessed`, `test_tool_budget` | VERIFIED |
-| Choices visible in traces | `Tracer`, tab *How it ran* | `test_query_trace_and_ownership` | VERIFIED |
+| Choices visible in traces | `Tracer`, page *Agent runs* | `test_query_trace_and_ownership` | VERIFIED |
 | Compare 3 or 4 approaches, including a single agent | `ORCHESTRATIONS`, `single_agent.py` | `t1_orchestration.py`, four approaches | VERIFIED |
 
 ## Task 2, memory

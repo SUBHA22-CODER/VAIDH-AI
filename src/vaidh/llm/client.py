@@ -138,15 +138,15 @@ class LLMClient:
         return self._record(res, purpose, body)
 
     async def health(self) -> dict:
-        out = {"provider": self.s.llm_provider}
         async with httpx.AsyncClient(timeout=3) as c:
-            for t, m in self.models.items():
+            async def ask(m) -> dict:
                 try:
                     r = await c.get(m.base_url.rstrip("/") + "/models", headers=self._headers())
-                    out[t.value] = {"model": m.name, "ok": r.status_code == 200}
+                    return {"model": m.name, "ok": r.status_code == 200}
                 except httpx.HTTPError as e:
-                    out[t.value] = {"model": m.name, "ok": False, "error": type(e).__name__}
-        return out
+                    return {"model": m.name, "ok": False, "error": type(e).__name__}
+            found = await asyncio.gather(*(ask(m) for m in self.models.values()))  # together: with both down, one after the other doubles the wait
+        return {"provider": self.s.llm_provider} | {t.value: r for t, r in zip(self.models, found)}
 
     # -- internals ------------------------------------------------------------
     def _headers(self) -> dict:
