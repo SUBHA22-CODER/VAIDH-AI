@@ -16,7 +16,7 @@ CUES: dict[str, list[str]] = {
     "matter_facts": [r"\bboth accounts\b", r"\bcomparison\b", r"\bthis matter\b", r"\baccounts?\b", r"\bevidence is missing\b", r"\bmissing evidence\b", r"\bcorrected reply\b", r"\bdispute[ds]?\b", r"\bparties\b"],
     "draft_brief": [r"\bbrief\b", r"\bprepare this matter\b", r"\bupdate the (?:comparison|note|brief)", r"\bresearch note\b", r"\bmemo\b", r"\bwrite[- ]?up\b"],
     "track_followups": [r"\bnext steps\b", r"\bfollow-?ups?\b", r"\bwho (?:is|should|will)\b", r"\bdeadlines?\b", r"\bto-?do", r"\bowner", r"\bagreed\b.*\bmeeting"],
-    "answer_question": [r"^(?:what|when|who|where|which|how much|has|is|are|did|does)\b", r"\breport\b", r"\bconfirm\b"],
+    "answer_question": [r"^(?:what|when|who|why|where|which|how much|has|is|are|did|does)\b", r"\breport\b", r"\bconfirm\b"],
 }
 MULTI_HOP = re.compile(r"\b(compare|and|both|versus|then|as well as|conflict|contradict|competing|test)\b", re.I)
 CITATION = re.compile(r"\b(?:v\.?|vs\.?|versus)\s+[A-Z]|\(\d{4}\)\s*\d+\s*SCC|\bSCC\b|\bAIR\b")
@@ -31,6 +31,9 @@ def estimate(text: str, extras: dict | None = None) -> dict:
     # A memo on a point of law alone does not need the matter's fact table.
     if "legal_research" in hits and "draft_brief" in hits and "matter_facts" not in hits and re.search(r"\bmemo\b", low) and not re.search(r"\b(brief|matter|client|comparison|note)\b", low):
         hits.remove("draft_brief")
+    # "Which judge is hearing this matter?" asks one thing about the file. It does not ask for the table of both accounts.
+    if set(hits) == {"matter_facts", "answer_question"} and not re.search(r"\b(?:accounts?|comparison|missing|corrected reply|dispute[ds]?|parties)\b", low):
+        hits = ["answer_question"]
     # Specific operational cues outrank the generic question cue.
     if "answer_question" in hits and len(hits) > 1:
         hits.remove("answer_question")

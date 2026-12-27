@@ -52,3 +52,9 @@ There is no real sign-in. See [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
 4. More cases, and a second computer or a GPU, so that differences can be told from chance.
 5. A calendar and mail service with idempotency keys in place of the local tables.
 6. A checker for the model's reasoning. Today only dates, amounts, sources and permissions are checked.
+
+## Found in the check of 27 December 2026
+
+- **Matter facts fit one kind of dispute.** The topics are invoice, payment, certificate and hearing (`TOPICS` in `src/vaidh/orchestrator/matter_analyst.py`), and some reading rules follow the wording of the supplied story. Another kind of dispute gets fewer facts in its table. Legal research is not limited in this way.
+- **A cancelled hearing is raised as missing evidence.** VAIDH does not withdraw the old hearing date by itself.
+- **Research can add a finding from a nearby subject.** A question on dying declarations also returned true, correctly quoted findings on accomplice evidence, marked as supporting it. The claim checker tests a claim against its passage, not against the question.

@@ -25,6 +25,14 @@ OBJECTS = [("bank", "bank_material"), ("letter", "demand_letter"), ("certificate
 BOILER = re.compile(r"assessment|fictional|internal matter reference|private reference|purchase order.*concerning", re.I)
 
 
+NOT = re.compile(r"\b(?:not|never|no longer|nobody|no one|none|neither|nor|without|cannot|den(?:y|ies|ied)|disput(?:es|ed)|cancel\w*|vacated|postponed|adjourned)\b|n't\b", re.I)
+
+
+def reverses(value: str, sentence: str) -> bool:
+    """The sentence denies something and the value taken from it does not say so."""
+    return bool(NOT.search(sentence)) and not NOT.search(value)
+
+
 def party_of(text: str) -> str | None:
     m = re.match(r"\s*([A-Z][A-Z &]+?)\s+-\s", text)
     return m.group(1).title() if m else None
@@ -36,28 +44,34 @@ def rule_facts(sents: list[tuple[int, int, str]], kind: str, year: int | None = 
     for i, (_, _, s) in enumerate(sents):
         low = facts.norm(s)
         d, a = facts.dates(s, None if re.search(r"\b(?:19|20)\d{2}\b", s) else year), facts.amounts(s)
+        no = bool(NOT.search(s))  # such a sentence may say the opposite of the pattern, so only the wording that allows for it is used
+
         def add(t, v):
             out.append({"s": i, "t": t, "v": str(v), "origin": "rule"})
-        if "hearing" in low and d and "this replaces" not in low:
+        if "hearing" in low and d and no:
+            add("evidence_gap", " ".join(s.split())[:160])  # cancelled, moved or denied: a person must read it
+        elif "hearing" in low and d and "this replaces" not in low:
             add("hearing", d[0])
         elif kind.startswith("client") and d and not low.startswith("sent"):
             add("hearing" if any("hearing" in facts.norm(x[2]) for x in sents) else "client_update", d[0])
-        if "invoice" in low and a and "received" not in low:
+        if "invoice" in low and a and "received" not in low and not no:
             add("invoice_amount", f"INR {a[0]:,}")
-        if "received only" in low and a:
+        if "received only" in low and a and not no:
             add("amount_received", f"INR {a[0]:,}")
-        if "unpaid" in low and a:
+        if "unpaid" in low and a and not no:
             add("amount_unpaid", f"INR {a[0]:,}")
-        if re.search(r"was paid on", low) and d:
+        if re.search(r"was paid on", low) and d and not no:
             add("payment_date", d[0])
         if m := re.search(r"payment reference as ([A-Z0-9-]+)", s):
             add("payment_reference", m.group(1))
         if "completed in full" in low or "fully settled" in low:
-            add("payment_status", "denies the invoice was fully settled" if "denies" in low else "says payment was completed in full")
+            add("payment_status", "denies the invoice was fully settled" if "denies" in low else "says payment was not completed in full" if no else "says payment was completed in full")
         if "no-dues certificate" in low and d:
             add("certificate_date", d[0])
-            if "voluntar" in low or "demanded" in low:
-                add("certificate_voluntariness", "signed voluntarily" if "signed voluntarily" in low else "demanded before release of the remaining payment")
+            if "signed voluntarily" in low:
+                add("certificate_voluntariness", "not signed voluntarily" if no else "signed voluntarily")
+            elif "demanded" in low and "release" in low and not no:
+                add("certificate_voluntariness", "demanded before release of the remaining payment")
         if re.search(r"contains no bank statement|does not state the date|still being checked|cannot confirm", low):
             add("evidence_gap", " ".join(s.split())[:160])
     return out
@@ -120,6 +134,7 @@ class MatterAnalyst:
             r = await self.llm.chat(self.prompts["fact_extractor"], f"Topics: {', '.join(TOPICS)}\nDocument kind: {d['kind']}\n{numbered}", tier=Tier.FAST, max_tokens=330,
                                 schema=FACT_SCHEMA, purpose="fact_extractor", offline={"facts": []})
             got = [f | {"origin": "model"} for f in (r.data or {}).get("facts", [])]
+        year = int((facts.dates(text) or [str(d["delivered_at"] or "")])[0][:4] or 0) or None  # a date without a year takes it from the document, then from its arrival
         party, changes, seen, rejected = party_of(text), [], set(), 0
         nature = "court" if d["authority"] >= facts.COURT_LEVEL else "assertion"
         for f in rules + got:  # rules first: they are exact; the model adds what the rules do not cover
@@ -129,8 +144,8 @@ class MatterAnalyst:
             sent = sents[f["s"]][2]
             topic, val = f["t"], f["v"].strip()
             if topic in ("hearing", "payment_date", "certificate_date"):
-                dd = facts.dates(val, 2026 if not facts.dates(text) else int(facts.dates(text)[0][:4]))
-                if not dd or dd[0] not in facts.dates(sent, int((facts.dates(text) or ["2026"])[0][:4])):
+                dd = facts.dates(val, year)
+                if not dd or dd[0] not in facts.dates(sent, year) or f["origin"] == "model" and NOT.search(sent):
                     rejected += 1
                     continue
                 val = dd[0]
@@ -138,7 +153,7 @@ class MatterAnalyst:
                 if f["origin"] == "model" and needle not in facts.norm(sent):
                     rejected += 1
                     continue
-            elif f["origin"] == "model" and not facts.grounded_value(val, sent):
+            elif f["origin"] == "model" and (not facts.grounded_value(val, sent) or topic != "evidence_gap" and reverses(val, sent)):
                 rejected += 1
                 continue
             key = "hearing" if topic == "hearing" else f"{(party or d['kind']).lower().split()[0]}:{topic}" + (f":{f['s']}" if topic == "evidence_gap" else "")
