@@ -15,6 +15,7 @@ from ..db.database import Database, dumps, new_id, now
 from ..evaluation.prompt_registry import PromptRegistry
 from ..investigation.index import ResearchIndex, stems
 from ..investigation.pipeline import Investigator
+from ..investigation.verifier import verify_citation
 from ..llm.client import BudgetExceeded, LLMClient, LLMError, ModelOutage
 from ..memory.learner import Learner
 from ..memory.store import MemoryStore
@@ -36,6 +37,10 @@ DISCLAIMER = "Draft research for a lawyer to check. It is not legal advice."
 REFUSAL = "I can't open that from here. It is outside what this account may read."
 log = logging.getLogger(__name__)
 ORCHESTRATIONS = ("single_agent", "fixed_sequential", "fixed_parallel", "adaptive")
+
+
+_W = r"[A-Z][\w.&'-]*"
+CASE_NAME = re.compile(rf"\b(?!(?:Does|Do|Did|Is|Are|Was|Has|Can|Find|In|The|What|Whether|Why|How|Would|Should|Compare|Explain|Summarise|Read)\b){_W}(?:\s+(?:&|of|and|{_W}))*\s+(?:v|vs|versus)\.?\s+{_W}(?:\s+(?:&|of|{_W}))*")
 
 
 def texts_in(v) -> list[str]:
@@ -194,6 +199,9 @@ class Vaidh:
         if self.index is None:
             return {"claims": [], "withheld": [], "stop_reason": "the judgment library is not loaded; run `vaidh ingest`"}
         inv = Investigator(self.index, run.llm, run.tools, run.tracer, strategy=run.research_strategy, profile=run.profile, gate_enabled=run.gate_enabled, tier=run.tier if run.tier == Tier.REASONING else Tier.REASONING, prompts=run.prompts)
+        for name in CASE_NAME.findall(run.text):
+            if verify_citation(self.index, name)["status"] == "not_found" and not self.db.one("SELECT 1 x FROM matters WHERE id=? AND lower(title)=lower(?)", (run.matter, name)):
+                run.notes.append(f"I could not find {name} in the library, and no judgment here cites it. Check that the case exists. Nothing above comes from it.")
         return await inv.run(run.extras.get("research_question") or self._research_question(run), run.extras.get("seed_document_ids"))
 
     def _research_question(self, run: Run) -> str:
@@ -359,7 +367,9 @@ class Vaidh:
             run.status = "abstained"
             run.clarify.append("The permitted records do not answer this. Which document should I look at, or who can confirm it?")
         used = [m for m in items if facts.norm(m.content) in facts.norm(r["answer"]) or facts.norm(r["answer"]) in facts.norm(m.content)]
-        return r | {"sources": [f"{m.source_doc_id}:{m.source_version}" for m in used[:3]]}
+        rows = accounts([m for m in items if m.status == "active"])["rows"]
+        split = [x for x in rows if x["status"] == "contested" and any(m.key.split(":")[-1] == x["topic"] for m in used)]
+        return r | {"sources": [f"{m.source_doc_id}:{m.source_version}" for m in used[:3]], "contested": [{"label": x["label"], "by_party": {p: v["value"] for p, v in x["by_party"].items()}} for x in split]}
 
     async def _do_ask_clarification(self, run: Run) -> dict:
         run.status = "abstained"
@@ -472,6 +482,7 @@ class Vaidh:
             out.append("Actually saved:\n" + ("\n".join(f"- {s['intent']}: {s['payload'].get('remind_at') or s['payload'].get('due')}" for s in x["saved"]) or "- nothing"))
             out.append("Needs attention:\n" + ("\n".join(f"- [{a['status']}] {a['intent'].replace('_', ' ')}: {a['reason']}" for a in x["attention"]) or "- nothing"))
         if x := o.get("answer_question"):
+            out += [f"The parties disagree on this. {c['label']}: " + "; ".join(f"{p}: {v}" for p, v in c["by_party"].items()) + "." for c in x.get("contested", [])]
             out.append(x["answer"] + (f" ({', '.join(dict.fromkeys(x['sources']))})" if x["sources"] else "") if x["answer"].lower() != "unknown" else "The records I may read do not confirm this.")
         if (x := o.get("track_followups")) and not o.get("draft_brief"):
             out.append("Follow-ups:\n" + ("\n".join(f"- {c['what']}" for c in x["commitments"]) or "- none agreed"))

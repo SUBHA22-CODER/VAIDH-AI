@@ -19,10 +19,22 @@ DEFAULTS = {
         "conditions such as 'if established', and lists the passage ids that support it. stance compares the finding with the proposition: supports (says the same), "
         "opposes (says it is wrong) or qualifies (true only under a condition). Cover both sides if the passages do. "
         "Do not use outside knowledge."),
-    "claim_verifier": "Decide whether the evidence supports the claim. Answer supported, contradicted or insufficient.",
+    "claim_verifier": (
+        "Decide whether the evidence, read alone, supports every part of the claim. Work in this order. "
+        "quote: copy the shortest exact words of the evidence that decide it, at least three words. "
+        "change: name what the claim changes. condition_dropped: an 'if', 'unless' or limit that matters is missing. scope_widened: some became all, or a finding on these facts became a general rule. "
+        "speaker_changed: an argument, or a lower court's view, is told as this court's finding or as fact. detail_changed: a name, number, date, body, 'and' for 'or', or 'recommended' for 'ordered'. "
+        "fact_added: a reason or fact the evidence does not give. meaning_reversed. different_subject. none: a fair restatement, even in other words or leaving out details that do not alter the meaning. "
+        "verdict: supported only if change is none; contradicted if the evidence says otherwise; else insufficient."),
     "drafter": (
         "You write for a legal team. Use only the numbered facts and findings given. Attribute party statements ('Horizon says'). Never call an assertion established. "
         "Be brief and plain."),
+    "condition_checker": (
+        "A claim restates a passage from a judgment. Look only for a condition, exception or limit that the passage puts on the point the claim makes. "
+        "condition: copy its exact words from the passage, at least three words, or leave it empty if there is none. "
+        "in_claim: true if the claim states that condition in any words, even loosely, or as a description of who or what the claim is about. "
+        "claim_too_wide: true only if a reader of the claim alone would apply it to cases that the passage does not cover. "
+        "Facts of the case, reasons, dates and background are not conditions."),
     "answerer": (
         "Answer each numbered question using only the context. Copy exact values. If the context does not contain the answer, or only an unconfirmed value, answer \"unknown\"."),
     "impact_reviewer": (

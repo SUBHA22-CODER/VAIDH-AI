@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     llm_cache: bool = True
     llm_local_parallel: int = 1  # calls to models on this computer at the same time; raise it if there are cores to spare
     llm_strict: bool = False  # measured runs: never swap models, and stop if a model server is unreachable
+    check_conditions: bool = False  # ask a second question about left-out conditions; off until it is measured on a real model
     temperature: float = 0.0
     seed: int = 7
 

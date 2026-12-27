@@ -3,65 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VAIDH: matter workspace</title>
+<title>VAIDH: legal intelligence for a matter team</title>
+<meta name="description" content="VAIDH reads a matter's file, researches judgments, keeps every fact with its source and prepares actions for a lawyer to approve.">
+<meta name="theme-color" content="#1b2838">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/static/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/app.css">
+<link rel="modulepreload" href="/static/dom.js">
+<link rel="modulepreload" href="/static/api.js">
+<link rel="modulepreload" href="/static/ui.js">
+<link rel="modulepreload" href="/static/answer.js">
+<link rel="modulepreload" href="/static/trace.js">
+<link rel="modulepreload" href="/static/records.js">
+<link rel="modulepreload" href="/static/pages.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="rail">
-  <div class="brand"><strong>VAIDH</strong><span id="matter-title"></span></div>
-  <nav aria-label="Workspace">
-    <button data-tab="ask">Ask</button>
-    <button data-tab="file">Matter file</button>
-    <button data-tab="decide">Decisions <span id="pending" class="count" hidden></span></button>
-    <button data-tab="memory">Memory</button>
-    <button data-tab="quality">Quality</button>
-  </nav>
-  <div class="who">
-    <label for="actor">Working as</label>
-    <select id="actor"></select>
-    <p id="who-note"></p>
+<header class="masthead">
+  <div class="bar">
+    <a class="brand" href="#overview" aria-label="VAIDH, overview">VAIDH</a>
+    <p class="case" id="matter-title"></p>
+    <a class="health" id="health" href="#system" aria-live="polite">Checking models</a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="drawer">Menu</button>
   </div>
-  <p id="health" role="status">Checking models</p>
+  <div class="drawer" id="drawer">
+    <nav aria-label="Workspace">
+      <a href="#overview" data-tab="overview">Overview</a>
+      <a href="#matter" data-tab="matter">Matter file</a>
+      <a href="#research" data-tab="research">Research</a>
+      <a href="#runs" data-tab="runs">Agent runs</a>
+      <a href="#decisions" data-tab="decisions">Decisions <span id="pending" class="count" hidden></span></a>
+      <a href="#memory" data-tab="memory">Memory</a>
+      <a href="#challenge" data-tab="challenge">Challenge</a>
+      <a href="#evaluation" data-tab="evaluation">Evaluation</a>
+      <a href="#system" data-tab="system">System</a>
+    </nav>
+    <div class="who">
+      <label for="actor">Working as</label>
+      <select id="actor" aria-describedby="who-note"></select>
+      <p id="who-note" class="sr"></p>
+    </div>
+  </div>
 </header>
 
 <main id="main" tabindex="-1">
-  <section id="ask" class="panel" hidden>
-    <h1>Ask about this matter</h1>
-    <form id="ask-form">
-      <label for="q" class="sr">Your question</label>
-      <textarea id="q" rows="3" placeholder="Type a question or ask for a brief"></textarea>
-      <div class="row">
-        <button class="primary" id="ask-btn">Ask</button>
-        <label class="inline">How to run it
-          <select id="mode">
-            <option value="adaptive">Adapt to the request</option>
-            <option value="single_agent">Single agent (baseline)</option>
-            <option value="fixed_sequential">Fixed steps, one by one</option>
-            <option value="fixed_parallel">Fixed steps, in parallel</option>
-          </select>
-        </label>
+  <section class="panel" data-page="overview" hidden>
+    <div class="hero">
+      <img class="photo" src="/static/images/law-figure-1600.webp" srcset="/static/images/law-figure-800.webp 800w, /static/images/law-figure-1600.webp 1600w" sizes="100vw" width="1600" height="792" alt="" fetchpriority="high">
+      <div class="hero-text">
+        <h1 id="hero-title">Matter overview</h1>
+        <p id="hero-state" class="hero-state"></p>
+        <p class="hero-what">VAIDH reads the file, researches judgments and drafts the next step. Nothing is saved until the lead lawyer approves it.</p>
+        <p class="row"><a class="button primary" href="#research">Research this matter</a><a class="button onphoto" href="#matter">Open the matter file</a></p>
       </div>
-      <div id="starters" class="starters"></div>
-    </form>
-    <div class="split">
-      <div>
-        <div id="answer" aria-live="polite"></div>
-        <div id="board"></div>
-      </div>
-      <aside>
-        <div id="trace"></div>
-        <h2>Earlier questions</h2>
-        <ul id="history" class="plain"></ul>
-      </aside>
     </div>
+    <div class="columns">
+      <div><h2>Needs attention</h2><div id="ov-attention"></div><div id="ov-changes"></div></div>
+      <aside aria-label="The matter in numbers"><h2>On record</h2><dl id="ov-record" class="ledger"></dl></aside>
+    </div>
+    <h2>Recent runs</h2>
+    <div id="ov-runs"></div>
   </section>
 
-  <section id="file" class="panel" hidden>
-    <h1>Matter file</h1>
+  <section class="panel" data-page="matter" hidden>
+    <div class="head"><h1>Matter file</h1><button id="add-doc">Add a document</button></div>
     <div class="playback">
-      <div class="progress"><p id="story-pos"></p><ol id="events" class="events" aria-label="Events so far"></ol><p class="key"><span><i class="done"></i>Question</span><span><i class="doc"></i>New document</span><span><i class="fault"></i>Interruption</span></p></div>
+      <div>
+        <h2>Timeline</h2>
+        <p id="story-pos"></p>
+        <ol id="events" class="events" aria-label="Events so far"></ol>
+        <p class="key"><span><i class="done"></i>Question</span><span><i class="doc"></i>New document</span><span><i class="fault"></i>Interruption</span></p>
+      </div>
       <div class="row">
         <button class="primary" id="next">Play next event</button>
         <label class="inline">Review new documents
@@ -71,52 +84,159 @@
             <option value="reactive">Only when asked (reactive)</option>
           </select>
         </label>
-        <button id="reset" class="quiet">Start over</button>
       </div>
     </div>
     <div id="story-out" aria-live="polite"></div>
     <div id="changes"></div>
+    <div id="board"></div>
     <h2>Documents</h2>
-    <div class="reader"><ul id="docs" class="index"></ul><article id="doc" class="page" tabindex="-1"></article></div>
+    <div class="reader"><ul id="docs" class="index"></ul><article id="doc" class="page" tabindex="-1" aria-label="Document text"></article></div>
     <div class="pair">
-      <div><h2>Alerts</h2><ul id="alerts" class="plain"></ul></div>
+      <div><h2>Detected changes</h2><ul id="alerts" class="plain"></ul></div>
       <div><h2>Calendar</h2><ul id="calendar" class="plain"></ul><h2>Tasks</h2><ul id="tasks" class="plain"></ul></div>
     </div>
   </section>
 
-  <section id="decide" class="panel" hidden>
+  <section class="panel" data-page="research" hidden>
+    <div class="band">
+      <img class="photo" src="/static/images/law-library-1600.webp" srcset="/static/images/law-library-800.webp 800w, /static/images/law-library-1600.webp 1600w" sizes="100vw" width="1600" height="490" alt="" loading="lazy">
+      <h1>Research</h1>
+      <p>Ask about the file or put a legal proposition to the judgment library.</p>
+    </div>
+    <form id="ask-form" class="ask" novalidate>
+      <label for="q">Your question</label>
+      <textarea id="q" rows="3" maxlength="4000" aria-describedby="q-help"></textarea>
+      <p id="q-help" class="field-note">Ctrl and Enter also sends it.</p>
+      <div class="row">
+        <button class="primary" id="ask-btn">Ask</button>
+        <details class="options"><summary>How to run it</summary>
+          <div class="grid3">
+            <label>Orchestration
+              <select id="mode">
+                <option value="adaptive">Adapt to the request</option>
+                <option value="single_agent">Single agent (baseline)</option>
+                <option value="fixed_sequential">Fixed steps, one by one</option>
+                <option value="fixed_parallel">Fixed steps, in parallel</option>
+              </select>
+            </label>
+            <label>Research method
+              <select id="strategy">
+                <option value="adversarial">Argue both sides</option>
+                <option value="iterative">Issue by issue</option>
+                <option value="citation_graph">Follow citations</option>
+                <option value="single_pass">One search</option>
+              </select>
+            </label>
+            <label>Model call limit
+              <select id="budget"><option value="40">40, enough for a full brief</option><option value="20">20</option><option value="8">8, short questions</option></select>
+            </label>
+          </div>
+        </details>
+      </div>
+      <div id="starters" class="starters" role="group" aria-label="Example questions"></div>
+    </form>
+    <div class="columns">
+      <div><div id="live" aria-live="polite"></div><div id="answer" tabindex="-1"></div></div>
+      <aside><h2>Earlier questions</h2><ul id="history" class="plain"></ul></aside>
+    </div>
+  </section>
+
+  <section class="panel" data-page="runs" hidden>
+    <h1>Agent runs</h1>
+    <p class="lead">How each request was split up, which agent did which part, and what every step recorded.</p>
+    <div class="runs"><div><h2 class="sr">All runs</h2><ul id="run-list" class="index"></ul></div><article id="run" class="run-detail" tabindex="-1" aria-label="Selected run"></article></div>
+  </section>
+
+  <section class="panel" data-page="decisions" hidden>
     <h1>Decisions</h1>
-    <p class="lead">Nothing is saved until the lead lawyer approves the exact action shown. If its source changes, the approval stops counting.</p>
+    <p class="lead">The lead lawyer approves the exact action shown, not a summary of it. If its source changes, the approval stops counting.</p>
     <div id="approvals"></div>
     <h2>How approved actions ran</h2>
     <div id="workflows"></div>
+    <div id="audit"></div>
   </section>
 
-  <section id="memory" class="panel" hidden>
-    <h1>What the system remembers</h1>
-    <p class="lead">Every fact keeps its source and version. Replaced values stay visible but are never used as current.</p>
-    <label class="check"><input type="checkbox" id="show-old" checked> Show replaced and unconfirmed values</label>
+  <section class="panel" data-page="memory" hidden>
+    <h1>Memory</h1>
+    <div class="kinds"><p><a href="#memory/facts">Facts</a> come from a document and keep its exact words and version. A replaced value stays visible but is never used as current.</p><p><a href="#memory/lessons">Lessons</a> come from checked outcomes of earlier work. They change how a request is planned, not what is true.</p></div>
+    <div class="head" id="facts-head"><h2>Facts on record</h2>
+      <div class="row"><label class="inline">Find <input id="fact-search" type="search" autocomplete="off"></label><label class="check"><input type="checkbox" id="show-old" checked> Show replaced and unconfirmed</label></div></div>
     <div id="facts"></div>
-    <h2>Lessons from earlier work</h2>
+    <h2 id="lessons-head">Lessons from earlier work</h2>
     <div id="lessons"></div>
   </section>
 
-  <section id="quality" class="panel" hidden>
-    <h1>Quality</h1>
-    <div class="row">
-      <button class="primary" id="run-smoke">Run quick checks</button>
-      <button id="run-verifier">Test the claim checker</button>
+  <section class="panel" data-page="challenge" hidden>
+    <h1>Try to fool it</h1>
+    <p class="lead">Below is a passage from a real judgment and a claim it supports. Make the claim wrong, then see if VAIDH notices. <span id="ch-measured"></span></p>
+    <div class="columns even">
+      <div><div class="head"><h2>The passage</h2><button type="button" id="ch-next">Another passage</button></div><div id="ch-passage"></div></div>
+      <form id="ch-form" novalidate>
+        <h2><label for="ch-claim">Your claim</label></h2>
+        <textarea id="ch-claim" rows="4" maxlength="600" aria-describedby="ch-help"></textarea>
+        <p id="ch-help" class="field-note"></p>
+        <div id="ch-ideas" class="starters" role="group" aria-label="Ways to make the claim wrong"></div>
+        <div class="row"><button class="primary" id="ch-check">Check my claim</button><button type="button" id="ch-attack">Let VAIDH attack it</button></div>
+      </form>
     </div>
-    <div id="eval-out" aria-live="polite"></div>
-    <h2>Instruction versions</h2>
-    <p class="lead">A new instruction replaces the old one only if it does better on the tuning claims and no worse on the held-out claims.</p>
-    <button id="optimize">Try one improvement</button>
-    <div id="prompts"></div>
-    <h2>Past runs</h2>
-    <ul id="runs" class="plain"></ul>
+    <div id="ch-out" aria-live="polite"></div>
+    <h2>Your score</h2>
+    <p id="ch-score"></p>
   </section>
-  <footer>Drafts for a lawyer to check. VAIDH does not give legal advice.</footer>
+
+  <section class="panel" data-page="evaluation" hidden>
+    <h1>Evaluation</h1>
+    <p class="lead">Checks run against labelled examples and a throwaway workspace. Scores appear only after a run.</p>
+    <div class="row"><button class="primary" id="run-smoke">Run quick checks</button><button id="run-verifier">Test the claim checker</button></div>
+    <div id="eval-out" aria-live="polite"></div>
+    <h2>Past runs</h2>
+    <div id="eval-runs"></div>
+    <div class="head"><h2>Claim checker instructions</h2><div class="row"><button id="optimize">Try one improvement</button><button id="rollback" hidden>Go back one version</button></div></div>
+    <p class="lead">A new instruction replaces the old one only if it does better on the tuning claims and no worse on the held-out claims.</p>
+    <p id="optimize-note" class="field-note"></p>
+    <div id="prompts"></div>
+  </section>
+
+  <section class="panel" data-page="system" hidden>
+    <h1>System</h1>
+    <div class="columns even">
+      <div><h2>Status</h2><dl id="sys-status" class="ledger"></dl><p class="row"><button id="recheck">Check again</button><a class="button" href="/docs">API reference</a></p></div>
+      <figure class="about"><img class="photo" src="/static/images/robe-dome-1000.webp" srcset="/static/images/robe-dome-560.webp 560w, /static/images/robe-dome-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw" width="1000" height="1106" alt="A robed statue seen from behind, under the coffered dome of a reading room" loading="lazy">
+        <figcaption>The model proposes and ordinary code decides. Sources, permissions, approvals and saved actions are all checked outside the model. Photographs: Carol M. Highsmith Archive, Library of Congress, public domain.</figcaption></figure>
+    </div>
+    <h2>People and what they may see</h2>
+    <p class="lead">Choosing a person is a demonstration sign-in, not authentication. The server loads each person's rights.</p>
+    <div id="sys-people"></div>
+    <h2>Start over</h2>
+    <p class="lead">Clears the requests, memory and saved actions in this workspace, then restores the starting file.</p>
+    <p><button id="reset" class="danger">Clear this workspace</button></p>
+    <div id="reset-out"></div>
+  </section>
+  <footer>Drafts for a lawyer to check. VAIDH does not give legal advice. The matters in this workspace are fictional.</footer>
 </main>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="row"><button class="primary" value="yes" id="confirm-yes"></button><button value="no" autofocus>Cancel</button></div></form>
+</dialog>
+
+<dialog id="doc-dialog" aria-labelledby="doc-title">
+  <form id="doc-form" novalidate>
+    <h2 id="doc-title">Add a document</h2>
+    <p class="field-note">The document joins the matter file and is reviewed for changes straight away.</p>
+    <div class="grid2">
+      <label>Name<input id="d-id" autocomplete="off" aria-describedby="d-id-note"></label>
+      <label>Version<input id="d-version" autocomplete="off" value="v1"></label>
+      <label>Kind<select id="d-kind"><option value="document">Document</option><option value="bank_statement">Bank statement</option><option value="contract">Contract</option><option value="pleading">Pleading</option><option value="court_notice">Court notice</option><option value="client_message">Client message</option></select></label>
+      <label>Who can read it<select id="d-vis"></select></label>
+    </div>
+    <p id="d-id-note" class="field-note">Letters, numbers, dots and dashes, such as bank-statement. A new version of a document keeps its name.</p>
+    <label>Text<textarea id="d-text" rows="8"></textarea></label>
+    <div id="doc-error"></div>
+    <div class="row"><button class="primary" id="d-save">Add to the file</button><button type="button" id="d-cancel">Cancel</button></div>
+  </form>
+</dialog>
 <script src="/static/app.js" type="module"></script>
 </body>
 </html>

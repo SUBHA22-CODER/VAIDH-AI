@@ -29,3 +29,10 @@ export function source(ref) {
 
 const FACT = { certificate_voluntariness: "How the certificate was signed", payment_status: "Position on payment", client_update: "Date in the client's message" };
 export const factName = (key) => FACT[key] || title(key.replace(/:\d+$/, ""));
+
+/** A moment on this computer's clock, for things that happened here. The matter's own dates keep the time written in the file: use dates(). */
+export function when(iso) {
+  const t = new Date(iso);
+  return Number.isNaN(+t) ? "" : t.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+export const flat = (text) => String(text ?? "").replace(/\s+/g, " ").trim();

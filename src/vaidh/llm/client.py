@@ -67,6 +67,9 @@ class LLMResult(BaseModel):
     error: str | None = None
 
 
+_used_up: dict[tuple[str, str], float] = {}  # models that said their daily limit is reached, and when they said it
+
+
 class LLMClient:
     def __init__(self, settings: Settings | None = None, *, max_calls: int | None = None, use_cache: bool | None = None,
                  force_tier: Tier | None = None):
@@ -123,8 +126,8 @@ class LLMClient:
                     err = f"{spec.name}: {type(e).__name__}: {e}"[:300]
                     outage = isinstance(e, (httpx.ConnectError, httpx.RemoteProtocolError)) or str(e).startswith("HTTP ")
                     self.log.append({"purpose": purpose, "model": spec.name, "error": err, "attempt": attempt})
-                    if isinstance(e, (httpx.ConnectError, MalformedOutput)):
-                        break  # server down or deterministic bad output: go straight to the other tier
+                    if isinstance(e, (httpx.ConnectError, MalformedOutput)) or "daily request limit" in str(e):
+                        break  # server down, limit used up or deterministic bad output: go straight to the other tier
                     if attempt < self.s.llm_retries:
                         self.usage.retries += 1
                         await asyncio.sleep(0.2 * 2 ** attempt)
@@ -138,15 +141,17 @@ class LLMClient:
         return self._record(res, purpose, body)
 
     async def health(self) -> dict:
-        out = {"provider": self.s.llm_provider}
         async with httpx.AsyncClient(timeout=3) as c:
-            for t, m in self.models.items():
+            async def ask(m) -> dict:
                 try:
                     r = await c.get(m.base_url.rstrip("/") + "/models", headers=self._headers())
-                    out[t.value] = {"model": m.name, "ok": r.status_code == 200}
+                    if time.time() - _used_up.get((m.base_url, m.name), 0) < 3600:  # the server is up, but it refuses this model's questions
+                        return {"model": m.name, "ok": False, "error": "daily request limit used up"}
+                    return {"model": m.name, "ok": r.status_code == 200}
                 except httpx.HTTPError as e:
-                    out[t.value] = {"model": m.name, "ok": False, "error": type(e).__name__}
-        return out
+                    return {"model": m.name, "ok": False, "error": type(e).__name__}
+            found = await asyncio.gather(*(ask(m) for m in self.models.values()))  # together: with both down, one after the other doubles the wait
+        return {"provider": self.s.llm_provider} | {t.value: r for t, r in zip(self.models, found)}
 
     # -- internals ------------------------------------------------------------
     def _headers(self) -> dict:
@@ -166,7 +171,11 @@ class LLMClient:
                 r = await c.post(spec.base_url.rstrip("/") + "/chat/completions", json=payload, headers=self._headers())
             took = (time.perf_counter() - t0) * 1000
         if r.status_code >= 400:
+            if r.status_code == 429 and "per day" in r.text.lower():
+                _used_up[(spec.base_url, spec.name)] = time.time()
+                raise LLMError("HTTP 429: the daily request limit (per day) of this model is used up")
             raise LLMError(f"HTTP {r.status_code}: {r.text[:200]}")
+        _used_up.pop((spec.base_url, spec.name), None)
         try:
             j = r.json()
             text = re.sub(r"<think>.*?</think>", "", j["choices"][0]["message"]["content"] or "", flags=re.S).strip()

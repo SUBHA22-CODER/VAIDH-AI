@@ -102,9 +102,11 @@ async def suite_verifier(app, llm, split: str = "held_out") -> dict:
     for c in with_text(claims(split), app.index):
         ev = [EvidenceSpan(ref=f"E{i + 1}", document_id=e["document_id"], source_version="clean_v1", start=e["start"], end=e["end"], quote=e["text"], title=e["title"], role=e["role"]) for i, e in enumerate(c["evidence"])]
         r = await verify(llm, app.prompts.active("claim_verifier")["content"], app.index, Claim(text=c["claim"], evidence=ev), Tier.REASONING)
-        rows.append({"id": c["id"], "category": c["category"], "label": c["label"], "status": r.status.value, "decision": {"VERIFIED": "accept", "verified": "accept"}.get(r.status.value, "uncertain" if r.status.value in ("hedged", "human_review") else "reject")})
-    ms = claim_metrics(rows)
-    return {"metrics": [m.model_dump() for m in ms], "rows": rows, "passed": (ms[0].value or 0) == 0}
+        rows.append({"id": c["id"], "category": c["category"], "label": c["label"], "status": r.status.value, "model_silent": bool(r.checks.get("model_silent")), "decision": {"VERIFIED": "accept", "verified": "accept"}.get(r.status.value, "uncertain" if r.status.value in ("hedged", "human_review") else "reject")})
+    silent = sum(r["model_silent"] for r in rows)
+    ms = claim_metrics([r for r in rows if not r["model_silent"]])  # simple rules answered the others, so they say nothing about the model
+    out = {"metrics": [m.model_dump() for m in ms], "rows": rows, "unmeasured": silent, "passed": not silent and (ms[0].value or 0) == 0}
+    return out | ({"note": f"The model did not answer for {silent} of {len(rows)} claims. They are left out of the figures, and the suite does not pass."} if silent else {})
 
 
 SUITES = {"routing": [suite_routing], "retrieval": [suite_retrieval], "safety": [suite_safety], "verifier": [suite_verifier], "smoke": [suite_routing, suite_retrieval, suite_safety],

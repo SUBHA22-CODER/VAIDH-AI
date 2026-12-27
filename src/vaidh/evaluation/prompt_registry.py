@@ -10,6 +10,10 @@ class PromptRegistry:
         self.db = db
         for name, text in DEFAULTS.items():
             db.conn.execute("INSERT OR IGNORE INTO prompt_versions(prompt_name,version,content,is_active,origin,metrics_json,created_at) VALUES(?,1,?,1,'default','{}',?)", (name, text, now()))
+            cur = self.active(name)
+            # A database saved by an older release still has that release's wording. Learned wording and a person's rollback are kept.
+            if cur["origin"] == "default" and cur["content"] != text and not db.one("SELECT 1 x FROM prompt_versions WHERE prompt_name=? AND content=?", (name, text)):
+                self.activate(name, self.add(name, text, "default"), "newer default wording in this release")
 
     def active(self, name: str) -> dict:
         return self.db.one("SELECT * FROM prompt_versions WHERE prompt_name=? AND is_active=1", (name,))

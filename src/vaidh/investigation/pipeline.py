@@ -1,4 +1,5 @@
 """Autonomous legal investigation with four selectable strategies. Verification runs inside each one."""
+import asyncio
 import re
 import time
 
@@ -168,10 +169,14 @@ class Investigator:
             return []
         ask = prop + ({"holds": " Focus: under what conditions is this true?", "limits": " Focus: why might this be wrong?"}[focus] if focus else "")
         claims = await write_findings(self.llm, self.prompts["finding_writer"], ask, spans, self.tier)
-        out = []
-        for c in claims:
+        turn = asyncio.Semaphore(3)  # side by side, but few enough for a free tier
+
+        async def check(c):
             c.stance = stance_of(prop, c)
-            out.append(await verify(self.llm, self.prompts["claim_verifier"], self.ix, c, self.tier, self.gate_enabled))
+            async with turn:
+                return await verify(self.llm, self.prompts["claim_verifier"], self.ix, c, self.tier, self.gate_enabled)
+        out = list(await asyncio.gather(*map(check, claims)))
+        for c in out:
             self.tracer.event("evidence_verifier", "check_claim", {"claim": c.text, "evidence": [e.ref for e in c.evidence]}, {"status": c.status.value, "confidence": c.confidence, **c.checks})
         return out
 

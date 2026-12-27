@@ -53,6 +53,7 @@ VAIDH is built around one core rule: **the model proposes, and ordinary code dec
 - **Crash-safe action ledger:** effects and receipts commit in one SQLite transaction, surviving lost replies and process restarts without duplicates.
 - **Local-first inference:** works with any OpenAI-compatible server (`llama.cpp`, Ollama) plus a marked `mock` rule mode for software verification without models.
 - **No agent framework:** plain, auditable Python code using FastAPI, SQLite FTS5, Pydantic, NumPy, and vanilla HTML/CSS/JS.
+- **Challenge page:** change a true claim and see if VAIDH notices, or let it attack its own findings with false versions and count what it misses. See [docs/CLAIM_CHECKER.md](docs/CLAIM_CHECKER.md).
 
 ## The Five Capabilities
 
@@ -90,11 +91,11 @@ Models sit strictly outside the trusted boundary: they receive permitted text an
 |---|---|
 | Language & runtime | Python 3.11+ (benchmark runs executed on Python 3.13, Linux) |
 | Backend API | FastAPI, Uvicorn, Pydantic v2, pydantic-settings, HTTPX |
-| Frontend UI | Vanilla HTML, CSS, and JavaScript served directly from FastAPI (`src/vaidh/api/static/`) |
+| Frontend UI | Vanilla HTML, CSS, and JavaScript served directly from FastAPI (`src/vaidh/api/static/`). See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) |
 | Storage & search | SQLite with FTS5 full-text search, NumPy (for saved vector retrieval) |
 | Document parsing & config | PyMuPDF, PyYAML |
 | Local LLM serving | OpenAI-compatible endpoints — `llama.cpp` (`Qwen3-1.7B` & `Qwen3-4B-Instruct-2507` for reported results) or Ollama |
-| Testing | pytest, pytest-asyncio |
+| Testing | pytest, pytest-asyncio, Playwright (optional browser tests) |
 
 ## Repository Structure
 
@@ -130,7 +131,8 @@ vaidh/
 ├── tests/
 │   ├── unit/                   # Foundation, memory, orchestration & scoring tests
 │   ├── integration/            # API/CLI, common adapter, evaluation, scenarios & story tests
-│   └── failure/                # Fault, timeout & outage recovery tests
+│   ├── failure/                # Fault, timeout & outage recovery tests
+│   └── e2e/                    # The web page in a real browser (needs the `e2e` extra)
 ├── agent.py                    # Common benchmark entry point (proposed system)
 ├── baseline.py                 # Common benchmark entry point (single-agent baseline)
 ├── pyproject.toml              # Package metadata, dependencies & pytest config
@@ -232,7 +234,11 @@ VAIDH_REASONING_MODEL=qwen3-4b-instruct-2507
 
 Point `VAIDH_FAST_BASE_URL` and `VAIDH_REASONING_BASE_URL` to `http://127.0.0.1:11434/v1` and set `VAIDH_FAST_MODEL` / `VAIDH_REASONING_MODEL` to models installed locally (for example, `llama3.2:1b` and `llama3.2:3b`). Note that all reported numbers in [docs/RESULTS.md](docs/RESULTS.md) were measured with Qwen3 via `llama.cpp`, not Ollama.
 
-### Option C: No models (offline rule mode)
+### Option C: Google Gemini
+
+Point both base URLs to `https://generativelanguage.googleapis.com/v1beta/openai`, choose two Gemini models and put your key in `.env`, never in a tracked file. The text of the matter is then sent to Google. The web page was tested with `gemini-3.1-flash-lite` and `gemini-3-flash-preview`. A full brief was also run with `gemini-3.5-flash-lite` as the reasoning model. The free tier allows only 20 requests a day for `gemini-3-flash-preview`. Restart `vaidh serve` after changing `.env`. The numbers in [docs/RESULTS.md](docs/RESULTS.md) were not measured with Gemini.
+
+### Option D: No models (offline rule mode)
 
 Set `VAIDH_LLM_PROVIDER=mock` in `.env`. Deterministic rules respond in place of LLMs so you can explore the UI, workflows, and tests without running a model server.
 
@@ -252,13 +258,16 @@ Then open:
 
 Choose a person under *Working as* in the dashboard to switch between views and permissions:
 
-| Tab | What to try |
+| Page | What to try |
 |---|---|
-| **Ask** | Ask a question, then open *How it ran* to inspect the plan, tools, and timing |
-| **Matter file** | Play the story timeline one event at a time |
+| **Overview** | See what needs attention and what changed |
+| **Matter file** | Play the story timeline one event at a time, or add a document |
+| **Research** | Ask a question and read each finding beside the exact words of the judgment |
+| **Agent runs** | Inspect the plan, the agents, and every recorded step |
 | **Decisions** | Approve or reject a proposed action (as **Nisha**) |
 | **Memory** | Inspect active facts, their sources, and what they replaced |
-| **Quality** | Run evaluation checks and inspect instruction versions |
+| **Evaluation** | Run evaluation checks and inspect instruction versions |
+| **System** | Check the models, see each person's rights, clear the workspace |
 
 ## CLI Usage
 
@@ -300,7 +309,7 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/query \
 ## Example Workflows
 
 1. **Cross-matter isolation check:** Run a query as `arjun` (Matter A) and then as `farah` (Matter B) to confirm neither sees the other's documents or memories.
-2. **Grounded dual-sided brief:** Ask *"What are the parties' positions on the payment, and which judgments discuss no-dues certificates?"* and inspect held-back vs. published claims in *How it ran*.
+2. **Grounded dual-sided brief:** Ask *"What are the parties' positions on the payment, and which judgments discuss no-dues certificates?"* and inspect held-back vs. published claims in *Agent runs*.
 3. **Stale approval & crash recovery:** Run `vaidh watch --policy adaptive` (or step through **Matter file** → **Decisions** in the UI) to see an outdated approval rejected after a notice update and a single saved action after a simulated lost reply and worker restart.
 4. **Prompt promotion gate:** Run `vaidh optimize-prompts` to test a candidate `claim_verifier` instruction and verify it is promoted only when it passes the gate.
 
@@ -310,7 +319,7 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/query \
 pytest
 ```
 
-The test suite runs offline using marked mock rules (no LLM server required) and covers unit logic, failure/outage handling, matter isolation, the FastAPI service, CLI exit codes, and full story replay with a real process restart. Tests marked `@needs_data` skip gracefully when the assignment dataset has not been ingested.
+The test suite runs offline using marked mock rules (no LLM server required) and covers unit logic, failure/outage handling, matter isolation, the FastAPI service, CLI exit codes, and full story replay with a real process restart. The browser tests need `pip install -e ".[e2e]"` and Chrome, and skip without them. Tests marked `@needs_data` skip gracefully when the assignment dataset has not been ingested.
 
 ## Benchmark Reproduction
 
@@ -342,7 +351,11 @@ Measured findings—including failed hypotheses and invalidated runs—are docum
 
 ## Screenshots
 
-No screenshot assets are currently committed to this repository. Run `vaidh serve` and open `http://127.0.0.1:8000` to view the five-tab dashboard (*Ask*, *Matter file*, *Decisions*, *Memory*, *Quality*).
+![Overview](docs/screenshots/after/overview-1440.png)
+
+![Research](docs/screenshots/after/research-1366.png)
+
+All eight pages at five widths are in [docs/screenshots/after](docs/screenshots/after). The earlier page is in [docs/screenshots/before](docs/screenshots/before).
 
 ## Known Limitations
 
@@ -386,6 +399,8 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Six detailed diagrams following the real code |
 | [docs/ASSIGNMENT_MAPPING.md](docs/ASSIGNMENT_MAPPING.md) | Where each assignment requirement is implemented |
 | [docs/RESULTS.md](docs/RESULTS.md) | Measured experiments, including failed hypotheses and invalid runs |
+| [docs/CLAIM_CHECKER.md](docs/CLAIM_CHECKER.md) | The claim checker: before and after on 72 unseen claims |
+| [docs/CLAIM_LABEL_REVIEW.md](docs/CLAIM_LABEL_REVIEW.md) | The 108 labelled claims, for a person to check |
 | [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) | Trust boundaries, resolved vulnerabilities, and remaining risks |
 | [docs/ENGINEERING_AUDIT.md](docs/ENGINEERING_AUDIT.md) | Audit of 26 December 2026: what was tested and found |
 | [docs/BUG_REPORT.md](docs/BUG_REPORT.md) | The 33 bugs found, their causes and fixes |
@@ -394,6 +409,11 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 | [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) | What the tests cover, and what they cannot show |
 | [docs/REGRESSION_TESTS.md](docs/REGRESSION_TESTS.md) | Tests added for each bug |
 | [docs/RELEASE_READINESS.md](docs/RELEASE_READINESS.md) | Release checklist |
+| [docs/FRONTEND_REDESIGN_NOTES.md](docs/FRONTEND_REDESIGN_NOTES.md) | What changed in the web page and why |
+| [docs/FRONTEND_TEST_REPORT.md](docs/FRONTEND_TEST_REPORT.md) | Browser, accessibility and performance results |
+| [docs/FRONTEND_BUG_REPORT.md](docs/FRONTEND_BUG_REPORT.md) | The 18 web page defects and their tests |
+| [docs/EVALUATOR_SCORECARD.md](docs/EVALUATOR_SCORECARD.md) | Self-assessed score and remaining weaknesses |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Colours, type, components and rules |
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Honest application, model, and evaluation limits |
 | [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md) | Engineering choices, trade-offs, and assumptions |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | Guide for recording the demo video |
@@ -414,4 +434,4 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 - **Inference runtime:** [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT).
 - **Libraries:** FastAPI, Uvicorn, Pydantic, HTTPX, NumPy, PyMuPDF, PyYAML, pytest.
 - **Dataset & precomputed vectors:** supplied with the assignment (vectors generated with `BAAI/bge-m3`).
-- **Web page:** designed with Claude Code and the [Taste Skill](https://github.com/Leonxlnx/taste-skill). The typeface is Public Sans (SIL Open Font License, in `src/vaidh/api/static/fonts/`).
+- **Web page:** designed with Claude Code and the [Taste Skill](https://github.com/Leonxlnx/taste-skill). The typefaces are STIX Two Text, Public Sans and IBM Plex Mono (SIL Open Font License, in `src/vaidh/api/static/fonts/`). Photographs are by Carol M. Highsmith, Library of Congress, public domain.
