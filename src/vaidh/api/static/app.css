@@ -358,3 +358,13 @@ p>a:only-child:not(.button){display:inline-block;padding:.2rem 0}
 @media (max-width:420px){.case{font-size:1rem;padding-left:var(--s3)}.masthead .bar{gap:var(--s3)}}
 @media (hover:none){#q-help:not(.bad){display:none}}
 @media (forced-colors:active){.status::before,.track li::after,.lane i{forced-color-adjust:none}}
+/* try to fool it */
+.attacks{list-style:none;padding:0;margin:var(--s3) 0}
+.attacks li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem var(--s5);padding:var(--s3) 0;border-top:1px solid var(--rule)}
+.attacks li>div{flex:1 1 16rem;min-width:0}
+.attacks p{margin:.2rem 0;overflow-wrap:anywhere}
+.tried{font-family:var(--serif);font-size:1.15rem;max-width:var(--measure);overflow-wrap:anywhere}
+.judge{margin:var(--s4) 0}
+#ch-form h2 label{font:inherit;color:inherit}
+#ch-form .starters{margin:var(--s3) 0 var(--s4)}
+.checks .status{white-space:normal}

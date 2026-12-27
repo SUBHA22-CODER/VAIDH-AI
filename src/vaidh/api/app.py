@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field, StringConstraints
 from ..config import Settings, get_settings
 from ..db.database import Database
 from ..investigation.pipeline import STRATEGIES
+from ..investigation import challenge
 from ..llm.client import LLMClient, LLMError, ModelOutage
 from ..orchestrator.engine import ORCHESTRATIONS, Vaidh
 from ..policy import Gate, check
@@ -124,6 +125,17 @@ class EvalIn(BaseModel):
 class OptimizeIn(BaseModel):
     prompt: Literal["claim_verifier"] = "claim_verifier"  # the only instruction with labelled examples to test it on
     rounds: int = Field(1, ge=1, le=3)
+
+
+class PassageIn(BaseModel):
+    document_id: str = Field(max_length=100)
+    start: int = Field(ge=0)
+    end: int = Field(ge=1)
+
+
+class ChallengeIn(BaseModel):
+    claim: str = Field(min_length=8, max_length=600)
+    evidence: list[PassageIn] = Field(min_length=1, max_length=4)
 
 
 def create_app(settings: Settings | None = None, core: Vaidh | None = None, llm_factory=None) -> FastAPI:
@@ -320,6 +332,31 @@ def create_app(settings: Settings | None = None, core: Vaidh | None = None, llm_
         if not g.actor.may_approve:
             raise HTTPException(403, "Only the lead lawyer can remove a memory.")
         return {"deleted": app().memory.delete(g, matter_id, key, f"removed by {g.actor.actor_id}")}
+
+    def challenge_parts(c: ChallengeIn, x_actor: str | None):
+        """Judgments are public to everyone here. No matter record can be reached through this route."""
+        who(x_actor)
+        if app().index is None:
+            raise HTTPException(503, "The judgment library is not loaded. Run `vaidh ingest`, then try again.")
+        ev = challenge.open_passages(app().index, [p.model_dump() for p in c.evidence])
+        if ev is None:
+            raise HTTPException(404, "That passage is not in the judgment library.")
+        return app().prompts.active("claim_verifier")["content"], app().index, " ".join(c.claim.split()), ev
+
+    @api.get("/api/v1/challenge")
+    def challenges(x_actor: str | None = Header(None)):
+        who(x_actor)
+        return {"examples": challenge.examples(app().index) if app().index else [], "measured": challenge.measured()}
+
+    @api.post("/api/v1/challenge")
+    async def challenge_claim(c: ChallengeIn, x_actor: str | None = Header(None)):
+        prompt, index, claim, ev = challenge_parts(c, x_actor)
+        return await challenge.check(make_llm(2), prompt, index, claim, ev)
+
+    @api.post("/api/v1/challenge/attack")
+    async def challenge_attack(c: ChallengeIn, x_actor: str | None = Header(None)):
+        prompt, index, claim, ev = challenge_parts(c, x_actor)
+        return await challenge.attack(make_llm(12), prompt, index, claim, ev)
 
     @api.get("/api/v1/prompts")
     def prompts(name: str | None = None, x_actor: str | None = Header(None)):

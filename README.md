@@ -53,6 +53,7 @@ VAIDH is built around one core rule: **the model proposes, and ordinary code dec
 - **Crash-safe action ledger:** effects and receipts commit in one SQLite transaction, surviving lost replies and process restarts without duplicates.
 - **Local-first inference:** works with any OpenAI-compatible server (`llama.cpp`, Ollama) plus a marked `mock` rule mode for software verification without models.
 - **No agent framework:** plain, auditable Python code using FastAPI, SQLite FTS5, Pydantic, NumPy, and vanilla HTML/CSS/JS.
+- **Challenge page:** change a true claim and see if VAIDH notices, or let it attack its own findings with false versions and count what it misses. See [docs/CLAIM_CHECKER.md](docs/CLAIM_CHECKER.md).
 
 ## The Five Capabilities
 

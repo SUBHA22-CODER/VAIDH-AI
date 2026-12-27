@@ -54,3 +54,21 @@ python experiments/t6_claim_checker.py --split all --model gemini-3.5-flash-lite
 ```
 
 It takes about six minutes on a free key.
+
+## VAIDH attacks its own claims
+
+The Challenge page and the "Attack this claim" button make false versions of a true claim: condition left out, scope widened, meaning reversed, number changed, wrong speaker, reason added. Fixed rules in `src/vaidh/investigation/challenge.py` make them, so no model chooses how it is tested. The true claim is checked too, because a checker that refuses everything would catch every attack.
+
+This is mutation testing, a known method from software testing, applied to legal claims inside the product.
+
+**First result, incomplete.** Of 118 attacks, 14 got an answer before the daily limit of the free key was reached. The checker caught 11. It missed both claims with a condition left out and one with an added reason. The other 104 are NOT VERIFIED. Rows: `results/claim_checker/attack-before-partial-gemini-3.5-flash-lite-all.json`.
+
+**A fix is written and switched off.** With `VAIDH_CHECK_CONDITIONS=1` the checker asks a second question about left-out conditions. Its effect on a real model is NOT VERIFIED. To measure it:
+
+```
+python experiments/t6_claim_checker.py --attack --split all --model gemini-3.5-flash-lite --tag attack-before
+python experiments/t6_claim_checker.py --attack --conditions --split all --model gemini-3.5-flash-lite --tag attack-after
+python experiments/t6_claim_checker.py --conditions --split all --model gemini-3.5-flash-lite --tag conditions
+```
+
+The last run matters as much as the second: the new question must not reject right claims.

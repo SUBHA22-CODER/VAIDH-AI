@@ -3,6 +3,7 @@ import re
 
 from .. import facts
 from ..llm.client import LLMClient
+from ..prompts import DEFAULTS
 from ..schemas.core import Tier
 from ..schemas.evidence import Claim, EvidenceSpan, Verdict
 from .extractor import numbered
@@ -18,6 +19,8 @@ CHANGES = ["none", "condition_dropped", "scope_widened", "speaker_changed", "det
 # The order matters: the model must point at the words, then name the change, and only then give a verdict.
 VERDICT_SCHEMA = {"type": "object", "properties": {"quote": {"type": "string"}, "change": {"type": "string", "enum": CHANGES}, "verdict": {"type": "string", "enum": ["supported", "contradicted", "insufficient"]}},
                   "required": ["quote", "change", "verdict"], "additionalProperties": False}
+LIMITS = re.compile(r"\b(?:if|unless|provided|except|subject to|only|where|when|until|in the event|in case|so long as|as long as|once|without)\b", re.I)
+LIMIT_SCHEMA = {"type": "object", "properties": {"condition": {"type": "string"}, "in_claim": {"type": "boolean"}, "claim_too_wide": {"type": "boolean"}}, "required": ["condition", "in_claim", "claim_too_wide"], "additionalProperties": False}
 AUDIT_TOKENS = 400  # some models think before they write; a small limit cuts the answer off
 ARGUMENT = {"ARG_PETITIONER", "ARG_RESPONDENT"}
 
@@ -80,6 +83,21 @@ async def audit(llm: LLMClient, prompt: str, claim: str, ev: list[EvidenceSpan],
     return out
 
 
+async def missing_condition(llm: LLMClient, prompt: str, claim: str, ev: list[EvidenceSpan], tier: Tier) -> dict:
+    """A second, narrow question for a claim that is about to pass: does the passage limit the rule in a way the claim does not say?
+    The general question misses this most often. It is asked only when the passage has a limiting word, so most claims cost nothing more."""
+    if not any(LIMITS.search(e.quote) for e in ev):
+        return {}
+    r = await llm.chat(prompt, f"Evidence:\n{numbered(ev, 700)}\n\nClaim: {claim}", tier=tier, max_tokens=AUDIT_TOKENS, schema=LIMIT_SCHEMA, purpose="condition_checker", offline=lambda: {"condition": "", "in_claim": True, "claim_too_wide": False})
+    d = r.data or {}
+    if r.degraded:
+        return {"model_silent": True}
+    # A condition the model made up cannot hold a claim back.
+    if d.get("claim_too_wide") and not d.get("in_claim") and words_found(d.get("condition", ""), ev):
+        return {"change": "condition_dropped", "missing_condition": d["condition"]}
+    return {}
+
+
 async def model_verdict(llm: LLMClient, prompt: str, claim: str, ev: list[EvidenceSpan], tier: Tier) -> str:
     return (await audit(llm, prompt, claim, ev, tier))["verdict"]
 
@@ -120,6 +138,8 @@ async def verify(llm: LLMClient, prompt: str, index: ResearchIndex | None, claim
     # The rules already settle these; do not spend a model call on them.
     settled = enabled and (not ok or k["outcome_only"] or (k["universal_claim"] and k["evidence_has_exception"]))
     reading = {"verdict": "not_called"} if settled else await audit(llm, prompt, claim.text, claim.evidence, tier)
+    if enabled and getattr(getattr(llm, "s", None), "check_conditions", False) and reading["verdict"] == "supported" and reading.get("words_found") and reading.get("change") == "none":
+        reading |= await missing_condition(llm, DEFAULTS["condition_checker"], claim.text, claim.evidence, tier)
     return gate(claim, reading["verdict"], ok, enabled, reading)
 
 

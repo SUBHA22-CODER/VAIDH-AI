@@ -35,6 +35,7 @@
       <a href="#runs" data-tab="runs">Agent runs</a>
       <a href="#decisions" data-tab="decisions">Decisions <span id="pending" class="count" hidden></span></a>
       <a href="#memory" data-tab="memory">Memory</a>
+      <a href="#challenge" data-tab="challenge">Challenge</a>
       <a href="#evaluation" data-tab="evaluation">Evaluation</a>
       <a href="#system" data-tab="system">System</a>
     </nav>
@@ -163,6 +164,24 @@
     <div id="facts"></div>
     <h2 id="lessons-head">Lessons from earlier work</h2>
     <div id="lessons"></div>
+  </section>
+
+  <section class="panel" data-page="challenge" hidden>
+    <h1>Try to fool it</h1>
+    <p class="lead">Below is a passage from a real judgment and a claim it supports. Make the claim wrong, then see if VAIDH notices. <span id="ch-measured"></span></p>
+    <div class="columns even">
+      <div><div class="head"><h2>The passage</h2><button type="button" id="ch-next">Another passage</button></div><div id="ch-passage"></div></div>
+      <form id="ch-form" novalidate>
+        <h2><label for="ch-claim">Your claim</label></h2>
+        <textarea id="ch-claim" rows="4" maxlength="600" aria-describedby="ch-help"></textarea>
+        <p id="ch-help" class="field-note"></p>
+        <div id="ch-ideas" class="starters" role="group" aria-label="Ways to make the claim wrong"></div>
+        <div class="row"><button class="primary" id="ch-check">Check my claim</button><button type="button" id="ch-attack">Let VAIDH attack it</button></div>
+      </form>
+    </div>
+    <div id="ch-out" aria-live="polite"></div>
+    <h2>Your score</h2>
+    <p id="ch-score"></p>
   </section>
 
   <section class="panel" data-page="evaluation" hidden>

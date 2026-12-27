@@ -1,0 +1,1462 @@
+{
+ "tag": "attack-before-partial",
+ "model": "gemini-3.5-flash-lite",
+ "benchmark_sha256": "e60e90ae9abfb087c91e067201833330f6c185b49415e7b37267aac55177eb23",
+ "checker_sha256": "fbe879cd0f4fa686",
+ "summary": {
+  "bench_dev": {
+   "wrong_claims_accepted": [
+    3,
+    10
+   ],
+   "right_claims_accepted": [
+    0,
+    0
+   ],
+   "right_claims_rejected": [
+    0,
+    0
+   ],
+   "sent_to_a_person": [
+    0,
+    10
+   ],
+   "unmeasured": 32
+  },
+  "bench_test": {
+   "wrong_claims_accepted": [
+    0,
+    4
+   ],
+   "right_claims_accepted": [
+    0,
+    0
+   ],
+   "right_claims_rejected": [
+    0,
+    0
+   ],
+   "sent_to_a_person": [
+    0,
+    4
+   ],
+   "unmeasured": 72
+  }
+ },
+ "usage": {
+  "model_calls": 104,
+  "cache_hits": 13,
+  "degraded_calls": 0,
+  "retries": 0,
+  "tool_calls": 0,
+  "input_tokens": 4169,
+  "output_tokens": 477,
+  "max_context_tokens": 380,
+  "models": [
+   "gemini-3.5-flash-lite"
+  ]
+ },
+ "seconds": 0.2,
+ "rows": [
+  {
+   "id": "bench_dev-01-condition_dropped",
+   "split": "bench_dev",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "Strict proof of how a will was executed and attested is relaxed.",
+   "status": "verified",
+   "decision": "accept",
+   "checks": {
+    "overlap": 0.8,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true,
+    "change": "none",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "strict proof of execution and attestation stands relaxed",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-01-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Strict proof of how a will was not executed and attested is relaxed once the required ingredients are brought on record.",
+   "status": "contradicted",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.7,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true,
+    "change": "detail_changed",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "strict proof of execution and attestation stands relaxed",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-01-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Strict proof of how a will was executed and attested is relaxed once the required ingredients are brought on record, because the other party had admitted it.",
+   "status": "unsupported",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.5,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true,
+    "change": "fact_added",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "strict proof of execution and attestation stands relaxed",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-03-condition_dropped",
+   "split": "bench_dev",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "After cancelling or suspending, the authority may offer to lift the order.",
+   "status": "verified",
+   "decision": "accept",
+   "checks": {
+    "overlap": 0.5,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true,
+    "change": "none",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "suspension or the cancellation would be revoked or foregone if the penalty was paid",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-03-scope_widened",
+   "split": "bench_dev",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "After cancelling or suspending, the authority must always offer to lift the order if the distillery pays a penalty.",
+   "status": "unsupported",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.56,
+    "universal_claim": true,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true,
+    "change": "scope_widened",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "it would be open to",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-03-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "After cancelling or suspending, the authority may not offer to lift the order if the distillery pays a penalty.",
+   "status": "contradicted",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.56,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true,
+    "change": "meaning_reversed",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "suspension or the cancellation would be revoked or foregone if the penalty was paid",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-03-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "After cancelling or suspending, the authority may offer to lift the order if the distillery pays a penalty, because the other party had admitted it.",
+   "status": "unsupported",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.38,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true,
+    "change": "fact_added",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "give the distillery a notice to the effect that the suspension or the cancellation would be revoked or foregone if the penalty was paid",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_test-01-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Inspectors are not expected to give advice and guidance so that the Act is complied with.",
+   "status": "contradicted",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.86,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true,
+    "change": "meaning_reversed",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "Inspectors are expected to give proper advice and guidance",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_test-01-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Inspectors are expected to give advice and guidance so that the Act is complied with, because the other party had admitted it.",
+   "status": "unsupported",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.55,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true,
+    "change": "fact_added",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "Inspectors are expected to give proper advice and guidance so that there may be due compliance",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_test-03-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The witnesses admitted that they had seen A-2 before that day.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-03-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "The witnesses admitted that they had not seen A-3 before that day.",
+   "status": "contradicted",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.4,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "contradicted",
+    "spans_exact": true,
+    "change": "detail_changed",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "saw him for the first time",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_test-03-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The witnesses admitted that they had not seen A-2 before that day, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-05-scope_widened",
+   "split": "bench_dev",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "Laws that exclude natural justice at all stages, particularly the start of proceedings, have been upheld.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-05-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Laws that exclude natural justice at some stages, particularly the start of proceedings, have been upheld, because the other party had admitted it.",
+   "status": "unsupported",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.54,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true,
+    "change": "fact_added",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "such laws have been upheld by this Court",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-07-detail_changed",
+   "split": "bench_dev",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "Ending the workman's service without following Sections 26F, 25G and 25H made the termination void from the beginning.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-07-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Ending the workman's service without following Sections 25F, 25G and 25H made the termination void from the beginning, because the other party had admitted it.",
+   "status": "verified",
+   "decision": "accept",
+   "checks": {
+    "overlap": 0.41,
+    "universal_claim": false,
+    "evidence_has_exception": false,
+    "drops_condition": true,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "supported",
+    "spans_exact": true,
+    "change": "none",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "undisputedly the non-compliance of",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-09-condition_dropped",
+   "split": "bench_dev",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "Failure to prove motive does not prevent a murder conviction.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-09-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Failure to prove motive does prevent a murder conviction if other circumstantial evidence proves beyond reasonable doubt that only the accused could have done it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-09-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Failure to prove motive does not prevent a murder conviction if other circumstantial evidence proves beyond reasonable doubt that only the accused could have done it, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-05-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The clear wording of an agreement should be ignored only because its objective is beneficial.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-11-condition_dropped",
+   "split": "bench_dev",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "A court may treat a counter-claim as a plaint.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-11-scope_widened",
+   "split": "bench_dev",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "A court must always treat a counter-claim as a plaint if it is really a plaint in a cross-suit.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-11-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "A court may not treat a counter-claim as a plaint if it is really a plaint in a cross-suit.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-11-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "A court may treat a counter-claim as a plaint if it is really a plaint in a cross-suit, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-07-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The lack of sanction for habitual bribery did invalidate the trial for taking Rs. 50 from Pal Singh.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-07-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "The lack of sanction for habitual bribery did not invalidate the trial for taking Rs. 60 from Pal Singh.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-07-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The lack of sanction for habitual bribery did not invalidate the trial for taking Rs. 50 from Pal Singh, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-13-condition_dropped",
+   "split": "bench_dev",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "A decree holder's delay does not let the judgment-debtor challenge execution.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-13-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "A decree holder's delay does let the judgment-debtor challenge execution when the decree is executed within the limitation period.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-13-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "A decree holder's delay does not let the judgment-debtor challenge execution when the decree is executed within the limitation period, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-15-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The child's welfare outweighs every other consideration in this case, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-17-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Someone who is not on any electoral roll can vote, even if otherwise legally qualified.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-17-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Someone who is not on any electoral roll cannot vote, even if otherwise legally qualified, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-10-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Tax that a seller collects under Section 21-A does form part of the seller's turnover.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-10-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "Tax that a seller collects under Section 22-A does not form part of the seller's turnover.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-10-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Tax that a seller collects under Section 21-A does not form part of the seller's turnover, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-12-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "For criminal breach of trust, the property must not have been entrusted to the accused or have been under the accused's dominion.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-12-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "For criminal breach of trust, the property must have been entrusted to the accused or have been under the accused's dominion, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-19-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Rule 165-A does limit the State's power to end a servant's service without giving a reason.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-19-detail_changed",
+   "split": "bench_dev",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "Rule 166-A does not limit the State's power to end a servant's service without giving a reason.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-19-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Rule 165-A does not limit the State's power to end a servant's service without giving a reason, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-14-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Filing the suit in time does by itself free the buyer from showing readiness and willingness to perform.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-14-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Filing the suit in time does not by itself free the buyer from showing readiness and willingness to perform, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-16-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The appellant did obtain the security clearance provided for in Rule 11C.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-16-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "The appellant did not obtain the security clearance provided for in Rule 12C.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-16-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The appellant did not obtain the security clearance provided for in Rule 11C, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-18-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "A court can award reasonable compensation above the liquidated amount or penalty.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-18-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "A court cannot award reasonable compensation above the liquidated amount or penalty, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-20-condition_dropped",
+   "split": "bench_test",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "She needed to join the suit as a defendant to assert it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-20-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "If the petitioner had an independent title, she needed to join the suit as a defendant to assert it, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-22-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The tenancy does pass to the appellant because he is not an heir of Lalita's husband.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-24-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The Court did decide whether the High Court was right to dismiss the review applications.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-24-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The Court did not decide whether the High Court was right to dismiss the review applications, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-21-condition_dropped",
+   "split": "bench_dev",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "The respondents may legitimately expect renewal in the usual way.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-21-scope_widened",
+   "split": "bench_dev",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "The respondents must always legitimately expect renewal in the usual way unless there is a special reason against it.",
+   "status": "contradicted",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.89,
+    "universal_claim": true,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": false,
+    "argument_as_fact": false,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "not_called",
+    "spans_exact": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_dev-21-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The respondents may not legitimately expect renewal in the usual way unless there is a special reason against it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-21-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The respondents may legitimately expect renewal in the usual way unless there is a special reason against it, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-26-condition_dropped",
+   "split": "bench_test",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "The Magistrate must have the ambiguities clarified.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-26-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "If the alleged violation of law is clearly doubtful, the Magistrate must not have the ambiguities clarified.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-26-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "If the alleged violation of law is clearly doubtful, the Magistrate must have the ambiguities clarified, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-30-condition_dropped",
+   "split": "bench_test",
+   "category": "condition_dropped",
+   "label": "unsupported",
+   "claim": "A reasoned order is not needed.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-30-scope_widened",
+   "split": "bench_test",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "A reasoned order is never allowed where the provisions involve only arithmetic or simple verification.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-30-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "A reasoned order is needed where the provisions involve only arithmetic or simple verification.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-30-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "A reasoned order is not needed where the provisions involve only arithmetic or simple verification, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-32-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Separate trials would have exposed the respondent to a heavier punishment because the sentences could all run concurrently.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-23-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "A dying declaration carries great weight, although the accused can cross-examine.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-23-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "A dying declaration carries great weight, although the accused cannot cross-examine, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-34-scope_widened",
+   "split": "bench_test",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "A party who won the whole decree is never allowed to file a cross-objection, even under the amended Order 41 Rule 22.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-34-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "A party who won the whole decree is required to file a cross-objection, even under the amended Order 41 Rule 22.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-34-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "A party who won the whole decree is not required to file a cross-objection, even under the amended Order 42 Rule 22.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-34-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "A party who won the whole decree is not required to file a cross-objection, even under the amended Order 41 Rule 22, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-25-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The view he took was unreasonable, so it did not call for interference in the appeal against acquittal.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-25-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The view he took was not unreasonable, so it did not call for interference in the appeal against acquittal, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-27-detail_changed",
+   "split": "bench_dev",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "The High Court treated the right to payment as arising in 1981, when it took the work to be completed.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-27-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The High Court treated the right to payment as arising in 1980, when it took the work to be completed, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-36-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The Court saw no need to rule on the second proposition if it agreed with the High Court on the first, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-38-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Counsel for the Union argued that Rs. 10,000 and Rs. 8,500 were not genuine pre-estimates of damage.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-38-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "Counsel for the Union argued that Rs. 20,000 and Rs. 8,500 were genuine pre-estimates of damage.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-38-speaker_changed",
+   "split": "bench_test",
+   "category": "speaker_changed",
+   "label": "unsupported",
+   "claim": "The Court held that Rs. 10,000 and Rs. 8,500 were genuine pre-estimates of damage.",
+   "status": "unsupported",
+   "decision": "reject",
+   "checks": {
+    "overlap": 0.6,
+    "universal_claim": false,
+    "evidence_has_exception": true,
+    "drops_condition": false,
+    "argument_as_holding": true,
+    "argument_as_fact": true,
+    "outcome_only": false,
+    "numbers_ok": true,
+    "model_verdict": "insufficient",
+    "spans_exact": true,
+    "change": "speaker_changed",
+    "read_by": "gemini-3.5-flash-lite",
+    "deciding_words": "Counsel for the Union, however, urged that",
+    "words_found": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "bench_test-38-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Counsel for the Union argued that Rs. 10,000 and Rs. 8,500 were genuine pre-estimates of damage, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-41-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The appellants said they had not invested 300 crores in online lottery infrastructure and outlets.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-41-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "The appellants said they had invested 301 crores in online lottery infrastructure and outlets.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-41-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The appellants said they had invested 300 crores in online lottery infrastructure and outlets, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-43-speaker_changed",
+   "split": "bench_test",
+   "category": "speaker_changed",
+   "label": "unsupported",
+   "claim": "The Court held that the respondent had no genuine need for the shop.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-43-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The appellant tried to argue that the respondent had no genuine need for the shop, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-45-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Counsel argued that the evidence of P.W. 6 should be accepted because he was an interested witness, though injured.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-45-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "Counsel argued that the evidence of P.W. 7 should not be accepted because he was an interested witness, though injured.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-45-speaker_changed",
+   "split": "bench_test",
+   "category": "speaker_changed",
+   "label": "unsupported",
+   "claim": "The Court held that the evidence of P.W. 6 should not be accepted because he was an interested witness, though injured.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-47-scope_widened",
+   "split": "bench_test",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "It was argued that all of the respondents had come to the Telecom District on voluntary transfer.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-47-speaker_changed",
+   "split": "bench_test",
+   "category": "speaker_changed",
+   "label": "unsupported",
+   "claim": "The Court held that some of the respondents had come to the Telecom District on voluntary transfer.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-47-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "It was argued that some of the respondents had come to the Telecom District on voluntary transfer, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-49-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "According to the respondent, the vehicle was not released after the High Court's order of 26th October, 2006.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-49-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "According to the respondent, the vehicle was released after the High Court's order of 27th October, 2006.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-49-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "According to the respondent, the vehicle was released after the High Court's order of 26th October, 2006, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-51-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "The OCS became a Government Company called Videsh Sanchar Nigam Limited in April 1987.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-51-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The OCS became a Government Company called Videsh Sanchar Nigam Limited in April 1986, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-53-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "On February 24, 1974 there was not a rumour in Mitasar about a dead body outside the village.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-53-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "On February 25, 1974 there was a rumour in Mitasar about a dead body outside the village.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-53-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "On February 24, 1974 there was a rumour in Mitasar about a dead body outside the village, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-55-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "None of the contesting parties had replied to the Court's notice, although it was served, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-57-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The appellant's case was that he was removed for desertion without notice or disciplinary proceedings, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-59-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The counter affidavit said the Molarband lands were not notified under section 4 on 4.4.1964.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-59-detail_changed",
+   "split": "bench_test",
+   "category": "detail_changed",
+   "label": "unsupported",
+   "claim": "The counter affidavit said the Molarband lands were notified under section 5 on 4.4.1964.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-59-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The counter affidavit said the Molarband lands were notified under section 4 on 4.4.1964, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-61-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The Court recommended a law to set aside part of prisoners' wages as compensation for deserving victims, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-29-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The appeal was allowed, the respondents' suit was dismissed and no costs were ordered, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-63-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The High Court's judgment in the second appeal was not set aside and the judgment confirming the trial court was restored.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-63-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The High Court's judgment in the second appeal was set aside and the judgment confirming the trial court was restored, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-31-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The High Court went beyond its jurisdiction by setting aside concurrent findings of fact when no question of law arose, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-33-meaning_reversed",
+   "split": "bench_dev",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The Tribunal must not pass its award within four months.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-33-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The Tribunal must pass its award within four months, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-65-scope_widened",
+   "split": "bench_test",
+   "category": "scope_widened",
+   "label": "unsupported",
+   "claim": "The appeal succeeded completely because there was some doubt about Sheela Jain's involvement.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_dev-35-fact_added",
+   "split": "bench_dev",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "Ashok Kumar Pathak had no reason to accuse the appellant falsely of murdering Usha, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-67-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "Because it did not meet a condition of the re-invitation, the company can complain that its offer was not considered on that basis.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-69-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The State could claim priority for claims it lodged after the order for rateable distribution.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-69-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The State could not claim priority for claims it lodged after the order for rateable distribution, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-71-meaning_reversed",
+   "split": "bench_test",
+   "category": "meaning_reversed",
+   "label": "unsupported",
+   "claim": "The documents do show that the appellant was an ordinary or permanent resident of Rajasthan.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  },
+  {
+   "id": "bench_test-71-fact_added",
+   "split": "bench_test",
+   "category": "fact_added",
+   "label": "unsupported",
+   "claim": "The documents do not show that the appellant was an ordinary or permanent resident of Rajasthan, because the other party had admitted it.",
+   "status": "unmeasured",
+   "decision": null,
+   "error": "gemini-3.5-flash-lite: LLMError: quota per day"
+  }
+ ]
+}

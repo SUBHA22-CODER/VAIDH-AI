@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip("playwright")
 from playwright.sync_api import expect  # noqa: E402
 
-PAGES = ["overview", "matter", "research", "runs", "decisions", "memory", "evaluation", "system"]
+PAGES = ["overview", "matter", "research", "runs", "decisions", "memory", "challenge", "evaluation", "system"]
 BRIEF = "Prepare a brief on the disputed no-dues certificate with useful judgments and missing evidence."
 
 
@@ -18,7 +18,7 @@ def play(server, n):
 def ask(page, text):
     page.fill("#q", text)
     page.click("#ask-btn")
-    expect(page.locator("#answer .answer")).to_be_visible()
+    expect(page.locator("#answer .answer")).to_be_visible(timeout=20_000)  # a full brief, sometimes on a busy computer
 
 
 @pytest.mark.parametrize("width", [1440, 1366, 768, 390, 360])
@@ -321,3 +321,54 @@ def test_short_answer_has_no_storage_names(visit):  # BUG-F18
     ask(page, "What invoice amount does Coastal claim?")
     expect(page.locator(".draft")).to_contain_text("Coastal, invoice amount: INR 480,000")
     expect(page.locator(".draft")).not_to_contain_text("invoice_amount")
+
+
+def result(outcome, claim, **checks):
+    return {"claim": claim, "outcome": outcome, "status": "x", "read_by": "model", "checks": {"numbers_ok": True, "model_verdict": "supported" if outcome == "accepted" else "insufficient", **checks}}
+
+
+def test_challenge_page_changes_checks_and_keeps_score(visit):
+    page = visit("#challenge")
+    expect(page.locator("#ch-passage mark")).to_be_visible()
+    true = page.input_value("#ch-claim")
+    assert true and page.locator("#ch-passage mark").inner_text()
+    page.click("#ch-ideas button >> nth=0")
+    changed = page.input_value("#ch-claim")
+    assert changed != true
+    expect(page.locator("#ch-help")).to_contain_text("You changed the claim")
+    page.route("**/api/v1/challenge", lambda r: r.fulfill(json=result("rejected", changed, change="condition_dropped", words_found=True, deciding_words="if it is", drops_condition=False)))
+    page.click("#ch-check")
+    out = page.locator("#ch-out")
+    expect(out).to_contain_text("Not accepted")
+    expect(out).to_contain_text("a condition was left out")
+    expect(out).not_to_contain_text("spotted no missing condition")
+    page.click("text=No, it was wrong")
+    expect(page.locator("#ch-score")).to_have_text("You have judged 1 result. VAIDH was wrong in 1.")
+    page.click("#ch-ideas >> text=Put the true claim back")
+    assert page.input_value("#ch-claim") == true
+    page.click("#ch-next")
+    assert page.input_value("#ch-claim") != true
+    page.fill("#ch-claim", "no")
+    page.click("#ch-check")
+    expect(page.locator("#ch-claim")).to_have_attribute("aria-invalid", "true")
+
+
+def test_attack_score_counts_misses_and_silence_honestly(visit):
+    page = visit("#challenge")
+    v = [{"kind": "a", "label": "Reverse the meaning"} | result("rejected", "one"), {"kind": "b", "label": "Change a number"} | result("accepted", "two"), {"kind": "c", "label": "Say more"} | result("not_measured", "three", model_silent=True)]
+    page.route("**/api/v1/challenge/attack", lambda r: r.fulfill(json={"original": result("accepted", "true"), "versions": v, "tried": 2, "caught": 1, "unmeasured": 1}))
+    page.click("#ch-attack")
+    out = page.locator("#ch-out")
+    expect(out).to_contain_text("Caught 1 of 2 false versions.")
+    expect(out).to_contain_text("1 version got no answer from the model and is not counted")
+    expect(out).to_contain_text("Let through")
+
+
+def test_a_real_finding_can_be_attacked(visit):
+    page = visit("#research")
+    ask(page, BRIEF)
+    b = page.locator(".claim >> text=Attack this claim").first
+    if not b.count():
+        pytest.skip("the offline rules verified no finding")
+    b.click()
+    expect(page.locator(".claim .attack").first).to_be_visible(timeout=15_000)

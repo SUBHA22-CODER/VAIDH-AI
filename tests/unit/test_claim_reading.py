@@ -92,3 +92,39 @@ def test_learned_prompt_is_not_replaced(tmp_path):
     reg.activate("claim_verifier", reg.add("claim_verifier", "learned wording", "automatic"), "test")
     db.run("UPDATE prompt_versions SET content='old wording' WHERE prompt_name='claim_verifier' AND version=1")
     assert PromptRegistry(db).active("claim_verifier")["content"] == "learned wording"
+
+
+class TwoAnswers:
+    class s:
+        check_conditions = True
+
+    def __init__(self, second):
+        self.purposes, self.second = [], second
+
+    async def chat(self, *a, purpose, **k):
+        self.purposes.append(purpose)
+        return Reply(**(dict(quote="does not bar the suit", change="none", verdict="supported") if purpose == "claim_verifier" else self.second))
+
+
+@pytest.mark.parametrize("second,want", [
+    (dict(condition="provided that notice was given", in_claim=False, claim_too_wide=True), Verdict.HEDGED),
+    (dict(condition="provided that notice was given", in_claim=True, claim_too_wide=False), Verdict.VERIFIED),
+    (dict(condition="only on the first Monday of May", in_claim=False, claim_too_wide=True), Verdict.VERIFIED),  # an invented condition holds nothing back
+])
+def test_second_question_on_conditions(monkeypatch, second, want):
+    monkeypatch.setattr(v, "span_exists", lambda *a: True)
+    m = TwoAnswers(second)
+    c = asyncio.run(v.verify(m, "p", None, Claim(text="Delay does not bar the suit.", evidence=[span()]), Tier.REASONING))
+    assert c.status == want and m.purposes == ["claim_verifier", "condition_checker"]
+
+
+def test_second_question_is_off_until_it_is_measured():
+    from vaidh.config import Settings
+    assert Settings(_env_file=None).check_conditions is False
+
+
+def test_no_second_question_without_a_limiting_word(monkeypatch):
+    monkeypatch.setattr(v, "span_exists", lambda *a: True)
+    m = TwoAnswers({})
+    asyncio.run(v.verify(m, "p", None, Claim(text="Delay does not bar the suit.", evidence=[span("The delay does not bar the suit at all.")]), Tier.REASONING))
+    assert m.purposes == ["claim_verifier"]

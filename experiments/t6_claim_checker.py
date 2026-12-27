@@ -15,6 +15,7 @@ from pathlib import Path
 from vaidh.config import get_settings
 from vaidh.evaluation import runner
 from vaidh.investigation import verifier
+from vaidh.investigation.challenge import alterations
 from vaidh.investigation.index import ResearchIndex
 from vaidh.llm.client import LLMClient, LLMError, ModelOutage
 from vaidh.prompts import DEFAULTS
@@ -42,9 +43,12 @@ def pace(per_minute: int):
 async def main(a):
     pace(a.per_minute)
     provider = "mock" if a.model == "rules" else "openai"
-    s = get_settings().model_copy(update={"llm_provider": provider, "llm_strict": True, "llm_retries": 0, "fast_model": a.model, "reasoning_model": a.model})
+    s = get_settings().model_copy(update={"llm_provider": provider, "llm_strict": True, "llm_retries": 0, "check_conditions": a.conditions, "fast_model": a.model, "reasoning_model": a.model})
     index, llm, turn, t0 = ResearchIndex(), LLMClient(s), asyncio.Semaphore(a.parallel), time.perf_counter()
     cases = runner.with_text([c for c in json.loads(BENCH.read_text(encoding="utf-8")) if a.split in ("all", c["split"])], index)
+
+    if a.attack:  # false versions of the true claims, made by fixed rules; each stays in the split of its judgment
+        cases = [c | {"id": f"{c['id']}-{x['kind']}", "category": x["kind"], "claim": x["claim"], "label": "unsupported"} for c in cases if c["label"] == "supported" for x in alterations(c["claim"])]
 
     async def one(c):
         ev = [EvidenceSpan(ref=f"E{i + 1}", document_id=e["document_id"], source_version="clean_v1", start=e["start"], end=e["end"], quote=e["text"], title=e["title"], role=e["role"]) for i, e in enumerate(c["evidence"])]
@@ -72,6 +76,15 @@ async def main(a):
            "summary": summary, "usage": llm.usage.model_dump(), "seconds": round(time.perf_counter() - t0, 1), "rows": rows}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{a.tag}-{a.model}-{a.split}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    if a.attack:
+        for split in summary:
+            kinds = {}
+            for r in rows:
+                if r["split"] == split and r["decision"]:
+                    k = kinds.setdefault(r["category"], [0, 0])
+                    k[0] += r["decision"] != "accept"
+                    k[1] += 1
+            summary[split]["caught_by_kind"] = kinds
     print(a.tag, a.model, json.dumps(summary), f"{res['seconds']}s")
     for r in rows:
         if r["split"] == "bench_dev" and r["decision"] != ("accept" if r["label"] == "supported" else "reject"):
@@ -82,6 +95,8 @@ p = argparse.ArgumentParser()
 p.add_argument("--split", default="bench_dev", choices=["bench_dev", "bench_test", "all"])
 p.add_argument("--model", default=get_settings().reasoning_model, help="model name, or 'rules' for the offline rules")
 p.add_argument("--tag", required=True)
+p.add_argument("--attack", action="store_true", help="test false versions made from the true claims instead")
+p.add_argument("--conditions", action="store_true", help="turn on the second question about left-out conditions")
 p.add_argument("--parallel", type=int, default=8)
 p.add_argument("--per-minute", type=int, default=14)
 asyncio.run(main(p.parse_args()))

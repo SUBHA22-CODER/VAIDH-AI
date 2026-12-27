@@ -29,6 +29,12 @@ DEFAULTS = {
     "drafter": (
         "You write for a legal team. Use only the numbered facts and findings given. Attribute party statements ('Horizon says'). Never call an assertion established. "
         "Be brief and plain."),
+    "condition_checker": (
+        "A claim restates a passage from a judgment. Look only for a condition, exception or limit that the passage puts on the point the claim makes. "
+        "condition: copy its exact words from the passage, at least three words, or leave it empty if there is none. "
+        "in_claim: true if the claim states that condition in any words, even loosely, or as a description of who or what the claim is about. "
+        "claim_too_wide: true only if a reader of the claim alone would apply it to cases that the passage does not cover. "
+        "Facts of the case, reasons, dates and background are not conditions."),
     "answerer": (
         "Answer each numbered question using only the context. Copy exact values. If the context does not contain the answer, or only an unconfirmed value, answer \"unknown\"."),
     "impact_reviewer": (

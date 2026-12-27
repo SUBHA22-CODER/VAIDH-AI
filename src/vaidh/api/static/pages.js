@@ -2,6 +2,7 @@
 import { $, dates, el, factName, flat, nice, plural, seconds, source, title, when } from "./dom.js";
 import { api, busy, me, PersonChanged, personName, post, state, toast } from "./api.js";
 import { answerView } from "./answer.js";
+import { loadChallenge } from "./challenge.js";
 import { accountsView, actionGroup, actionName, actionView, alertView, changesView, OLD, showDocument, why } from "./records.js";
 import { progressView, runView } from "./trace.js";
 import { confirmed, empty, fold, ledger, liveStatus, metricRow, quote, share, shortened, skeleton, statusTag, statusWords, table, tag } from "./ui.js";
@@ -290,7 +291,7 @@ async function loadSystem() {
     ["Service", h.status === "ok" ? tag("Working", "good") : tag("Working with limits", "warn")], ["Workspace database", h.database === "ok" ? tag("Passed its self-check", "good") : tag(h.database, "bad")],
     ["Judgment library", h.judgments ? `${h.judgments} judgments` : tag("Not loaded", "bad"), h.judgments ? null : "Run vaidh ingest, then restart the server."], ["Search encoder", h.query_encoder || "None"],
     h.models.provider === "mock" ? ["Models", tag("Offline rules", "warn"), "VAIDH_LLM_PROVIDER is set to mock, so no AI model is used."] : null,
-    ...(h.models.provider === "mock" ? [] : models.map(([tier, m]) => [ROLE[tier]?.[0] || title(tier), m.ok ? tag("Answering", "good") : tag("Not answering", "bad"), `${m.model}. ${ROLE[tier]?.[1] || ""}.${m.ok ? "" : h.models.provider === "openai" ? " Questions that need it will fail until it answers." : " Simple rules stand in and are always marked."}`]))]));
+    ...(h.models.provider === "mock" ? [] : models.map(([tier, m]) => [ROLE[tier]?.[0] || title(tier), m.ok ? tag("Answering", "good") : tag(/limit/.test(m.error || "") ? "Daily limit used up" : "Not answering", "bad"), `${m.model}. ${ROLE[tier]?.[1] || ""}.${m.ok ? "" : h.models.provider === "openai" ? " Questions that need it will fail until it answers." : " Simple rules stand in and are always marked."}`]))]));
 }
 
-export const PAGES = { overview: loadOverview, matter: loadMatter, research: loadResearch, runs: loadRuns, decisions: loadDecisions, memory: loadMemory, evaluation: loadEvaluation, system: loadSystem };
+export const PAGES = { overview: loadOverview, matter: loadMatter, research: loadResearch, runs: loadRuns, decisions: loadDecisions, memory: loadMemory, challenge: loadChallenge, evaluation: loadEvaluation, system: loadSystem };
