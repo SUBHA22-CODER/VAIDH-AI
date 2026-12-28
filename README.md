@@ -209,7 +209,7 @@ All documents are in [`docs/`](docs).
 
 ## Credits
 
-**AI assistance.** The code, tests, experiment labels and documentation were developed with Claude Code (Anthropic) from the assignment brief and the author's prompts. Antigravity helped with repository setup. The author writes the handwritten report, using AI-prepared study notes, and records the demonstration video.
+**AI assistance.** Built with AI coding assistants from the assignment brief and my own prompts.
 
 **Models and data.** Google Gemini, and Qwen3 (Alibaba Cloud, Apache 2.0) through [llama.cpp](https://github.com/ggml-org/llama.cpp). The dataset and its `BAAI/bge-m3` vectors were supplied with the assignment.
 
