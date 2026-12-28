@@ -24,6 +24,9 @@ echo ready> ".venv\vaidh_ready.txt"
 :ready
 if not exist ".env" copy ".env.example" ".env" >nul
 
+rem A hosted model such as Gemini, set in .env, needs no local model server.
+findstr /i /b /c:"VAIDH_REASONING_BASE_URL=https:" ".env" >nul && goto start
+
 rem 11434 is Ollama, 8081 is llama.cpp. With neither, use the offline rules.
 curl -s -o nul --max-time 3 http://127.0.0.1:11434/ && goto start
 curl -s -o nul --max-time 3 http://127.0.0.1:8081/health && goto start
