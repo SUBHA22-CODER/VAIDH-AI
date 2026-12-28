@@ -88,7 +88,7 @@ Only the applicant can do these: the handwritten report, the video, and the subm
 
 - While preparing the report guide, reading the saved answers showed that the memory scorer marked right dates in another format as wrong. The scorer was fixed with tests that failed first, and the same saved answers were scored again. No model was run.
 - Structured memory now ties with recent history on answers, 12 of 14. The earlier claim that it did better is withdrawn.
-- `docs/HANDWRITTEN_REPORT_GUIDE.md` added.
+- `docs/HANDWRITTEN_REPORT_GUIDE.md` added. Moved out of the repository on 28 December: these were AI-prepared study notes.
 
 ### 25 December 2026 (IST), field names
 

@@ -82,6 +82,6 @@ Wording follows the brief, *Agentic AI Developer Assignment*. Tests are in `test
 | Assignment requirement | Prepared here | Status |
 |---|---|---|
 | Code and results, as a repository or ZIP | This folder | VERIFIED |
-| Handwritten report, Q1 to Q10, with D1 to D3 | Material to rewrite by hand: `HANDWRITTEN_REPORT_GUIDE.md` | **YOU** |
+| Handwritten report, Q1 to Q10, with D1 to D3 | Written by hand and submitted separately | **YOU** |
 | Video, 3 to 5 minutes, own face and voice | `DEMO_SCRIPT.md` | **YOU** |
 | Submission form with links that open for others | Not started | **YOU** |
