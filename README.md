@@ -422,11 +422,6 @@ See [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) for the complete review, 
 | [docs/HANDWRITTEN_REPORT_GUIDE.md](docs/HANDWRITTEN_REPORT_GUIDE.md) | Notes for the handwritten report |
 | [PROGRESS.md](PROGRESS.md) | Chronological development and verification log |
 
-## AI Assistance Disclosure
-
-- The codebase, tests, experiment labels, and documentation were developed with **Claude Code (Anthropic)** from the assignment brief and author prompts.
-- Repository hygiene updates, `.gitignore` hardening, CI workflow, and README structuring for GitHub release were assisted by **Antigravity**.
-- The handwritten report and recorded demonstration video are the author's own work.
 
 ## Acknowledgements
 
