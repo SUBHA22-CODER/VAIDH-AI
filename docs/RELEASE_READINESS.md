@@ -1,5 +1,7 @@
 # Release readiness, 26 December 2026
 
+> **Update, 28 December 2026:** 334 tests passed and 1 was skipped, on Windows 11. The app now uses Gemini. The table below is the audit of 26 December, unless a row says otherwise.
+
 **Ready to submit as a student prototype on one computer. Not ready for real clients or for a network, because there is no sign-in.**
 
 | Check | Status | What was run |
@@ -20,13 +22,14 @@
 | No critical security or data fault known | PARTIAL | None open except **no sign-in**, accepted for a local demo |
 | Regression tests | PASS | Every fixed bug has one that failed first |
 | Fresh install | PASS | Linux, Python 3.11 and 3.13 |
-| Windows, this version | NOT TESTED | An earlier version was tested on Windows 11 |
+| Windows 11 | PASS | Tested on 28 December: automated tests, and the app with Gemini |
 | Experiments repeated after the fixes | NOT TESTED | RESULTS.md shows runs from before the audit |
 | Documents match the software | PASS | Numbers and commands checked against the runs above |
 | Limits are stated | PASS | [LIMITATIONS.md](LIMITATIONS.md) |
 
 ## Known risks at a demonstration
 
-1. A full brief with real models takes about two minutes on a computer without a graphics card. Start it before you talk, or use the offline rules and say so.
+1. A full brief with local models takes about two minutes on a computer without a graphics card. Start it before you talk, or use the offline rules and say so.
 2. If a model server is off, the page says that simple rules answered. Check the line at the top of the page first.
-3. Run the final version once on the computer you will use.
+3. The free Gemini key has a daily limit. When it is used up, simple rules answer.
+4. Run the final version once on the computer you will use.

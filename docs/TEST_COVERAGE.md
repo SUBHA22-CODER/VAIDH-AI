@@ -1,5 +1,7 @@
 # Test coverage, 26 December 2026
 
+> **Update, 28 December 2026:** the suite now has **334 passed and 1 skipped**, on Windows 11 with the dataset. It includes 48 browser tests, which run with `pytest` when the `e2e` extra and Chrome are installed. The rest of this page describes the audit of 26 December. Its code coverage was not measured again.
+
 **234 automated tests: 234 passed, 0 failed, 0 skipped** with the assignment dataset, on Python 3.13 and Linux. 142 existed before the audit and 92 were added. (Pytest counts each variation of a test.)
 
 Without the dataset, as on GitHub, the tests that need it are skipped.
@@ -50,7 +52,7 @@ These checks are not part of `pytest`.
 
 ## Not tested
 
-- This version on Windows or macOS
+- macOS. (Windows 11 was tested on 28 December.)
 - Real people using it, or a lawyer judging the answers
 - Several hours of continuous use
 - Firefox and Safari

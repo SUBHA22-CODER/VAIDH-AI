@@ -16,7 +16,7 @@ Newest first. A phase is marked done only when it was run and checked.
 
 | Check | Status | Evidence |
 |---|---|---|
-| Automated tests | VERIFIED | 234 passed |
+| Automated tests | VERIFIED | 334 passed, 1 skipped, Windows 11, 28 December. The audit of 26 December had 234. |
 | Full engineering audit | VERIFIED | 33 bugs fixed, `docs/BUG_REPORT.md` |
 | Experiments repeated after the audit | NOT DONE | One real-model run only, `docs/TEST_COVERAGE.md` |
 | Fresh install from the ZIP | VERIFIED | README followed in an empty folder, Linux only |
@@ -27,7 +27,11 @@ Newest first. A phase is marked done only when it was run and checked.
 | Security review | VERIFIED | `docs/SECURITY_REVIEW.md` |
 | bge-m3 query encoder | BLOCKED | The download host is not reachable from the test computer |
 | Windows 11, offline rules | VERIFIED | Before the two versions were combined: 141 tests, run in groups; fast demo 7 of 7; web page driven in Chrome |
-| Windows with real models, macOS, Ollama | NOT TESTED | |
+| Windows 11 with Gemini | VERIFIED | The app was used with Gemini. This shows that it runs, not how good the answers are. |
+| Claim checker on Gemini, 72 unseen claims | VERIFIED | `docs/CLAIM_CHECKER.md`. No person has reviewed the labels. |
+| Attacks on the claim checker | PARTIAL | 14 of 118 answered, 11 caught. The daily limit stopped the rest. |
+| Question about left-out conditions | NOT MEASURED | Written, and switched off |
+| macOS, Ollama | NOT TESTED | |
 
 ## Pending work
 
@@ -41,6 +45,19 @@ Only the applicant can do these: the handwritten report, the video, and the subm
 - There is no real sign-in.
 
 ## Log
+
+### 28 December 2026 (IST), Challenge page and corrections
+
+- The Challenge page was added. A person can change a true claim, or let fixed rules make false versions of it, and see whether the checker notices.
+- First attack run: 14 of 118 answered, 11 caught. Both claims with a left-out condition were missed. A second question for this is written, but switched off because it has not been measured.
+- The Challenge page failed when Gemini refused a request, because the retries used up its call limit. It now says "No result". Fixed with a test.
+- The System page said the models were ready when the daily limit was used up. It now shows the limit after the first refusal.
+- `start_windows.bat` used the offline rules when no local model server was running, even with Gemini set in `.env`. Fixed. That choice was tested on Windows with four settings files; the full install through this file was not repeated.
+
+### 27 December 2026 (IST), new claim checker
+
+- The checker must now copy the deciding words and name what a claim changed before it gives a verdict.
+- On 72 unseen claims it accepted 35 of 35 right claims and 1 of 37 wrong ones. The claims and labels were written with AI help and no person has reviewed them.
 
 ### 26 December 2026, engineering audit
 
